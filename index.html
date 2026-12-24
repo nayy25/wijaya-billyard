@@ -462,6 +462,12 @@
     .stage-badge span{display:none}
   }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b5436">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <div id="app">
@@ -2853,6 +2859,21 @@ window.BilliardGame = {
   ballPos: function(){ return G.balls.filter(function(b){return !b.pocketed;})
     .map(function(b){ return {num:b.num, x:b.x, y:b.y}; }); }
 };
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+var deferredInstall = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault(); deferredInstall = e;
+  var b = document.createElement("button");
+  b.textContent = "\u2b07 Install Aplikasi";
+  b.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:99999;padding:12px 16px;border-radius:999px;border:2px solid #d4af37;background:#0b5436;color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.45);cursor:pointer";
+  b.onclick = function(){ b.remove(); deferredInstall.prompt(); deferredInstall.userChoice.then(function(){ deferredInstall = null; }); };
+  document.body.appendChild(b);
+});
+window.addEventListener("appinstalled", function(){ deferredInstall = null; });
 </script>
 </body>
 </html>
