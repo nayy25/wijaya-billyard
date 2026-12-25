@@ -1668,8 +1668,9 @@ function shoot(){ // kompatibilitas hook pengujian
 }
 
 function makeMarks(randomize){
-  // 8 titik merah di sudut kubus pada permukaan bola (ala bola latihan):
-  // selalu ada beberapa titik terlihat, jadi putaran bola putih jelas terbaca.
+  // 8 titik navy besar di sudut kubus pada permukaan bola (ala bola
+  // latihan), ditambah pita merah + emblem bintang saat digambar:
+  // selalu ada tanda terlihat, jadi putaran bola putih jelas terbaca.
   var marks = [], inv = 1 / Math.sqrt(3);
   for (var i = 0; i < 8; i++){
     marks.push({x:(i & 1 ? 1 : -1) * inv, y:(i & 2 ? 1 : -1) * inv,
@@ -1828,7 +1829,7 @@ function applyCushionSpin(b, tx, ty){
 function pocketBall(b, p){
   b.pocketed = true;
   G.pocketing.push({x:b.x, y:b.y, px:p.x, py:p.y, r:b.r, color:b.color,
-                    num:b.num, stripe:b.stripe, t:0});
+                    num:b.num, stripe:b.stripe, t:0, ball:b});
   pocketSound(b.isCue);
   if (b.isCue){
     G.cuePocketed = true; G.scratchPending = true;
@@ -2176,17 +2177,24 @@ function drawBallShape(x, y, r, color, num, stripe, isCue, alpha, ball){
   ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.clip();
   ctx.fillStyle = stripe ? "#f7f3e8" : color;
   ctx.fillRect(x - r, y - r, r * 2, r * 2);
-  if (stripe){
-    // Pita stripe ikut berputar: arah normal pita diproyeksikan,
-    // lebar pita menyempit saat pita menghadap penonton.
+  if (stripe || isCue){
+    // Pita ikut berputar: arah normal pita diproyeksikan, lebar pita
+    // menyempit saat pita menghadap penonton. Bola putih memakai pita
+    // merah lebar ala bola latihan supaya putarannya terbaca sekilas
+    // bahkan pada ukuran bola sebenarnya di meja.
     var sd = ball ? ball.stripeDir : {x:0,y:1,z:0};
     var ang = Math.atan2(sd.y, sd.x);
     var facing = Math.abs(sd.z);            // 1 = pita menghadap kita
-    var halfW = r * (0.58 - 0.30 * facing);
+    var halfW = r * (isCue ? (0.64 - 0.34 * facing) : (0.58 - 0.30 * facing));
     ctx.save();
     ctx.translate(x, y); ctx.rotate(ang);
-    ctx.fillStyle = color;
+    ctx.fillStyle = isCue ? "#c81e2b" : color;
     ctx.fillRect(-halfW, -r, halfW * 2, r * 2);
+    if (isCue){ // garis emas di kedua tepi pita: makin jelas geraknya
+      ctx.fillStyle = "#f2b01e";
+      ctx.fillRect(-halfW, -r, r * 0.13, r * 2);
+      ctx.fillRect(halfW - r * 0.13, -r, r * 0.13, r * 2);
+    }
     ctx.restore();
   }
   var shade = ctx.createRadialGradient(x - r*0.38, y - r*0.42, r*0.12, x, y, r*1.25);
@@ -2220,24 +2228,52 @@ function drawBallShape(x, y, r, color, num, stripe, isCue, alpha, ball){
     }
   }
   if (isCue){
-    // Titik merah besar menempel di permukaan: bergeser mengikuti
-    // gelindingan, menyempit di tepi bola, hilang ke sisi belakang.
+    // Tanda bola putih dibuat sangat mencolok supaya putarannya jelas
+    // pada ukuran gameplay normal: 8 titik navy besar + emblem bintang
+    // emas besar di dua kutub. Semua menempel di permukaan: bergeser
+    // mengikuti gelindingan, menyempit di tepi bola, hilang ke belakang.
     var marks = ball ? ball.marks : makeMarks(false);
     marks.slice().sort(function(a, b){ return a.z - b.z; }).forEach(function(m){
       if (m.z <= 0.04) return;
-      var dotR = r * 0.21;
+      var dotR = r * 0.30;
       ctx.save();
-      ctx.translate(x + m.x * r * 0.94, y + m.y * r * 0.94);
+      ctx.translate(x + m.x * r * 0.90, y + m.y * r * 0.90);
       ctx.rotate(Math.atan2(m.y, m.x));
-      ctx.fillStyle = "rgba(214,58,47," + (0.35 + 0.6 * m.z).toFixed(2) + ")";
+      ctx.fillStyle = "rgba(24,38,92," + (0.82 + 0.18 * m.z).toFixed(2) + ")";
       ctx.beginPath();
-      ctx.ellipse(0, 0, dotR * Math.max(0.18, m.z), dotR, 0, 0, 6.29);
+      ctx.ellipse(0, 0, dotR * Math.max(0.20, m.z), dotR, 0, 0, 6.29);
       ctx.fill();
       ctx.restore();
     });
+    // Emblem bintang di kutub numDir dan lawannya
+    var nd0 = ball ? ball.numDir : {x:0,y:0,z:1};
+    [nd0, {x:-nd0.x, y:-nd0.y, z:-nd0.z}].forEach(function(d){
+      if (d.z <= 0.08) return;
+      ctx.save();
+      ctx.translate(x + d.x * r * 0.80, y + d.y * r * 0.80);
+      ctx.rotate(Math.atan2(d.y, d.x));
+      ctx.scale(Math.max(0.22, d.z), 1);
+      ctx.fillStyle = "#fdfaf0";
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.56, 0, 6.29); ctx.fill();
+      ctx.strokeStyle = "#18265c"; ctx.lineWidth = r * 0.11;
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.50, 0, 6.29); ctx.stroke();
+      if (d.z > 0.30){
+        ctx.fillStyle = "#e8a812";
+        ctx.strokeStyle = "#c81e2b"; ctx.lineWidth = r * 0.06;
+        ctx.beginPath();
+        for (var si = 0; si < 10; si++){
+          var sr = (si % 2 === 0) ? r * 0.38 : r * 0.16;
+          var sa = -Math.PI / 2 + si * Math.PI / 5;
+          var sx = Math.cos(sa) * sr, sy = Math.sin(sa) * sr;
+          if (si === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    });
   }
-  ctx.fillStyle = "rgba(255,255,255,.85)";
-  ctx.beginPath(); ctx.ellipse(x - r*0.38, y - r*0.45, r*0.2, r*0.13, -0.6, 0, 6.29); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.55)";
+  ctx.beginPath(); ctx.ellipse(x - r*0.38, y - r*0.45, r*0.17, r*0.11, -0.6, 0, 6.29); ctx.fill();
   ctx.restore();
 }
 /* Jarak sinar dari (x,y) searah (dx,dy) sampai bantalan poligon
@@ -2495,7 +2531,7 @@ function draw(){
     });
   }
   drawTargetRing();
-  if (!G.cue.pocketed) drawBallShape(G.cue.x, G.cue.y, G.cue.r, G.cue.color, 0, false, true, G.cue);
+  if (!G.cue.pocketed) drawBallShape(G.cue.x, G.cue.y, G.cue.r, G.cue.color, 0, false, true, 1, G.cue);
   if (G.state === "place"){
     ctx.save();
     ctx.strokeStyle = G.placeValid ? "#57d95e" : "#ff4030";
@@ -2507,7 +2543,7 @@ function draw(){
   G.pocketing.forEach(function(p){
     var t = Math.min(1, p.t);
     var x = p.x + (p.px - p.x) * t, y = p.y + (p.py - p.y) * t;
-    drawBallShape(x, y, p.r * (1 - t * 0.75), p.color, p.num, p.stripe, p.num === 0, 1 - t * 0.35);
+    drawBallShape(x, y, p.r * (1 - t * 0.75), p.color, p.num, p.stripe, p.num === 0, 1 - t * 0.35, p.ball);
   });
   if (G.state === "thrust" || (G.state === "rolling" && G.stickAnim > 0)){
     var dx = Math.cos(G.aimAngle), dy = Math.sin(G.aimAngle);
@@ -3736,7 +3772,10 @@ window.BilliardGame = {
   loadStage: loadStage, shoot: shoot, shootWithPower: shootWithPower, setPower: setPower,
   aimAt: function(x, y){ clearTargetSelection(); G.aimTarget = Math.atan2(y - G.cue.y, x - G.cue.x); G.aimAngle = G.aimTarget; },
   toggleFullscreen: toggleFullscreen,
-  cuePos: function(){ return {x:G.cue.x, y:G.cue.y}; },
+  cuePos: function(){ return {x:G.cue.x, y:G.cue.y, vx:G.cue.vx, vy:G.cue.vy,
+    numDir:{x:G.cue.numDir.x, y:G.cue.numDir.y, z:G.cue.numDir.z},
+    stripeDir:{x:G.cue.stripeDir.x, y:G.cue.stripeDir.y, z:G.cue.stripeDir.z},
+    marks:G.cue.marks.map(function(m){ return {x:m.x, y:m.y, z:m.z}; })}; },
   ballPos: function(){ return G.balls.filter(function(b){return !b.pocketed;})
     .map(function(b){ return {num:b.num, x:b.x, y:b.y}; }); }
 };
