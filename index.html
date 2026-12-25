@@ -162,15 +162,7 @@
     26%{transform:scale(1)}78%{opacity:1;transform:scale(1.03) translateY(-6px)}
     100%{opacity:0;transform:scale(1.08) translateY(-26px)}}
   @media (prefers-reduced-motion:reduce){#praise.show{animation-duration:.01s;opacity:1}}
-  /* Banner ball-in-hand + toast */
-  #placeBanner{position:absolute;z-index:14;left:50%;bottom:14px;transform:translateX(-50%);
-    display:none;align-items:center;gap:10px;background:rgba(10,22,15,.92);border:1.5px solid #ffc93c;
-    border-radius:16px;padding:8px 10px 8px 16px;box-shadow:0 12px 30px rgba(0,0,0,.6);
-    font-weight:800;font-size:14.5px;color:#ffe9bd;white-space:nowrap;max-width:96%}
-  #placeBanner.open{display:flex}
-  #placeBanner button{background:linear-gradient(180deg,#ffd98a,#f0a832);color:#2a1a05;border:none;
-    border-radius:11px;padding:0 16px;font-weight:900;min-height:42px}
-  #placeBanner button:disabled{opacity:.45}
+  /* Toast pemberitahuan singkat */
   #toast{position:absolute;z-index:17;left:50%;top:64px;transform:translateX(-50%) translateY(-8px);
     background:rgba(10,22,15,.94);border:1.5px solid #ffc93c;color:#ffe9bd;border-radius:13px;
     padding:9px 16px;font-weight:800;font-size:14.5px;opacity:0;pointer-events:none;transition:.22s;
@@ -385,8 +377,6 @@
       bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
       min-width:104px;min-height:46px;font-size:16px;border-radius:14px}
     #fullscreenBtn:active{transform:translateX(-50%) translateY(2px)}
-    #placeBanner{bottom:118px;font-size:12.5px;padding:6px 8px 6px 12px;gap:7px}
-    #placeBanner button{padding:0 11px;min-height:38px}
     .hud-btns .icon-btn.off{opacity:.38}
     .icon-btn{padding:0 2px;min-height:36px;border-radius:9px;white-space:nowrap}
     .stage-grid{grid-template-columns:repeat(5,1fr)}
@@ -623,8 +613,6 @@
       bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
       min-width:104px;min-height:46px;font-size:16px;border-radius:14px}
     #fullscreenBtn:active{transform:translateX(-50%) translateY(2px)}
-    #placeBanner{bottom:118px;font-size:12.5px;padding:6px 8px 6px 12px;gap:7px}
-    #placeBanner button{padding:0 11px;min-height:38px}
     .hud-btns .icon-btn.off{opacity:.38}
     .icon-btn{padding:0 2px;min-height:36px;border-radius:9px;white-space:nowrap}
     .stage-grid{grid-template-columns:repeat(5,1fr)}
@@ -923,7 +911,6 @@
     #spinGroup label{font-size:10px}
     #spinBall{width:44px;height:44px}
     #fullscreenBtn{bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #placeBanner{bottom:64px}
   }
   /* Landscape pendek: strip satu baris ramping DI BAWAH meja
      (bukan overlay lagi) — meja menyusut sedikit tapi tidak pernah
@@ -1131,11 +1118,6 @@
     78%{opacity:1}100%{opacity:0;transform:scale(1.02) translateY(-14px)}}
   #toast{background:rgba(25,35,41,.96);border:1px solid var(--gold);color:var(--text);
     border-radius:10px;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.55)}
-  #placeBanner{background:rgba(25,35,41,.96);border:1px solid var(--gold);
-    border-radius:12px;color:var(--text);font-weight:600}
-  #placeBanner button{background:linear-gradient(180deg,var(--gold-soft),var(--gold));
-    color:#241A05;border-radius:9px;font-family:var(--font-display);font-weight:700;
-    font-size:17px;letter-spacing:.5px;min-height:44px}
 
   /* ---------- Overlay & panel ---------- */
   .overlay{background:rgba(10,14,17,.78)}
@@ -1656,7 +1638,6 @@
   }
   @media (max-width:640px) and (orientation:portrait){
     #fullscreenBtn{bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #placeBanner{bottom:52px}
   }
   /* HP landscape pendek: dock satu baris setipis mungkin,
      sisa tinggi layar semaksimalnya untuk meja */
@@ -1729,7 +1710,6 @@
       <div class="rail-foot" id="powerReadout">LEPAS = TEMBAK</div>
     </div>
     <div id="canvasWrap"><canvas id="game" tabindex="-1"></canvas>
-      <div id="placeBanner"><span>✋ Geser bola putih ke mana saja</span><button id="placeDoneBtn" type="button">Siap Main ✓</button></div>
     </div>
     <div class="side-rail" id="gearRail" role="slider" tabindex="0"
          aria-label="Penggeser bidik halus. Geser ke atas atau bawah untuk memutar bidikan sedikit demi sedikit">
@@ -2442,7 +2422,7 @@ var G = {
   sound:true, fineDir:0, lastTime:0, paused:false,
   order:[], timer:0, timerMax:0, lastTimerSec:-1,
   shotPockets:0, firstContact:null, bonusCoins:0, foulShot:false,
-  placeValid:true, coinsEarned:0,
+  placeValid:true, ballInHand:false, ballInHandFromItem:false, coinsEarned:0,
   combo:0, itemsUsed:{undo:false, guide:false, hand:false},
   guideBoost:false, snapshot:null
 };
@@ -2470,6 +2450,7 @@ function loadStage(s){
   if (s >= 41 && gen.balls.length >= 5) nums[gen.balls.length - 1] = 8;
   G.balls = gen.balls.map(function(p, idx){ return makeBall(nums[idx], p.x, p.y, false); });
   G.shotsUsed = 0; G.score = 0; G.state = "aim"; G.paused = false;
+  G.ballInHand = false; G.ballInHandFromItem = false; placeDrag = null;
   G.shotPockets = 0; G.firstContact = null; G.bonusCoins = 0; G.foulShot = false;
   G.coinsEarned = 0; G.combo = 0; G.guideBoost = false; G.snapshot = null;
   G.itemsUsed = {undo:false, guide:false, hand:false}; // item 1x per level
@@ -2484,7 +2465,6 @@ function loadStage(s){
     }
   }
   G.timerMax = G.cfg.timer || 0; G.timer = G.timerMax; G.lastTimerSec = -1;
-  document.getElementById("placeBanner").classList.remove("open");
   document.getElementById("pauseOverlay").classList.remove("open");
   G.pocketing = []; G.scratchPending = false; G.cuePocketed = false; G.stickAnim = 0;
   G.targetBall = null;
@@ -2568,11 +2548,11 @@ function updateTimerHUD(){
   var req = requiredBall();
   var frac = G.timerMax ? Math.max(0, G.timer / G.timerMax) : 0;
   document.getElementById("timerFill").style.width = (frac * 100) + "%";
-  wrapT.classList.toggle("danger", G.timer <= 4 && G.state === "aim");
+  wrapT.classList.toggle("danger", G.timer <= 4 && G.state === "aim" && !G.ballInHand);
   document.getElementById("timerText").textContent =
     "🎯 WAJIB BOLA " + (req ? req.num : "-") + "  •  ⏱ " +
     Math.max(0, G.timer).toFixed(1) + " detik" +
-    (G.state === "place" ? "  •  atur bola putih dulu" : "");
+    (G.ballInHand ? "  •  atur bola putih dulu" : "");
 }
 
 /* ================= Strip bawah: misi, combo, bintang live, item ====
@@ -2652,8 +2632,9 @@ function updateStrip(){
              busy || !G.snapshot);
   setItemBtn("guideBtn", "guidePrice", ITEM_PRICES.guide, G.itemsUsed.guide, G.guideBoost,
              G.state !== "aim" || G.paused);
-  setItemBtn("handBtn", "handPrice", ITEM_PRICES.hand, G.itemsUsed.hand, false,
-             G.state !== "aim" || G.paused);
+  setItemBtn("handBtn", "handPrice", ITEM_PRICES.hand, G.itemsUsed.hand,
+             G.ballInHand && G.ballInHandFromItem,
+             G.state !== "aim" || G.paused || G.ballInHand);
 }
 function itemBlocked(kind){
   if (G.itemsUsed[kind] && !(kind === "guide" && G.guideBoost)){
@@ -2718,8 +2699,8 @@ function useUndoItem(){
   G.pocketing = []; G.scratchPending = false; G.cuePocketed = false;
   G.shotPockets = 0; G.firstContact = null; G.requiredAtShot = null;
   G.guideBoost = false; G.state = "aim";
+  G.ballInHand = false; G.ballInHandFromItem = false; placeDrag = null;
   G.timer = G.timerMax; G.lastTimerSec = -1;
-  document.getElementById("placeBanner").classList.remove("open");
   cancelPullState(); G.pullTarget = 0; setPull(0);
   sfxSelect();
   showToast("↩ Undo! Keadaan sebelum tembakan terakhir dipulihkan.");
@@ -2737,17 +2718,23 @@ function useGuideItem(){
   updateHUD();
 }
 function useHandItem(){
+  if (G.ballInHand){
+    sfxLocked();
+    showToast("Bola putih sudah bebas digeser — pindah sepuasnya sebelum menembak.");
+    return;
+  }
   if (itemBlocked("hand")) return;
   if (G.state !== "aim"){
     sfxLocked();
-    showToast(G.state === "place" ? "Bola putih sudah bebas digeser." : "Bebas dipakai saat membidik.");
+    showToast("Bebas dipakai saat membidik.");
     return;
   }
   spendCoins("hand");
   G.itemsUsed.hand = true;
   sfxSelect();
-  enterPlacement();
-  showToast("✋ Bebas aktif — geser bola putih ke posisi terbaikmu!");
+  // Tangan muncul menempel di bola putih; arah bidik yang sudah diatur
+  // dipertahankan, kesempatan pindah baru hilang saat ditembakkan.
+  enterPlacement({fromItem:true, keepAim:true});
   updateHUD();
 }
 document.getElementById("undoBtn").addEventListener("click", function(){ useUndoItem(); this.blur(); });
@@ -2852,7 +2839,9 @@ function sfxStart(){
 }
 function sfxTick(zone){
   noteSfx("tick-" + zone);
-  tone(zone === "high" ? 940 : (zone === "medium" ? 700 : 520), 0.06, 0.07, "sine");
+  var freq = {"low":520, "low-medium":610, "medium":700,
+              "medium-high":820, "high":940}[zone] || 520;
+  tone(freq, 0.06, 0.07, "sine");
 }
 function sfxCancel(){ noteSfx("cancel"); tone(310, 0.12, 0.08, "sine", 0, 215); }
 function sfxWhoosh(power){
@@ -2958,19 +2947,49 @@ function anyMoving(){
 }
 /* ================= Tarikan tenaga (bar kiri) =================
    Tekan-tahan bar lalu tarik ke bawah: fraksi tarikan 0..1 menentukan
-   tenaga (LOW <40%, MEDIUM 40–75%, HIGH ≥75%). Lepas = tongkat
-   menghentak maju lalu bola meluncur. Tarikan <5% (zona BATAL) yang
-   dilepas membatalkan tembakan tanpa mengurangi jatah. */
+   tenaga. Lima tingkat rasa — low, low-medium, medium, medium-high,
+   high — TANPA tulisan/label dan TANPA garis pemisah di bar (bar tetap
+   satu gradasi menyatu); tingkatnya hanya terasa dari kecepatan bola
+   dan bunyi tick halus saat melewati batas tingkat. Di antara titik
+   tingkat, kecepatan diinterpolasi mulus (smoothstep) jadi tidak ada
+   lompatan: low tidak terlalu lambat, medium tidak langsung terlalu
+   kencang, tarikan penuh tetap paling kencang seperti sebelumnya.
+   Lepas = tongkat menghentak maju lalu bola meluncur. Tarikan <5%
+   (zona BATAL) yang dilepas membatalkan tembakan tanpa mengurangi
+   jatah. Berlaku sama untuk tarikan bar dan tahan-lepas Spasi, karena
+   keduanya lewat shootWithPower -> launchBall -> speedForPull. */
 var CANCEL_PULL = 0.05;
+/* Titik tingkat: [fraksi tarikan, kecepatan awal bola putih].
+   Kecepatan maksimum (tarikan penuh) sama persis seperti sebelumnya:
+   180 + 1320 = 1500 sebelum pengali power cue. */
+var POWER_LEVELS = [
+  [0.05, 240],   // baru lewat batas batal: pelan terkendali
+  [0.20, 420],   // low
+  [0.40, 620],   // low-medium
+  [0.60, 840],   // medium
+  [0.80, 1140],  // medium-high
+  [1.00, 1500]   // high / penuh
+];
+function speedForPull(frac){
+  frac = Math.max(0, Math.min(1, frac));
+  if (frac <= POWER_LEVELS[0][0]) return POWER_LEVELS[0][1];
+  for (var i = 1; i < POWER_LEVELS.length; i++){
+    if (frac <= POWER_LEVELS[i][0]){
+      var a = POWER_LEVELS[i - 1], b = POWER_LEVELS[i];
+      var t = (frac - a[0]) / (b[0] - a[0]);
+      t = t * t * (3 - 2 * t); // smoothstep: landai di tiap tingkat
+      return a[1] + (b[1] - a[1]) * t;
+    }
+  }
+  return POWER_LEVELS[POWER_LEVELS.length - 1][1];
+}
 function pullZone(frac){
   if (frac < CANCEL_PULL) return "cancel";
-  if (frac < 0.40) return "low";
-  if (frac < 0.75) return "medium";
+  if (frac < 0.30) return "low";
+  if (frac < 0.50) return "low-medium";
+  if (frac < 0.70) return "medium";
+  if (frac < 0.90) return "medium-high";
   return "high";
-}
-function zoneLabel(frac){
-  var z = pullZone(frac);
-  return z === "cancel" ? "BATAL" : z.toUpperCase();
 }
 var lastPullZone = "cancel";
 function setPull(frac){
@@ -3007,7 +3026,15 @@ function cancelShot(){
 }
 function shootWithPower(frac){
   if (G.state !== "aim" || G.paused) return false;
-  if (frac < CANCEL_PULL){ cancelShot(); return false; }
+  if (frac < CANCEL_PULL){ cancelShot(); return false; } // batal: kesempatan pindah tetap ada
+  if (G.ballInHand && !updatePlaceValidity()){
+    // Bola putih di posisi belum boleh (lingkaran merah): tembakan tidak
+    // jalan, kesempatan memindah tetap ada sampai posisi valid.
+    sfxLocked();
+    showToast("Posisi bola putih belum bebas — geser ke tempat kosong dulu.");
+    G.pullTarget = 0;
+    return false;
+  }
   if (G.cfg.ordered){
     var req = requiredBall(), pred = aimPrediction();
     if (req && pred.hit && pred.hit.type === "ball" && pred.hit.ball.num !== req.num){
@@ -3017,6 +3044,7 @@ function shootWithPower(frac){
       return false;
     }
   }
+  clearBallInHand(); // tembakan benar-benar dilepas: kesempatan pindah hilang
   G.pendingPower = frac;
   G.thrustFrom = frac;
   sfxWhoosh(frac); // tongkat menghentak maju
@@ -3030,7 +3058,7 @@ function launchBall(){
   G.snapshot = takeSnapshot(); // untuk item Undo
   G.guideBoost = false;        // Bidik+ terpakai di tembakan ini
   var frac = G.pendingPower;
-  var speed = (180 + Math.pow(frac, 1.15) * 1320) * currentCue().power;
+  var speed = speedForPull(frac) * currentCue().power;
   G.cue.vx = Math.cos(G.aimAngle) * speed;
   G.cue.vy = Math.sin(G.aimAngle) * speed;
   G.cue.spinApplied = false;
@@ -3244,19 +3272,31 @@ function respawnCue(){
   G.cue.x = TABLE.cue[0]; G.cue.y = TABLE.cue[1];
   G.cue.vx = 0; G.cue.vy = 0; G.cue.pocketed = false;
 }
-function enterPlacement(){
-  G.state = "place";
-  document.getElementById("placeBanner").classList.add("open");
+/* Ball-in-hand (foul/scratch/timeout/item Bebas): TANPA banner/tombol
+   yang menutupi meja. Penandanya gambar tangan yang menempel mengikuti
+   bola putih (drawPlacementHand) selama fase ini. Kesempatan memindah
+   TIDAK hilang saat drag dilepas: selama tembakan belum ditembakkan,
+   bola putih boleh dipindah berkali-kali ke mana pun di area meja
+   (posisi valid), diselingi bidik bebas (drag di area meja lain).
+   Fase ini baru berakhir saat tembakan benar-benar ditembakkan
+   (shootWithPower yang lolos); tarikan yang dibatalkan tidak
+   mengakhirinya. Karena itu fase ini flag di mode bidik, bukan state
+   terpisah — bidik, gear halus, efek, dan bar tenaga tetap jalan. */
+function enterPlacement(opts){
+  opts = opts || {};
+  G.state = "aim";
+  G.ballInHand = true;
+  G.ballInHandFromItem = !!opts.fromItem;
+  placeDrag = null;
+  G.timer = G.timerMax; G.lastTimerSec = -1; // timer urut jeda selama fase ini
+  if (!opts.keepAim){ aimAtNearest(); G.aimTarget = G.aimAngle; }
   updatePlaceValidity();
-  showToast("✋ Ball in hand — geser bola putih ke mana saja, lalu tekan Siap Main");
   updateHUD();
 }
-function exitPlacement(){
-  document.getElementById("placeBanner").classList.remove("open");
-  G.state = "aim";
-  G.timer = G.timerMax; G.lastTimerSec = -1;
-  aimAtNearest(); G.aimTarget = G.aimAngle;
-  updateHUD();
+function clearBallInHand(){
+  G.ballInHand = false;
+  G.ballInHandFromItem = false;
+  placeDrag = null;
 }
 function updatePlaceValidity(){
   var ok = insideTable(G.cue.x, G.cue.y, BALL_R + 1);
@@ -3270,7 +3310,6 @@ function updatePlaceValidity(){
     if (Math.hypot(pk.x - G.cue.x, pk.y - G.cue.y) < 40) ok = false;
   });
   G.placeValid = ok;
-  document.getElementById("placeDoneBtn").disabled = !ok;
   return ok;
 }
 function endOfTurn(){
@@ -3672,7 +3711,7 @@ function rayToCushion(x, y, dx, dy){
   return t > 1e8 ? 320 : Math.max(0, t);
 }
 function drawAim(){
-  if (G.state !== "aim" || G.cue.pocketed) return;
+  if (G.state !== "aim" || G.cue.pocketed || placeDrag) return;
   var pred = aimPrediction();
   var dx = Math.cos(G.aimAngle), dy = Math.sin(G.aimAngle);
   ctx.save();
@@ -3874,6 +3913,109 @@ function drawTargetRing(){
   }
   ctx.restore();
 }
+/* Gambar tangan ball-in-hand: menempel di bola putih ke mana pun bola
+   digeser, sebagai penanda bola sedang dipegang. Digambar di canvas
+   (bukan emoji/teks) supaya selalu sinkron dengan posisi bola.
+   Lingkaran putus-putus hijau = posisi boleh dilepas; merah berdenyut
+   = belum boleh (numpuk bola lain / keluar meja / dekat lubang). */
+var reducedMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+function drawPlacementHand(){
+  var now = performance.now();
+  var calm = reducedMotionMQ.matches;
+  // --- lingkaran validitas di sekeliling bola ---
+  ctx.save();
+  if (!G.placeValid){
+    var pulse = calm ? 0 : Math.sin(now / 160) * 1.6;
+    ctx.strokeStyle = "rgba(228,92,85,.28)";
+    ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.arc(G.cue.x, G.cue.y, BALL_R + 9 + pulse, 0, 6.29); ctx.stroke();
+    ctx.strokeStyle = "#E45C55";
+  } else {
+    ctx.strokeStyle = "#36C98B";
+  }
+  ctx.lineWidth = 3;
+  ctx.setLineDash([7, 6]);
+  ctx.lineDashOffset = calm ? 0 : -now / 45;
+  ctx.beginPath(); ctx.arc(G.cue.x, G.cue.y, BALL_R + 9, 0, 6.29); ctx.stroke();
+  ctx.restore();
+
+  // --- tangan menggenggam dari kanan-atas bola ---
+  // Skala dijaga supaya tangan tetap terbaca di HP portrait (meja kecil)
+  // tanpa jadi raksasa di desktop.
+  var f = Math.max(1, Math.min(2, 38 / (58 * (view.scale || 1))));
+  var bob = (calm || placeDrag) ? 0 : Math.sin(now / 420) * 1.6;
+  ctx.save();
+  ctx.translate(G.cue.x + 17 * f, G.cue.y - 21 * f + bob);
+  ctx.rotate(0.38 + (calm || placeDrag ? 0 : Math.sin(now / 640) * 0.03));
+  ctx.scale(f, f);
+  // bayangan lembut di atas kain meja
+  ctx.fillStyle = "rgba(0,0,0,.30)";
+  ctx.beginPath(); ctx.ellipse(2, 16, 24, 8, 0, 0, 6.29); ctx.fill();
+
+  var skin = ctx.createLinearGradient(-18, -34, 16, 16);
+  skin.addColorStop(0, "#F6CD96");
+  skin.addColorStop(0.55, "#EDB877");
+  skin.addColorStop(1, "#D89454");
+  ctx.fillStyle = skin;
+  ctx.strokeStyle = "rgba(96,52,18,.55)";
+  ctx.lineWidth = 1.5;
+  ctx.lineCap = "round";
+
+  function capsule(x1, y1, x2, y2, w){
+    ctx.lineWidth = w;
+    ctx.strokeStyle = skin;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(96,52,18,.45)";
+    var a = Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2;
+    var ox = Math.cos(a) * w / 2, oy = Math.sin(a) * w / 2;
+    ctx.beginPath();
+    ctx.moveTo(x1 + ox, y1 + oy); ctx.lineTo(x2 + ox, y2 + oy);
+    ctx.moveTo(x1 - ox, y1 - oy); ctx.lineTo(x2 - ox, y2 - oy);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(x2, y2, w / 2, 0, 6.29); ctx.stroke();
+  }
+  // jempol di sisi kiri, menekan sisi bola
+  capsule(-13, -10, -23, 5, 9.5);
+  // empat jari menjulur ke bawah menggenggam bola (panjang beda-beda)
+  capsule(-14.5, -12, -15.5, 9, 8.6);   // telunjuk
+  capsule(-5, -13, -5.5, 13, 8.8);      // tengah
+  capsule(4.5, -13, 4.5, 11, 8.6);      // manis
+  capsule(13.5, -11, 14.5, 5, 7.8);     // kelingking
+  // punggung tangan / telapak
+  ctx.fillStyle = skin;
+  ctx.strokeStyle = "rgba(96,52,18,.55)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.ellipse(0, -15, 19.5, 16.5, 0, 0, 6.29); ctx.fill(); ctx.stroke();
+  // pergelangan + manset lengan (emerald, senada meja)
+  ctx.fillStyle = skin;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-12.5, -44, 25, 22, 7); else ctx.rect(-12.5, -44, 25, 22);
+  ctx.fill(); ctx.stroke();
+  var cuff = ctx.createLinearGradient(0, -52, 0, -36);
+  cuff.addColorStop(0, "#12805C");
+  cuff.addColorStop(1, "#0A4D2A");
+  ctx.fillStyle = cuff;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-15.5, -52, 31, 17, 6); else ctx.rect(-15.5, -52, 31, 17);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(229,184,75,.9)";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-15.5, -37.5); ctx.lineTo(15.5, -37.5); ctx.stroke();
+  // garis buku jari halus
+  ctx.strokeStyle = "rgba(96,52,18,.35)";
+  ctx.lineWidth = 1.3;
+  [[-15, 1], [-5.5, 4.5], [4.5, 3], [14, -2]].forEach(function(k){
+    ctx.beginPath(); ctx.arc(k[0], k[1], 3.4, 0.25, Math.PI - 0.25); ctx.stroke();
+  });
+  // kuku di ujung jari
+  ctx.fillStyle = "rgba(255,240,224,.85)";
+  [[-15.5, 8], [-5.5, 12], [4.5, 10], [14.5, 4], [-22.5, 4]].forEach(function(n){
+    ctx.beginPath(); ctx.ellipse(n[0], n[1], 2.5, 3.1, 0, 0, 6.29); ctx.fill();
+  });
+  ctx.restore();
+}
+
 function draw(){
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -3889,7 +4031,7 @@ function draw(){
   G.balls.forEach(function(b){
     if (!b.pocketed) drawBallShape(b.x, b.y, b.r, b.color, b.num, b.stripe, false, 1, b);
   });
-  if (G.cfg && G.cfg.ordered && (G.state === "aim" || G.state === "place")){
+  if (G.cfg && G.cfg.ordered && G.state === "aim"){
     var reqB = requiredBall(), nowMs = performance.now();
     G.balls.forEach(function(b){
       if (b.pocketed) return;
@@ -3920,13 +4062,7 @@ function draw(){
   }
   drawTargetRing();
   if (!G.cue.pocketed) drawBallShape(G.cue.x, G.cue.y, G.cue.r, G.cue.color, 0, false, true, 1, G.cue);
-  if (G.state === "place"){
-    ctx.save();
-    ctx.strokeStyle = G.placeValid ? "#36C98B" : "#E45C55";
-    ctx.lineWidth = 3; ctx.setLineDash([7, 6]);
-    ctx.beginPath(); ctx.arc(G.cue.x, G.cue.y, BALL_R + 9, 0, 6.29); ctx.stroke();
-    ctx.restore();
-  }
+  if (G.ballInHand && G.state === "aim") drawPlacementHand();
   // Animasi bola masuk lubang
   G.pocketing.forEach(function(p){
     var t = Math.min(1, p.t);
@@ -3975,8 +4111,9 @@ function frame(ts){
     G.thrustT += dt / 0.10;
     if (G.thrustT >= 1) launchBall();
   }
-  // Timer mode urut: hanya berjalan saat membidik
-  if (G.cfg && G.cfg.ordered && G.state === "aim" && !spinZoomOpen &&
+  // Timer mode urut: berjalan saat membidik, jeda selama ball-in-hand
+  // (kesempatan memindah bola putih hanya hilang saat ditembakkan).
+  if (G.cfg && G.cfg.ordered && G.state === "aim" && !G.ballInHand && !spinZoomOpen &&
       !document.getElementById("menuOverlay").classList.contains("open") &&
       !document.getElementById("resultOverlay").classList.contains("open")){
     G.timer -= dt;
@@ -4113,7 +4250,7 @@ function setStickHover(on){
 function clearTargetSelection(){ G.targetBall = null; }
 function canQuickAim(){
   return G.state === "aim" && !G.cue.pocketed && !tutorialOpen &&
-         !pullDrag && !spaceCharge && !gearDrag;
+         !pullDrag && !spaceCharge && !gearDrag && !placeDrag;
 }
 /* Bola target terdekat dari titik logis. Area tap dihitung dalam px
    LAYAR (bukan satuan meja): di portrait HP meja mengecil sampai bola
@@ -4166,20 +4303,34 @@ function endAimDrag(e){
   }
 }
 var placeDrag = null;
+/* Apakah sentuhan ini memegang bola putih? Area sentuhnya diperbesar
+   (ramah jari, termasuk area gambar tangan di sekitar bola), tapi tap
+   yang lebih dekat ke bola target tetap milik bidik cepat. */
+function cueGrabbed(pt, e, tapBall){
+  var screenPx = e.pointerType === "touch" ? 46 : 34;
+  var grabR = Math.min(64, Math.max(BALL_R + 12, screenPx / (view.scale || 1)));
+  var cueD = Math.hypot(pt.x - G.cue.x, pt.y - G.cue.y);
+  if (cueD > grabR) return false;
+  if (tapBall && Math.hypot(pt.x - tapBall.x, pt.y - tapBall.y) < cueD) return false;
+  return true;
+}
 canvas.addEventListener("pointerdown", function(e){
   if (e.pointerType === "mouse" && e.button !== 0) return;
   if (e.isPrimary === false) return;
   if (G.paused) return;
   var pt = pointerToLogical(e);
-  if (G.state === "place"){
-    placeDrag = {id:e.pointerId};
-    G.cue.x = pt.x; G.cue.y = pt.y;
+  if (G.state !== "aim" || aimDrag || placeDrag) return;
+  var tapBall = canQuickAim() ? ballAtPoint(pt, ballTapScreenPx(e)) : null;
+  if (G.ballInHand && cueGrabbed(pt, e, tapBall)){
+    // Pegang bola putih untuk dipindah. Offset pegangan dipertahankan
+    // supaya bola tidak loncat ke titik jari; tangan mengikuti selama
+    // drag, dan melepas drag TIDAK mengakhiri kesempatan memindah.
+    placeDrag = {id:e.pointerId, x:G.cue.x, y:G.cue.y,
+                 offX:G.cue.x - pt.x, offY:G.cue.y - pt.y};
     updatePlaceValidity();
     try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
     return;
   }
-  if (G.state !== "aim" || aimDrag) return;
-  var tapBall = canQuickAim() ? ballAtPoint(pt, ballTapScreenPx(e)) : null;
   aimDrag = {
     id:e.pointerId, startX:e.clientX, startY:e.clientY, active:false,
     startAimAngle:G.aimAngle,
@@ -4203,11 +4354,13 @@ canvas.addEventListener("pointerdown", function(e){
   try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
 });
 canvas.addEventListener("pointermove", function(e){
-  if (placeDrag && placeDrag.id === e.pointerId && G.state === "place"){
+  if (placeDrag && placeDrag.id === e.pointerId && G.ballInHand){
     var ppt = pointerToLogical(e);
+    placeDrag.x = ppt.x + placeDrag.offX;
+    placeDrag.y = ppt.y + placeDrag.offY;
     // Ikuti jari dengan halus (lerp), tidak loncat
-    G.cue.x += (ppt.x - G.cue.x) * 0.65;
-    G.cue.y += (ppt.y - G.cue.y) * 0.65;
+    G.cue.x += (placeDrag.x - G.cue.x) * 0.65;
+    G.cue.y += (placeDrag.y - G.cue.y) * 0.65;
     updatePlaceValidity();
     return;
   }
@@ -4215,7 +4368,9 @@ canvas.addEventListener("pointermove", function(e){
     if (e.pointerType === "mouse" || e.pointerType === "pen"){
       var hoverPt = pointerToLogical(e);
       setStickHover(pointOnCueStick(hoverPt));
-      canvas.style.cursor = (canQuickAim() && ballAtPoint(hoverPt)) ? "pointer" : "";
+      canvas.style.cursor = (G.ballInHand && G.state === "aim" && cueGrabbed(hoverPt, e, null))
+        ? "grab"
+        : ((canQuickAim() && ballAtPoint(hoverPt)) ? "pointer" : "");
     }
     return;
   }
@@ -4239,14 +4394,40 @@ canvas.addEventListener("pointermove", function(e){
    tap area kosong/bola putih tidak mengubah arah. */
 function finishAimPointer(e){
   if (placeDrag && placeDrag.id === e.pointerId){
+    var lastX = placeDrag.x, lastY = placeDrag.y;
+    var offX = placeDrag.offX, offY = placeDrag.offY;
     placeDrag = null;
-    updatePlaceValidity();
+    if (G.ballInHand){
+      // Bola berhenti persis di titik lepas (bukan tertinggal lerp drag).
+      // lostpointercapture bisa membawa koordinat kosong, jadi untuk
+      // event itu pakai posisi terakhir yang tercatat. Melepas drag
+      // TIDAK mengakhiri kesempatan memindah: tangan tetap menempel,
+      // pemain boleh bidik dulu lalu memindah lagi, berkali-kali,
+      // sampai tembakan benar-benar ditembakkan. Posisi belum boleh
+      // ditandai lingkaran merah dan tidak bisa ditembak dari situ.
+      if (e.type === "pointerup"){
+        var pt = pointerToLogical(e);
+        G.cue.x = pt.x + offX; G.cue.y = pt.y + offY;
+      } else { G.cue.x = lastX; G.cue.y = lastY; }
+      if (!updatePlaceValidity()) sfxLocked();
+      updateHUD();
+    }
     return;
   }
   endAimDrag(e); // lepas = kunci arah, bukan tembak
 }
 canvas.addEventListener("pointerup", finishAimPointer);
-canvas.addEventListener("pointercancel", endAimDrag);
+/* pointercancel (sentuhan terputus sistem): drag berhenti, fase
+   ball-in-hand tetap berjalan (tangan tetap ada) dan bola bisa
+   digeser lagi. */
+canvas.addEventListener("pointercancel", function(e){
+  if (placeDrag && placeDrag.id === e.pointerId){
+    placeDrag = null;
+    updatePlaceValidity();
+    return;
+  }
+  endAimDrag(e);
+});
 /* Di sebagian Chrome HP lostpointercapture bisa datang sebelum
    pointerup; perlakukan sama supaya tap bola tidak hilang. Sesudah
    pointerup normal aimDrag sudah kosong, jadi ini tidak dobel. */
@@ -4461,6 +4642,18 @@ document.addEventListener("keydown", function(e){
     if (e.key === "Escape") closeMenu();
     return;
   }
+  if (G.ballInHand && !G.paused && !e.shiftKey && e.key.indexOf("Arrow") === 0){
+    // Keyboard selama ball-in-hand: panah memindah bola putih
+    // berkali-kali (Shift+panah tetap bidik halus di bawah).
+    // Kesempatan pindah hanya hilang saat tembakan ditembakkan.
+    var step = 9;
+    if (e.key === "ArrowLeft") G.cue.x -= step;
+    else if (e.key === "ArrowRight") G.cue.x += step;
+    else if (e.key === "ArrowUp") G.cue.y -= step;
+    else if (e.key === "ArrowDown") G.cue.y += step;
+    updatePlaceValidity();
+    e.preventDefault(); return;
+  }
   if (e.key === "ArrowLeft"){ clearTargetSelection(); G.aimTarget -= e.shiftKey ? 0.0016 : 0.008; e.preventDefault(); }
   else if (e.key === "ArrowRight"){ clearTargetSelection(); G.aimTarget += e.shiftKey ? 0.0016 : 0.008; e.preventDefault(); }
   else if (e.key === "ArrowUp"){ if (G.state === "aim"){ clearTargetSelection(); G.aimTarget -= 0.008; } e.preventDefault(); }
@@ -4526,10 +4719,6 @@ document.getElementById("pauseRetry").addEventListener("click", function(){
 document.getElementById("pauseHome").addEventListener("click", function(){
   G.paused = false; document.getElementById("pauseOverlay").classList.remove("open");
   hideResult(); closeMenu(); openHome();
-});
-document.getElementById("placeDoneBtn").addEventListener("click", function(){
-  if (G.state === "place" && updatePlaceValidity()){ sfxSelect(); exitPlacement(); }
-  else { sfxLocked(); showToast("Posisi bola putih belum bebas — geser ke tempat kosong."); }
 });
 document.addEventListener("visibilitychange", function(){
   if (document.hidden && !homeOpen && !G.paused &&
@@ -5232,7 +5421,7 @@ var TUTORIAL_STEPS = [
   {title:"4. Efek Zoom", target:function(){ return document.getElementById("spinGroup").getBoundingClientRect(); },
    text:"Tap <b>bola EFEK</b> di pojok — bolanya <b>membesar ke tengah layar</b>, geser titik merah di bola besar itu (atas=maju, bawah=mundur, samping=belok), lalu tekan <b>Selesai</b>."},
   {title:"5. Item Bantuan", target:function(){ return document.getElementById("itemBar").getBoundingClientRect(); },
-   text:"Strip bawah: <b>misi, meter combo, dan peluang bintang</b> selalu terlihat. Item coin (maks <b>1x per level</b>): <b>↩ Undo</b> tembakan terakhir, <b>◎ Bidik+</b> garis super panjang, <b>✋ Bebas</b> geser bola putih ke mana saja."},
+   text:"Strip bawah: <b>misi, meter combo, dan peluang bintang</b> selalu terlihat. Item coin (maks <b>1x per level</b>): <b>↩ Undo</b> tembakan terakhir, <b>◎ Bidik+</b> garis super panjang, <b>✋ Bebas</b> geser bola putih ke mana saja. Sesudah foul/Bebas, <b>gambar tangan menempel di bola putih</b> — <b>drag bola putihnya</b> untuk memindah berkali-kali ke mana pun, <b>drag area meja lain</b> untuk bidik; kesempatan memindah baru hilang <b>saat bola ditembakkan</b>. Lingkaran merah berarti posisi itu belum boleh."},
   {title:"6. Coin, Urut & Meja", target:function(){ return document.getElementById("hud").getBoundingClientRect(); },
    text:"Jumlah bola <b>di-mix tiap level</b> (level rendah bisa ramai, ada level spesial 10 bola!) dan jatah tembak selalu adil: bola + margin. Menang dapat <b>🪙 Coin</b> buat <b>Cue grade C–S+</b>. Tiap 10 level bentuk meja berganti; 2 stage terakhir tiap 10 level adalah <b>Mode Urut + Waktu</b>."}
 ];
@@ -5331,6 +5520,7 @@ window.BilliardGame = {
             special:!!(G.cfg && G.cfg.special), combo:G.combo,
             itemsUsed:{undo:G.itemsUsed.undo, guide:G.itemsUsed.guide, hand:G.itemsUsed.hand},
             guideBoost:G.guideBoost, hasSnapshot:!!G.snapshot,
+            placing:G.ballInHand, ballInHand:G.ballInHand, placeValid:G.placeValid,
             spinX:G.spinX, spinY:G.spinY, spinZoomOpen:spinZoomOpen,
             fullscreen:isFullscreen(),
             nativeFullscreen:isNativeFullscreen(),
@@ -5357,6 +5547,7 @@ window.BilliardGame = {
             soundOn: G.sound, lastSfx: lastSfxName, sfxCount: sfxPlayCount};
   },
   loadStage: loadStage, shoot: shoot, shootWithPower: shootWithPower, setPower: setPower,
+  speedForPull: speedForPull, pullZone: pullZone,
   stageConfig: stageConfig, useUndoItem: useUndoItem, useGuideItem: useGuideItem,
   useHandItem: useHandItem, openSpinZoom: openSpinZoom, closeSpinZoom: closeSpinZoom,
   aimAt: function(x, y){ clearTargetSelection(); G.aimTarget = Math.atan2(y - G.cue.y, x - G.cue.x); G.aimAngle = G.aimTarget; },
