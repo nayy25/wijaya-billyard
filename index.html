@@ -747,6 +747,64 @@
     #parStat{display:none}
     .stage-badge span{display:none}
   }
+
+  } /* tutup @media (max-width:640px) lama yang belum tertutup di atas,
+       agar blok ikon HUD berikut berlaku di semua ukuran layar */
+  /* ---------- Tombol HUD ikon saja (tanpa label teks): deretan kecil
+     sesudah kotak TARGET di baris HUD atas, hemat halaman. Status
+     musik/suara mati = ikon redup + coret merah; keterangan lengkap
+     ada di title/tooltip + aria-label. Blok ini sengaja di akhir agar
+     menang atas aturan label ::before lama di semua breakpoint. */
+  #hud{padding-right:144px} /* ruang pill Menu Awal (lebar aslinya ~128px) */
+  .hud-btns{gap:6px;align-items:center}
+  .hud-btns .icon-btn{position:relative;flex:none;width:40px;height:40px;min-height:40px;
+    padding:0;display:inline-flex;align-items:center;justify-content:center;
+    border-radius:11px;font-size:17px;font-weight:900;line-height:1}
+  .hud-btns .icon-btn svg{width:20px;height:20px;display:block;pointer-events:none}
+  .hud-btns .icon-btn::before{content:none !important}
+  #tutorialBtn{padding:0}
+  .hud-btns .icon-btn.off{opacity:.55;color:#9fb3a4}
+  .hud-btns .icon-btn.off::after{content:"";position:absolute;left:50%;top:50%;
+    width:30px;height:2.5px;border-radius:2px;background:#ff7a6b;
+    transform:translate(-50%,-50%) rotate(-45deg);pointer-events:none}
+  #homeBtn.fs-on{background:rgba(255,201,60,.22);border-color:#ffc93c;color:#ffd98a}
+  @media (max-width:1120px) and (min-width:641px){
+    #hud{gap:6px}
+    .stage-badge{padding:4px 9px}
+    .stat{min-width:54px;padding:4px 6px}
+    .hud-btns{gap:5px}
+    .hud-btns .icon-btn{width:36px;height:36px;min-height:36px;border-radius:10px}
+    .hud-btns .icon-btn svg{width:18px;height:18px}
+    .hud-btns .icon-btn.off::after{width:27px}
+  }
+  @media (max-width:640px){
+    #hud{padding-right:0}
+    .hud-btns{margin-left:0;width:100%;gap:5px;justify-content:flex-end}
+    .hud-btns .icon-btn{flex:none;width:40px;height:38px;min-height:38px;border-radius:10px}
+    .hud-btns .icon-btn svg{width:19px;height:19px}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    /* HUD satu baris tipis di HP landscape: statistik ringkas + ikon
+       kecil sesudah TARGET, meja dapat sisa tinggi layar */
+    #hud{flex-wrap:nowrap;gap:4px;padding-right:140px}
+    .stage-badge{padding:2px 8px;white-space:nowrap}
+    .stage-badge b{font-size:13.5px}
+    .stage-badge span{display:inline;margin-left:5px;font-size:9px}
+    .stat{min-width:0;padding:1px 7px;white-space:nowrap}
+    .stat small{font-size:7.5px;letter-spacing:.3px}
+    .stat b{font-size:13.5px}
+    #ballsLeft{min-height:14px;max-width:110px;flex-wrap:nowrap;overflow:hidden}
+    .mini-ball{width:13px;height:13px;font-size:7.5px}
+    .mini-ball i{width:9px;height:9px}
+    .hud-btns{margin-left:auto;width:auto;gap:4px}
+    .hud-btns .icon-btn{width:38px;height:34px;min-height:34px;border-radius:9px}
+    .hud-btns .icon-btn svg{width:18px;height:18px}
+    .hud-btns .icon-btn.off::after{width:26px}
+  }
+  @media (orientation:landscape) and (max-height:540px) and (max-width:920px){
+    #parStat{display:none}
+    .stage-badge span{display:none}
+  }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b5436">
@@ -764,12 +822,12 @@
     <div class="stat"><small>Coin</small><b id="score">🪙 0</b></div>
     <div class="stat" id="parStat"><small>Target ★★★</small><b id="parInfo">–</b></div>
     <div class="hud-btns">
-      <button class="icon-btn" id="homeBtn" title="Layar Penuh (F)" aria-label="Layar Penuh">⛶ Penuh</button>
-      <button class="icon-btn" id="musicBtn" title="Musik nyala/mati" aria-label="Musik nyala atau mati">♪ Musik: Nyala</button>
-      <button class="icon-btn" id="soundBtn" title="Suara nyala/mati" aria-label="Suara nyala atau mati">Suara: Nyala</button>
-      <button class="icon-btn" id="pauseBtn" title="Jeda (P)" aria-label="Jeda permainan">⏸ Jeda</button>
-      <button class="icon-btn" id="retryBtn" title="Ulangi stage" aria-label="Ulangi stage">Ulangi</button>
-      <button class="icon-btn" id="menuBtn" title="Pilih Stage" aria-label="Pilih Stage">Pilih Stage</button>
+      <button class="icon-btn" id="homeBtn" title="Layar Penuh (F)" aria-label="Layar Penuh"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="icon-btn" id="musicBtn" title="Musik: Nyala — klik untuk matikan" aria-label="Musik nyala, klik untuk mematikan" aria-pressed="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor" stroke="none"/><circle cx="16.5" cy="16" r="2.6" fill="currentColor" stroke="none"/></svg></button>
+      <button class="icon-btn" id="soundBtn" title="Suara: Nyala — klik untuk matikan" aria-label="Suara nyala, klik untuk mematikan" aria-pressed="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z" fill="currentColor" stroke="none"/><path d="M15.8 9.2a4 4 0 0 1 0 5.6M18.3 6.7a7.6 7.6 0 0 1 0 10.6"/></svg></button>
+      <button class="icon-btn" id="pauseBtn" title="Jeda (P)" aria-label="Jeda permainan"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2" fill="currentColor" stroke="none"/></svg></button>
+      <button class="icon-btn" id="retryBtn" title="Ulangi stage" aria-label="Ulangi stage"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20.2 3.4v4.8h-4.8"/></svg></button>
+      <button class="icon-btn" id="menuBtn" title="Pilih Stage" aria-label="Pilih Stage"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></button>
       <button class="icon-btn" id="tutorialBtn" title="Tutorial" aria-label="Putar ulang tutorial">?</button>
     </div>
   </div>
@@ -1398,8 +1456,14 @@ var audioCtx = null, sfxGain = null, musicGain = null, noiseBuffer = null;
 var lastSfxName = "", sfxPlayCount = 0;
 var SOUND_KEY = "wijaya-billyard-sound-v1";
 try{ if (localStorage.getItem(SOUND_KEY) === "off") G.sound = false; }catch(e){}
-document.getElementById("soundBtn").textContent = "Suara: " + (G.sound ? "Nyala" : "Mati");
-document.getElementById("soundBtn").classList.toggle("off", !G.sound);
+function updateSoundBtn(){
+  var b = document.getElementById("soundBtn");
+  b.classList.toggle("off", !G.sound);
+  b.setAttribute("aria-pressed", G.sound ? "true" : "false");
+  b.title = G.sound ? "Suara: Nyala — klik untuk matikan" : "Suara: Mati — klik untuk nyalakan";
+  b.setAttribute("aria-label", G.sound ? "Suara nyala, klik untuk mematikan" : "Suara mati, klik untuk menyalakan");
+}
+updateSoundBtn();
 
 function ensureAudio(){
   if (!audioCtx){
@@ -3072,8 +3136,7 @@ document.getElementById("tutorialBtn").addEventListener("click", openTutorial);
 document.getElementById("soundBtn").addEventListener("click", function(){
   G.sound = !G.sound;
   try{ localStorage.setItem(SOUND_KEY, G.sound ? "on" : "off"); }catch(e){}
-  this.textContent = "Suara: " + (G.sound ? "Nyala" : "Mati");
-  this.classList.toggle("off", !G.sound);
+  updateSoundBtn();
 });
 var resetArmed = false;
 document.getElementById("resetBtn").addEventListener("click", function(){
@@ -3151,8 +3214,11 @@ function updateHomeLabels(){
   if (shopCoinEl) shopCoinEl.textContent = "🪙 " + progress.coins + " Coin";
   var label = "♪ MUSIK: " + (musicOn ? "NYALA" : "MATI");
   document.getElementById("homeMusicBtn").firstChild.textContent = label;
-  document.getElementById("musicBtn").textContent = "♪ Musik: " + (musicOn ? "Nyala" : "Mati");
-  document.getElementById("musicBtn").classList.toggle("off", !musicOn);
+  var mb = document.getElementById("musicBtn");
+  mb.classList.toggle("off", !musicOn);
+  mb.setAttribute("aria-pressed", musicOn ? "true" : "false");
+  mb.title = musicOn ? "Musik: Nyala — klik untuk matikan" : "Musik: Mati — klik untuk nyalakan";
+  mb.setAttribute("aria-label", musicOn ? "Musik nyala, klik untuk mematikan" : "Musik mati, klik untuk menyalakan");
 }
 function showHomeView(view){
   document.getElementById("homeMain").hidden = view !== "main";
@@ -3476,7 +3542,6 @@ function updateFullscreenButtons(){
   var on = isFullscreen();
   var hud = document.getElementById("homeBtn"); // tombol di bar HUD = layar penuh
   hud.classList.toggle("fs-on", on);
-  hud.textContent = on ? "🗗 Keluar Penuh" : "⛶ Penuh";
   hud.title = on ? "Keluar Layar Penuh (F)" : "Layar Penuh (F)";
   hud.setAttribute("aria-label", on ? "Keluar Layar Penuh" : "Layar Penuh");
   var home = document.getElementById("homeFullscreenBtn");
@@ -3628,7 +3693,7 @@ var TUTORIAL_STEPS = [
   {title:"3. Tembak", target:function(){ return document.getElementById("powerRail").getBoundingClientRect(); },
    text:"<b>Tarik bar TENAGA ke bawah</b> — makin jauh makin kencang. <b>Lepas = langsung menembak.</b> Tarik sangat kecil = batal."},
   {title:"4. Efek & Jeda", target:function(){ return document.getElementById("spinGroup").getBoundingClientRect(); },
-   text:"Tap <b>bola EFEK</b> untuk spin bola putih. Tombol <b>⏸ Jeda</b> di atas menghentikan waktu kapan pun."},
+   text:"Tap <b>bola EFEK</b> untuk spin bola putih. Tombol <b>ikon jeda (❚❚)</b> di atas menghentikan waktu kapan pun."},
   {title:"5. Coin, Urut & Meja", target:function(){ return document.getElementById("hud").getBoundingClientRect(); },
    text:"Menang stage dapat <b>🪙 Coin</b> buat beli <b>Cue grade C–S+</b> di Cue Shop. Tiap 10 level bentuk meja berganti, dan 2 stage terakhir tiap 10 level adalah <b>Mode Urut + Waktu</b>: bola lain dicoret, wajib urut, jangan sampai waktu habis!"}
 ];
