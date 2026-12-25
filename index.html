@@ -1561,6 +1561,135 @@
     .rail-title{font-size:11px;letter-spacing:0}
   }
 
+  /* ================================================================
+     Dock bawah ramping & kalem + meja lebih besar.
+     Strip bawah (misi/combo/bintang/Undo/Bidik+/Bebas/EFEK) dibuat
+     jauh lebih tipis, transparan, dan tidak mencolok; semua isinya
+     satu baris ringkas. Ruang yang terbebas otomatis jadi tinggi
+     meja karena #tableWrap flex:1, ditambah rel samping lebih
+     ramping dan lebar maksimum meja dinaikkan. Bola EFEK visualnya
+     kecil (pengaturan lewat zoom tengah), tapi area tap-nya tetap
+     besar: elemennya 38px, gambar bolanya hanya ~27px di tengah.
+     ================================================================ */
+  #app{max-width:1500px;padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #hud{width:min(100%,1420px);margin-inline:auto}
+  #tableWrap{width:min(100%,1420px);gap:6px}
+  #timerWrap{width:min(100%,1420px);height:20px;margin-top:3px}
+  #timerText{font-size:13px}
+  .side-rail{width:58px}
+  .rail-title{font-size:11px;letter-spacing:.6px}
+  #controls{width:min(100%,1420px);margin-top:4px;padding:3px 6px;border-radius:12px;
+    background:rgba(22,29,34,.72);border-color:rgba(53,67,74,.55);
+    box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  #missionPanel{padding:0 10px 0 2px;gap:10px}
+  .mission-main{gap:7px}
+  #missionBall{width:24px;height:24px;font-size:11px}
+  #missionBall i{width:16px;height:16px}
+  .mission-texts{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .mission-texts::before{display:none}
+  #missionText{font-size:13.5px;flex:none}
+  #missionSub{font-size:11px;min-width:0}
+  #comboMeter{display:flex;align-items:center;gap:6px}
+  #comboMeter .combo-label{display:none}
+  .combo-pips{margin:0}
+  .combo-pips i{width:10px;height:4px}
+  #comboText{font-size:16px}
+  #liveStars{display:flex;align-items:center;gap:5px}
+  #liveStars .stars-row{font-size:16px;letter-spacing:1px}
+  #liveStars .stars-row .on{text-shadow:none}
+  #liveStarsText{font-size:10px}
+  #itemBar{gap:6px;padding-left:8px;border-left-color:rgba(53,67,74,.55)}
+  .item-btn{display:grid;grid-template-columns:auto auto;column-gap:6px;row-gap:0;
+    align-content:center;justify-content:center;justify-items:start;
+    min-width:74px;min-height:36px;height:36px;padding:2px 8px;border-radius:9px;
+    border:1px solid rgba(53,67,74,.85);background:rgba(31,43,50,.55);
+    color:rgba(244,245,242,.92);box-shadow:none}
+  .item-btn:hover{border-color:rgba(18,166,106,.7);transform:none}
+  .item-icon{grid-row:1/span 2;align-self:center;font-size:15px;line-height:1;
+    color:var(--gold-soft);opacity:.9}
+  .item-name{font-size:12px;font-weight:600;line-height:1.15}
+  .item-price{font-size:12.5px;line-height:1.15;color:rgba(229,184,75,.92)}
+  .item-badge{top:-5px;right:-4px;min-width:14px;height:14px;padding:0 4px;
+    font-size:8.5px;background:rgba(229,184,75,.85);box-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .item-btn.active{border:1.5px solid rgba(229,184,75,.85);
+    background:rgba(58,50,32,.65);box-shadow:0 0 0 1px rgba(229,184,75,.25)}
+  #spinGroup{margin-left:8px;padding-left:8px;gap:5px;
+    border-left-color:rgba(53,67,74,.55)}
+  #spinGroup label{font-size:9px;letter-spacing:1.2px;opacity:.85}
+  #spinBall{width:38px;height:38px;border:none;box-shadow:none;
+    background:radial-gradient(circle 7px at calc(50% - 4px) calc(50% - 5px),rgba(255,255,255,.95),rgba(255,255,255,0) 100%),
+      radial-gradient(circle at center,#f7f7f2 0,#e9eae2 8px,#b9bdb9 13px,transparent 13.5px),
+      radial-gradient(circle at center,rgba(229,184,75,.5) 0 14.5px,transparent 15.5px)}
+  #spinBall::before{top:calc(50% - 10px);bottom:calc(50% - 10px);
+    background:rgba(60,70,60,.22)}
+  #spinBall::after{left:calc(50% - 10px);right:calc(50% - 10px);
+    background:rgba(60,70,60,.22)}
+  #spinDot{width:7px;height:7px;border-width:1px}
+  @media (max-width:900px){
+    #missionSub{display:none}
+    .combo-pips i{width:8px}
+    .item-btn{min-width:66px;padding:2px 6px}
+  }
+  /* HP portrait: dock dua baris tetap, tapi jauh lebih tipis;
+     rel samping ramping supaya meja (dibatasi lebar) ikut membesar */
+  @media (max-width:640px){
+    #app{padding:4px 4px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #tableWrap{gap:4px}
+    .side-rail{width:42px}
+    .rail-title{font-size:8.5px;letter-spacing:0}
+    .rail-foot{font-size:8px}
+    #controls{padding:3px 5px;gap:4px;margin-top:4px;border-radius:11px}
+    #missionPanel{padding:0 2px;gap:8px}
+    #missionBall{width:23px;height:23px}
+    #missionBall i{width:15px;height:15px}
+    #missionText{font-size:13px}
+    .combo-pips{display:none}
+    #liveStars .stars-row{font-size:15px}
+    #liveStarsText{display:none}
+    #itemBar{gap:5px;padding-left:0}
+    .item-btn{min-width:0;min-height:37px;height:37px;padding:2px 4px}
+    #spinGroup{margin-left:2px;padding-left:7px}
+    #spinBall{width:36px;height:36px;
+      background:radial-gradient(circle 7px at calc(50% - 4px) calc(50% - 5px),rgba(255,255,255,.95),rgba(255,255,255,0) 100%),
+        radial-gradient(circle at center,#f7f7f2 0,#e9eae2 7.5px,#b9bdb9 12.5px,transparent 13px),
+        radial-gradient(circle at center,rgba(229,184,75,.5) 0 14px,transparent 15px)}
+  }
+  @media (max-width:640px) and (orientation:portrait){
+    #fullscreenBtn{bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #placeBanner{bottom:52px}
+  }
+  /* HP landscape pendek: dock satu baris setipis mungkin,
+     sisa tinggi layar semaksimalnya untuk meja */
+  @media (orientation:landscape) and (max-height:540px){
+    #app{padding:2px 4px calc(2px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #tableWrap{gap:4px}
+    .side-rail{width:42px;padding:4px 2px}
+    .rail-title{font-size:8.5px;letter-spacing:0}
+    #timerWrap{height:18px;margin-top:2px}
+    #timerText{font-size:12px}
+    #controls{margin-top:3px;padding:2px 5px;border-radius:11px}
+    #missionPanel{padding:0 8px 0 2px;gap:8px}
+    #missionBall{width:22px;height:22px;font-size:10.5px}
+    #missionBall i{width:14px;height:14px}
+    #missionText{font-size:12.5px}
+    .combo-pips i{width:8px}
+    #comboText{font-size:15px}
+    #liveStars .stars-row{font-size:15px}
+    #itemBar{gap:5px;padding-left:7px}
+    .item-btn{min-width:62px;min-height:34px;height:34px;padding:2px 6px;column-gap:5px}
+    .item-icon{font-size:14px}
+    .item-name{font-size:11.5px}
+    .item-price{font-size:11.5px}
+    #spinGroup{margin-left:7px;padding-left:7px;gap:4px}
+    #spinGroup label{font-size:8.5px}
+    #spinBall{width:34px;height:34px;
+      background:radial-gradient(circle 6px at calc(50% - 3.5px) calc(50% - 4.5px),rgba(255,255,255,.95),rgba(255,255,255,0) 100%),
+        radial-gradient(circle at center,#f7f7f2 0,#e9eae2 7px,#b9bdb9 11.5px,transparent 12px),
+        radial-gradient(circle at center,rgba(229,184,75,.5) 0 13px,transparent 14px)}
+    #spinBall::before{top:calc(50% - 9px);bottom:calc(50% - 9px)}
+    #spinBall::after{left:calc(50% - 9px);right:calc(50% - 9px)}
+  }
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101519">
@@ -4234,7 +4363,10 @@ function spinReadoutText(){
 function syncSpinDot(){
   var left = (50 + G.spinX * 36) + "%", top = (50 - G.spinY * 36) + "%";
   var dot = document.getElementById("spinDot");
-  dot.style.left = left; dot.style.top = top;
+  // Bola EFEK kecil visualnya lebih kecil dari area tap-nya, jadi
+  // titik merah diskalakan mengikuti gambar bola, bukan elemennya.
+  dot.style.left = (50 + G.spinX * 25) + "%";
+  dot.style.top = (50 - G.spinY * 25) + "%";
   var zdot = document.getElementById("spinZoomDot");
   zdot.style.left = left; zdot.style.top = top;
   document.getElementById("spinZoomReadout").textContent = spinReadoutText();
