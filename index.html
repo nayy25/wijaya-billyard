@@ -1668,9 +1668,9 @@ function shoot(){ // kompatibilitas hook pengujian
 }
 
 function makeMarks(randomize){
-  // 8 titik navy besar di sudut kubus pada permukaan bola (ala bola
-  // latihan), ditambah pita merah + emblem bintang saat digambar:
-  // selalu ada tanda terlihat, jadi putaran bola putih jelas terbaca.
+  // Penanda permukaan tak terlihat di sudut kubus, ikut berputar
+  // eksak bersama bola (dipakai hook pengujian rotasi). Tanda yang
+  // digambar di bola putih hanya logo bintang di dua kutub.
   var marks = [], inv = 1 / Math.sqrt(3);
   for (var i = 0; i < 8; i++){
     marks.push({x:(i & 1 ? 1 : -1) * inv, y:(i & 2 ? 1 : -1) * inv,
@@ -2177,24 +2177,19 @@ function drawBallShape(x, y, r, color, num, stripe, isCue, alpha, ball){
   ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.clip();
   ctx.fillStyle = stripe ? "#f7f3e8" : color;
   ctx.fillRect(x - r, y - r, r * 2, r * 2);
-  if (stripe || isCue){
-    // Pita ikut berputar: arah normal pita diproyeksikan, lebar pita
-    // menyempit saat pita menghadap penonton. Bola putih memakai pita
-    // merah lebar ala bola latihan supaya putarannya terbaca sekilas
-    // bahkan pada ukuran bola sebenarnya di meja.
+  if (stripe && !isCue){
+    // Pita bola target ikut berputar: arah normal pita diproyeksikan,
+    // lebar pita menyempit saat pita menghadap penonton. Bola putih
+    // TIDAK memakai pita sama sekali — tetap putih polos dominan,
+    // putarannya ditunjukkan logo bintang dua kutub di bawah.
     var sd = ball ? ball.stripeDir : {x:0,y:1,z:0};
     var ang = Math.atan2(sd.y, sd.x);
     var facing = Math.abs(sd.z);            // 1 = pita menghadap kita
-    var halfW = r * (isCue ? (0.64 - 0.34 * facing) : (0.58 - 0.30 * facing));
+    var halfW = r * (0.58 - 0.30 * facing);
     ctx.save();
     ctx.translate(x, y); ctx.rotate(ang);
-    ctx.fillStyle = isCue ? "#c81e2b" : color;
+    ctx.fillStyle = color;
     ctx.fillRect(-halfW, -r, halfW * 2, r * 2);
-    if (isCue){ // garis emas di kedua tepi pita: makin jelas geraknya
-      ctx.fillStyle = "#f2b01e";
-      ctx.fillRect(-halfW, -r, r * 0.13, r * 2);
-      ctx.fillRect(halfW - r * 0.13, -r, r * 0.13, r * 2);
-    }
     ctx.restore();
   }
   var shade = ctx.createRadialGradient(x - r*0.38, y - r*0.42, r*0.12, x, y, r*1.25);
@@ -2228,47 +2223,29 @@ function drawBallShape(x, y, r, color, num, stripe, isCue, alpha, ball){
     }
   }
   if (isCue){
-    // Tanda bola putih dibuat sangat mencolok supaya putarannya jelas
-    // pada ukuran gameplay normal: 8 titik navy besar + emblem bintang
-    // emas besar di dua kutub. Semua menempel di permukaan: bergeser
-    // mengikuti gelindingan, menyempit di tepi bola, hilang ke belakang.
-    var marks = ball ? ball.marks : makeMarks(false);
-    marks.slice().sort(function(a, b){ return a.z - b.z; }).forEach(function(m){
-      if (m.z <= 0.04) return;
-      var dotR = r * 0.30;
-      ctx.save();
-      ctx.translate(x + m.x * r * 0.90, y + m.y * r * 0.90);
-      ctx.rotate(Math.atan2(m.y, m.x));
-      ctx.fillStyle = "rgba(24,38,92," + (0.82 + 0.18 * m.z).toFixed(2) + ")";
-      ctx.beginPath();
-      ctx.ellipse(0, 0, dotR * Math.max(0.20, m.z), dotR, 0, 0, 6.29);
-      ctx.fill();
-      ctx.restore();
-    });
-    // Emblem bintang di kutub numDir dan lawannya
+    // Bola peluru putih polos: tanpa pita, tanpa angka, tanpa
+    // lingkaran nomor, tanpa titik tambahan. Satu-satunya tanda
+    // adalah logo bintang hitam di dua kutub berlawanan (atas dan
+    // bawah bola), menempel di permukaan putih: bergeser mengikuti
+    // gelindingan, menyempit di tepi bola, lalu hilang ke belakang
+    // sementara bintang lawannya muncul — putaran selalu terbaca.
     var nd0 = ball ? ball.numDir : {x:0,y:0,z:1};
     [nd0, {x:-nd0.x, y:-nd0.y, z:-nd0.z}].forEach(function(d){
-      if (d.z <= 0.08) return;
+      if (d.z <= 0.04) return;
       ctx.save();
-      ctx.translate(x + d.x * r * 0.80, y + d.y * r * 0.80);
+      ctx.translate(x + d.x * r * 0.82, y + d.y * r * 0.82);
       ctx.rotate(Math.atan2(d.y, d.x));
-      ctx.scale(Math.max(0.22, d.z), 1);
-      ctx.fillStyle = "#fdfaf0";
-      ctx.beginPath(); ctx.arc(0, 0, r * 0.56, 0, 6.29); ctx.fill();
-      ctx.strokeStyle = "#18265c"; ctx.lineWidth = r * 0.11;
-      ctx.beginPath(); ctx.arc(0, 0, r * 0.50, 0, 6.29); ctx.stroke();
-      if (d.z > 0.30){
-        ctx.fillStyle = "#e8a812";
-        ctx.strokeStyle = "#c81e2b"; ctx.lineWidth = r * 0.06;
-        ctx.beginPath();
-        for (var si = 0; si < 10; si++){
-          var sr = (si % 2 === 0) ? r * 0.38 : r * 0.16;
-          var sa = -Math.PI / 2 + si * Math.PI / 5;
-          var sx = Math.cos(sa) * sr, sy = Math.sin(sa) * sr;
-          if (si === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-        }
-        ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.scale(Math.max(0.20, d.z), 1);
+      ctx.fillStyle = "#14171c";
+      ctx.strokeStyle = "#14171c"; ctx.lineWidth = r * 0.05;
+      ctx.beginPath();
+      for (var si = 0; si < 10; si++){
+        var sr = (si % 2 === 0) ? r * 0.36 : r * 0.155;
+        var sa = -Math.PI / 2 + si * Math.PI / 5;
+        var sx = Math.cos(sa) * sr, sy = Math.sin(sa) * sr;
+        if (si === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.restore();
     });
   }
