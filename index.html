@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
 <title>WIJAYA BILLYARD — 100 Level</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -94,26 +96,306 @@
   #powerRail.pulling{cursor:grabbing;border-color:#ffc93c}
   #powerTrack{position:relative;flex:1;min-height:0;border-radius:11px;overflow:hidden;
     border:2px solid rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 10px 18px rgba(0,0,0,.28)}
-  .zone{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;
-    font-size:9.5px;font-weight:900;letter-spacing:.3px;color:rgba(20,14,4,.78);
-    border-bottom:2px solid rgba(0,0,0,.35);transition:filter .12s}
-  .zone span{transform:rotate(0deg);pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.35)}
-  #zoneCancel{top:0;height:5%;background:repeating-linear-gradient(45deg,#5c6a5f 0 7px,#46564a 7px 14px);
-    color:#e8f0e8;font-size:8.5px;letter-spacing:.4px}
-  #zoneCancel span{text-shadow:0 1px 2px rgba(0,0,0,.7)}
-  #zoneLow{top:5%;height:35%;background:linear-gradient(180deg,#7ed957,#3fae6a 55%,#f2c94c)}
-  #zoneMed{top:40%;height:35%;background:linear-gradient(180deg,#f2c94c,#f07f1e)}
-  #zoneHigh{top:75%;height:25%;background:linear-gradient(180deg,#f07f1e,#d63a2f);border-bottom:none;color:#fff3e0}
-  #zoneHigh span{text-shadow:0 1px 2px rgba(0,0,0,.55)}
-  #cancelChip{flex:none;text-align:center;font-size:9px;font-weight:900;letter-spacing:.6px;color:#dfe9df;
-    padding:3px 2px;border-radius:7px;border:1px solid rgba(255,255,255,.22);
-    background:repeating-linear-gradient(45deg,#5c6a5f 0 7px,#46564a 7px 14px);text-shadow:0 1px 2px rgba(0,0,0,.75)}
-  #powerRail[data-zone="cancel"] #cancelChip{border-color:#ffc93c;color:#ffe9bd;box-shadow:0 0 8px rgba(255,201,60,.45)}
-  #powerRail[data-zone="cancel"] #zoneCancel,
-  #powerRail[data-zone="low"] #zoneLow,
-  #powerRail[data-zone="medium"] #zoneMed,
-  #powerRail[data-zone="high"] #zoneHigh{filter:brightness(1.28) saturate(1.15)}
+  #powerTrack{background:linear-gradient(180deg,#57d95e 0%,#a8d93a 28%,#f2c94c 52%,#f07f1e 76%,#d63a2f 100%)}
   #powerFill{position:absolute;left:0;right:0;top:0;height:0;background:rgba(255,255,255,.20);
+    border-bottom:2px solid rgba(255,255,255,.75);pointer-events:none}
+  #powerHandle{position:absolute;left:50%;top:0;width:46px;height:34px;transform:translate(-50%,-50%);
+    border-radius:12px;background:radial-gradient(circle at 35% 28%,#fff,#e8e4d8 55%,#a89f88);
+    border:2.5px solid #243028;box-shadow:0 4px 10px rgba(0,0,0,.6);pointer-events:none;
+    display:flex;align-items:center;justify-content:center;gap:3px;z-index:2}
+  #powerHandle i{display:block;width:3.5px;height:16px;border-radius:2px;background:rgba(60,70,60,.55)}
+  #powerRail.pulling #powerHandle{border-color:#ffc93c;box-shadow:0 0 0 3px rgba(255,201,60,.45),0 5px 12px rgba(0,0,0,.65)}
+  /* Gear bidik halus (kanan) */
+  #gearRail{cursor:grab}
+  #gearRail.gearing{cursor:grabbing;border-color:#ffc93c}
+  #gearTrack{position:relative;flex:1;min-height:0;border-radius:11px;overflow:hidden;
+    border:2px solid rgba(0,0,0,.55);background:linear-gradient(90deg,#3a434c,#78828c 45%,#4a545e 70%,#2c333a);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 10px 18px rgba(0,0,0,.35)}
+  #gearStrip{position:absolute;inset:-40px 9px;
+    background:repeating-linear-gradient(180deg,rgba(0,0,0,.55) 0 5px,rgba(255,255,255,.28) 5px 7px,transparent 7px 22px);
+    border-left:2px solid rgba(0,0,0,.4);border-right:2px solid rgba(0,0,0,.4)}
+  .gear-arrow{position:absolute;left:0;right:0;text-align:center;font-size:19px;font-weight:900;
+    color:#ffe9bd;text-shadow:0 2px 4px rgba(0,0,0,.8);pointer-events:none;z-index:2}
+  .gear-arrow.top{top:5px}.gear-arrow.bottom{bottom:5px}
+  #gearCenter{position:absolute;left:4px;right:4px;top:50%;height:30px;transform:translateY(-50%);
+    border:2.5px solid #ffc93c;border-radius:9px;background:rgba(255,201,60,.14);pointer-events:none;z-index:1;
+    box-shadow:0 0 10px rgba(255,201,60,.35)}
+  #gearCenter::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;
+    background:#ffc93c;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.6)}
+  /* ---------- Controls ---------- */
+  #controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:8px;flex-wrap:wrap;flex:none}
+  .ctl-group{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:6px 10px}
+  .ctl-group label{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:#b9c8bc;font-weight:700}
+  .aim-btn{width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.2);
+    background:#22352a;color:#ffe9bd;font-size:19px;font-weight:800;touch-action:none;user-select:none}
+  .aim-btn:active{background:#31503c}
+  #spinBall{width:46px;height:46px;border-radius:50%;position:relative;flex:none;cursor:pointer;touch-action:none;
+    background:radial-gradient(circle at 35% 30%,#ffffff,#e8e4d8 55%,#b9b2a0);border:2px solid #3c4a3f;
+    box-shadow:inset -4px -6px 9px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.5)}
+  #spinBall::before,#spinBall::after{content:"";position:absolute;background:rgba(60,70,60,.28)}
+  #spinBall::before{left:50%;top:6px;bottom:6px;width:1px}
+  #spinBall::after{top:50%;left:6px;right:6px;height:1px}
+  #spinDot{position:absolute;width:11px;height:11px;border-radius:50%;background:#d63a2f;
+    border:1.5px solid #fff;transform:translate(-50%,-50%);left:50%;top:50%;pointer-events:none;
+    box-shadow:0 1px 3px rgba(0,0,0,.5)}
+  /* Timer mode urut */
+  #timerWrap{display:none;flex:none;height:22px;margin:5px 2px 0;position:relative;border-radius:11px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);overflow:hidden}
+  #timerWrap.open{display:block}
+  #timerFill{height:100%;width:100%;background:linear-gradient(90deg,#3fae6a,#ffc93c);transition:width .12s linear}
+  #timerWrap.danger #timerFill{background:linear-gradient(90deg,#d63a2f,#f07f1e)}
+  #timerText{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:900;letter-spacing:.6px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+  /* Praise Good/Awesome/Foul */
+  #praise{position:absolute;inset:0;z-index:18;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;opacity:0}
+  #praise.show{animation:praisePop 1.55s cubic-bezier(.2,1.6,.35,1) forwards}
+  #praise span{font-family:"Luckiest Guy",Impact,sans-serif;font-size:clamp(52px,11vw,118px);
+    letter-spacing:2px;color:#ffd93c;-webkit-text-stroke:3px #7a3b00;
+    text-shadow:0 4px 0 #b35c00,0 9px 0 rgba(0,0,0,.35),0 18px 42px rgba(0,0,0,.65);
+    transform:rotate(-4deg)}
+  #praise.foul span{color:#ff5a4d;-webkit-text-stroke:3px #5c0e08;text-shadow:0 4px 0 #8a1a10,0 9px 0 rgba(0,0,0,.35),0 18px 42px rgba(0,0,0,.65)}
+  #praise.super span{background:linear-gradient(180deg,#fff3a0,#ffc93c 45%,#ff7a1e);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  @keyframes praisePop{0%{opacity:0;transform:scale(.35)}16%{opacity:1;transform:scale(1.12)}
+    26%{transform:scale(1)}78%{opacity:1;transform:scale(1.03) translateY(-6px)}
+    100%{opacity:0;transform:scale(1.08) translateY(-26px)}}
+  @media (prefers-reduced-motion:reduce){#praise.show{animation-duration:.01s;opacity:1}}
+  /* Banner ball-in-hand + toast */
+  #placeBanner{position:absolute;z-index:14;left:50%;bottom:14px;transform:translateX(-50%);
+    display:none;align-items:center;gap:10px;background:rgba(10,22,15,.92);border:1.5px solid #ffc93c;
+    border-radius:16px;padding:8px 10px 8px 16px;box-shadow:0 12px 30px rgba(0,0,0,.6);
+    font-weight:800;font-size:14.5px;color:#ffe9bd;white-space:nowrap;max-width:96%}
+  #placeBanner.open{display:flex}
+  #placeBanner button{background:linear-gradient(180deg,#ffd98a,#f0a832);color:#2a1a05;border:none;
+    border-radius:11px;padding:0 16px;font-weight:900;min-height:42px}
+  #placeBanner button:disabled{opacity:.45}
+  #toast{position:absolute;z-index:17;left:50%;top:64px;transform:translateX(-50%) translateY(-8px);
+    background:rgba(10,22,15,.94);border:1.5px solid #ffc93c;color:#ffe9bd;border-radius:13px;
+    padding:9px 16px;font-weight:800;font-size:14.5px;opacity:0;pointer-events:none;transition:.22s;
+    box-shadow:0 10px 26px rgba(0,0,0,.55);max-width:92%;text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .mini-ball.crossed{opacity:.42;filter:grayscale(.5)}
+  .mini-ball.required{outline:2.5px solid #ffc93c;outline-offset:1px}
+  /* Cue shop */
+  .coin-pill{display:inline-flex;gap:7px;align-items:center;background:rgba(0,0,0,.35);
+    border:1.5px solid #ffc93c;color:#ffe9bd;border-radius:999px;padding:6px 16px;
+    font-weight:900;font-size:16px;margin-top:12px}
+  .cue-cards{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))!important}
+  .cue-grade{position:absolute;top:10px;right:10px;font-family:"Luckiest Guy",Impact,sans-serif;
+    font-size:17px;padding:3px 10px;border-radius:9px;color:#1c1206;background:#b9c8bc;letter-spacing:1px}
+  .grade-C{background:linear-gradient(180deg,#d8b98a,#a97c46)}
+  .grade-B{background:linear-gradient(180deg,#bfe3ff,#5b93c9);color:#0a2438}
+  .grade-A{background:linear-gradient(180deg,#c9f5d2,#3fae6a);color:#07331a}
+  .grade-S{background:linear-gradient(180deg,#ffe9a0,#f0a832)}
+  .grade-Sp{background:linear-gradient(180deg,#fff,#ffc93c 40%,#ff5ad2);color:#3d0730;
+    box-shadow:0 0 16px rgba(255,90,210,.65)}
+  .cue-stats{margin:9px 2px 2px;text-align:left;font-size:11.5px;color:#b9c8bc;font-weight:700}
+  .cue-stats .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin:2px 0 6px}
+  .cue-stats .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3fae6a,#ffc93c)}
+  .cue-desc{font-size:12.5px;color:#cfdccf;line-height:1.45;min-height:36px}
+  .cue-price{margin-top:9px;font-weight:900;font-size:15px;color:#ffd93c}
+  .cue-card.locked-buy{opacity:.82}
+  .cue-card.shake{animation:shakeX .4s}
+  @keyframes shakeX{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  /* ---------- Overlays ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(6,12,9,.72);backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;z-index:20;padding:14px}
+  .overlay.open{display:flex}
+  .panel{background:linear-gradient(170deg,#1d2f24,#131f17);border:1px solid #4a6a52;border-radius:20px;
+    padding:22px 24px;max-width:440px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.65);
+    max-height:calc(100dvh - 28px);overflow-y:auto}
+  #menuPanel{overflow:hidden}
+  .panel h2{margin:0 0 6px;font-size:27px;color:#ffe9bd}
+  .panel p{margin:6px 0;color:#cfdccf;line-height:1.5}
+  .stars-big{font-size:46px;letter-spacing:8px;color:#46564a;margin:8px 0 2px}
+  .stars-big .on{color:#ffc93c;text-shadow:0 0 16px rgba(255,201,60,.65)}
+  .panel .row{display:flex;gap:9px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .btn{border-radius:13px;padding:0 20px;height:48px;font-weight:800;font-size:15.5px;border:1px solid rgba(255,255,255,.2);
+    background:#26392c;color:#f4efe2}
+  .btn.primary{background:linear-gradient(180deg,#ffd98a,#f0a832);color:#2a1a05;border:none;
+    box-shadow:0 4px 0 #9c6414}
+  .btn:active{transform:translateY(2px)}
+  /* ---------- Stage select ---------- */
+  #menuPanel{max-width:760px;max-height:92dvh;display:flex;flex-direction:column;text-align:left;padding:18px}
+  #menuPanel h2{text-align:center}
+  #progressLine{text-align:center;color:#cfdccf;margin:2px 0 10px}
+  #progressBar{height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:0 4px 12px}
+  #progressFill{height:100%;width:0;background:linear-gradient(90deg,#3fae6a,#ffc93c);border-radius:6px;transition:width .4s}
+  #stageScroll{overflow-y:auto;padding-right:4px;min-height:0}
+  .decade{margin:12px 2px 7px;font-weight:800;color:#ffd98a;font-size:14.5px}
+  .decade span{color:#93a695;font-weight:600;font-size:12.5px;margin-left:6px}
+  .stage-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}
+  .stage-btn{position:relative;border-radius:12px;border:1px solid #3d5a45;height:54px;padding:2px 0;
+    background:linear-gradient(170deg,#274434,#1a2f21);color:#f4efe2;font-weight:800;font-size:16px;line-height:1.15}
+  .stage-btn small{display:block;font-size:10.5px;letter-spacing:1.5px;color:#5c7263}
+  .stage-btn small .on{color:#ffc93c}
+  .stage-btn:hover:not(:disabled){border-color:#ffc93c}
+  .stage-btn.current{outline:2px solid #ffc93c;outline-offset:1px}
+  .stage-btn:disabled{background:#1a211c;color:#5c6a5f;border-color:#2a352c;cursor:not-allowed}
+  .stage-btn:disabled small{color:#46564a}
+  .menu-foot{display:flex;gap:9px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .btn.danger{background:#3a2320;border-color:#6e3a33;color:#ffb4a6}
+  /* ---------- Layar awal WIJAYA BILLYARD ---------- */
+  #homeOverlay{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;
+    background:
+      radial-gradient(1000px 560px at 50% -8%,rgba(21,154,82,.55) 0%,transparent 62%),
+      radial-gradient(760px 480px at 92% 112%,rgba(138,90,43,.5) 0%,transparent 55%),
+      linear-gradient(180deg,#0a2e1c,#071a10 70%,#0d2417);
+    padding:16px 12px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #homeOverlay.open{display:block}
+  .home-frame{max-width:860px;margin:0 auto;border:3px solid #8a5a2b;border-radius:26px;
+    background:
+      radial-gradient(640px 340px at 50% 0%,rgba(255,217,138,.14),transparent 65%),
+      linear-gradient(175deg,#0e6b3a,#0a4d2a 55%,#083d21);
+    box-shadow:inset 0 0 0 2px rgba(255,233,189,.28),inset 0 0 90px rgba(0,0,0,.45),0 26px 60px rgba(0,0,0,.6);
+    padding:30px 26px 26px;text-align:center;position:relative}
+  .home-balls{display:flex;justify-content:center;gap:9px;margin-bottom:12px}
+  .home-ball{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:16px;color:#20242a;box-shadow:inset -5px -7px 10px rgba(0,0,0,.4),0 4px 8px rgba(0,0,0,.5)}
+  .home-ball i{font-style:normal;background:#fdfaf0;border-radius:50%;width:25px;height:25px;
+    display:flex;align-items:center;justify-content:center}
+  .home-ball.cue{background:radial-gradient(circle at 35% 30%,#fff,#e8e4d8 55%,#b9b2a0)}
+  #homeTitle{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,8.5vw,72px);
+    letter-spacing:2px;line-height:1.04;color:#ffe9bd;
+    text-shadow:0 3px 0 #8a5a2b,0 7px 22px rgba(0,0,0,.65)}
+  #homeSubtitle{margin:8px 0 4px;font-size:clamp(16px,3.4vw,22px);font-weight:800;letter-spacing:5px;color:#ffd98a}
+  #startBtn{display:block;width:min(430px,100%);margin:0 auto;padding:16px 22px;border:none;border-radius:18px;
+    background:linear-gradient(180deg,#ffe1a0,#f0a832 60%,#d98a1c);color:#2a1a05;cursor:pointer;
+    font-size:clamp(24px,5.6vw,32px);font-weight:900;letter-spacing:1.5px;
+    box-shadow:0 6px 0 #9c6414,0 16px 34px rgba(0,0,0,.5)}
+  #startBtn small{display:block;font-size:14px;font-weight:800;letter-spacing:.4px;margin-top:3px;color:#5d3a17}
+  #startBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #9c6414,0 10px 22px rgba(0,0,0,.5)}
+  .home-menu-row{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .home-menu-btn{min-width:168px;flex:0 1 200px;padding:14px 16px;border-radius:16px;cursor:pointer;
+    background:linear-gradient(170deg,#274434,#16281c);border:1.5px solid #c99a5b;color:#ffe9bd;
+    font-size:17px;font-weight:900;letter-spacing:.6px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+  .home-menu-btn small{display:block;font-size:12px;font-weight:600;color:#b9c8bc;margin-top:3px;letter-spacing:0}
+  .home-menu-btn:hover{border-color:#ffc93c;background:linear-gradient(170deg,#31503c,#1a2f21)}
+  .home-credit{margin:8px auto 0;color:#a9c4a4;font-size:12.5px;line-height:1.5}
+  #musicStatus{color:#ffe9bd;font-weight:700}
+  .home-view h2{margin:2px 0 4px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,6vw,38px);
+    color:#ffe9bd;letter-spacing:1.5px;text-shadow:0 2px 0 #8a5a2b,0 5px 16px rgba(0,0,0,.6)}
+  .home-view .view-sub{color:#d9e6d5;margin:4px auto 14px;max-width:560px;line-height:1.5;font-size:14.5px}
+  #homeLevelMsg{min-height:22px;color:#ffc93c;font-weight:800;margin:0 0 10px;font-size:15px}
+  #homeLevelGrid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;text-align:center}
+  .home-level-btn{position:relative;border-radius:12px;border:1px solid #3d5a45;min-height:56px;padding:3px 0;
+    background:linear-gradient(170deg,#274434,#1a2f21);color:#f4efe2;font-weight:800;font-size:16px;line-height:1.15;cursor:pointer}
+  .home-level-btn small{display:block;font-size:10.5px;letter-spacing:1.5px;color:#5c7263}
+  .home-level-btn small .on{color:#ffc93c}
+  .home-level-btn:hover:not(.locked){border-color:#ffc93c}
+  .home-level-btn.current{outline:2.5px solid #ffc93c;outline-offset:1px}
+  .home-level-btn.current::after{content:"▶";position:absolute;top:2px;right:5px;font-size:9px;color:#ffc93c}
+  .home-level-btn.locked{background:#141a16;color:#5c6a5f;border-color:#26302a;cursor:not-allowed}
+  .home-level-btn.locked small{font-size:13px;letter-spacing:0}
+  .cue-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+  .cue-card{border-radius:18px;border:2px solid #3d5a45;background:linear-gradient(175deg,#1d3325,#12211a);
+    padding:18px 14px 15px;color:#f4efe2;cursor:pointer;text-align:center;position:relative;
+    box-shadow:0 8px 20px rgba(0,0,0,.45)}
+  .cue-card:hover{border-color:#c99a5b}
+  .cue-card.selected{border-color:#ffc93c;box-shadow:0 0 0 2px rgba(255,201,60,.5),0 10px 24px rgba(0,0,0,.5)}
+  .cue-free{position:absolute;top:10px;right:10px;background:#1e8a4c;color:#fff;font-size:10.5px;font-weight:900;
+    letter-spacing:.8px;padding:3px 8px;border-radius:20px}
+  .cue-check{display:none;position:absolute;top:10px;left:10px;background:#ffc93c;color:#2a1a05;
+    font-size:10.5px;font-weight:900;letter-spacing:.5px;padding:3px 8px;border-radius:20px}
+  .cue-card.selected .cue-check{display:block}
+  .cue-preview-wrap{height:74px;display:flex;align-items:center;justify-content:center;margin:16px 2px 8px}
+  .cue-preview{position:relative;width:100%;max-width:230px;height:15px;border-radius:9px;transform:rotate(-13deg);
+    box-shadow:0 7px 12px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.45)}
+  .cue-preview::before{content:"";position:absolute;left:-3px;top:50%;transform:translateY(-50%);
+    width:11px;height:11px;border-radius:50%;background:#2b5ea7;border:2px solid #f7f3e8}
+  .cue-preview.klasik{background:linear-gradient(90deg,#e8cf9f 0%,#c99a5b 52%,#5d3a17 72%,#2e1c0c 100%)}
+  .cue-preview.emas{background:repeating-linear-gradient(90deg,#101013 0 34px,#c9971f 34px 40px,#101013 40px 74px),
+    linear-gradient(90deg,#f5d67b,#8a6414)}
+  .cue-preview.emas::before{background:#f5d67b}
+  .cue-preview.nusantara{background:
+    repeating-linear-gradient(45deg,rgba(255,201,60,.85) 0 3px,transparent 3px 14px),
+    linear-gradient(90deg,#159a52 0%,#0e7d41 45%,#a51f2d 62%,#6e1220 100%)}
+  .cue-preview.nusantara::before{background:#d63a2f}
+  .cue-name{font-size:18px;font-weight:900;color:#ffe9bd;margin:4px 0 3px}
+  .cue-pick{margin-top:10px;font-weight:900;font-size:13.5px;letter-spacing:.6px;color:#ffd98a}
+  .cue-card.selected .cue-pick{color:#ffc93c}
+  .home-back{margin-top:18px}
+  @media (max-width:640px){
+    .home-frame{padding:16px 14px 16px;border-radius:20px}
+    .home-balls{margin-bottom:7px}
+    .home-ball{width:32px;height:32px;font-size:12px}
+    .home-ball i{width:19px;height:19px}
+    #homeTitle{font-size:37px}
+    #homeSubtitle{margin:5px 0 2px;font-size:16px}
+    #startBtn{padding:12px 18px;font-size:25px}
+    .home-menu-row{margin-top:13px;gap:9px}
+    .home-menu-btn{padding:10px 12px;font-size:15.5px}
+    #homeLevelGrid{grid-template-columns:repeat(5,1fr)}
+    .cue-cards{grid-template-columns:1fr}
+    .cue-preview-wrap{height:62px}
+    .home-menu-btn{min-width:140px;flex:1 1 42%}
+  }
+  /* ---------- Tutorial awal (coach marks) ---------- */
+  #tutorialOverlay{position:fixed;inset:0;z-index:40;display:none}
+  #tutorialOverlay.open{display:block}
+  #tutorialSpot{position:absolute;border:3px solid #ffc93c;border-radius:16px;pointer-events:none;
+    box-shadow:0 0 0 9999px rgba(4,10,7,.72),0 0 22px rgba(255,201,60,.55)}
+  #tutorialCard{position:absolute;width:min(330px,calc(100vw - 20px));background:linear-gradient(170deg,#1d2f24,#121e16);
+    border:1.5px solid #c99a5b;border-radius:18px;padding:16px 18px 14px;color:#f4efe2;
+    box-shadow:0 22px 50px rgba(0,0,0,.7)}
+  #tutorialStep{font-size:12px;font-weight:900;letter-spacing:1px;color:#ffc93c}
+  #tutorialTitle{margin:3px 0 5px;font-size:20px;color:#ffe9bd}
+  #tutorialText{margin:0;font-size:14.5px;line-height:1.5;color:#dbe7da}
+  #tutorialText b{color:#ffd98a}
+  #tutorialDots{display:flex;gap:6px;margin:12px 0 2px}
+  #tutorialDots i{width:8px;height:8px;border-radius:50%;background:#46564a}
+  #tutorialDots i.on{background:#ffc93c}
+  .tutorial-btns{display:flex;gap:8px;align-items:center;margin-top:12px}
+  .tutorial-btns .spacer{flex:1}
+  .tutorial-btns .btn{height:44px;padding:0 14px;font-size:14.5px;white-space:nowrap}
+  #tutorialSkip{background:none;border:none;color:#b9c8bc;font-weight:700;padding:0 6px;min-height:44px}
+  /* ---------- HP portrait / layar sempit: semua ringkas & ramping,
+     meja HORIZONTAL selebar mungkin di tengah diapit bar TENAGA/gear
+     ramping, kontrol bawah satu baris ringkas. Tanpa ruang sia-sia:
+     sisa tinggi dipakai bar kiri/kanan yang panjang (tarikan nyaman). */
+  @media (max-width:640px){
+    #app{padding:4px 4px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #hud{gap:4px}
+    .stat{min-width:44px;padding:1px 5px;border-radius:9px}.stat b{font-size:13px}
+    .stat small{font-size:8px;letter-spacing:.3px}
+    #ballsLeft{min-height:14px;max-width:92px}
+    .mini-ball{width:12px;height:12px;font-size:7px}
+    .mini-ball i{width:8.5px;height:8.5px}
+    #parStat{display:none}
+    .stage-badge{padding:2px 8px;border-radius:9px}
+    .stage-badge b{font-size:13.5px}
+    .stage-badge span{font-size:9px}
+    .hud-btns{margin-left:0;width:100%;gap:4px}
+    .hud-btns .icon-btn{flex:1 1 0;min-width:0;font-size:0;padding:0 1px}
+    .hud-btns .icon-btn::before{font-size:10.5px;font-weight:700;letter-spacing:-.2px}
+    #tutorialBtn{padding:0 1px}
+    #homeBtn::before{content:"⛶ Penuh"}
+    #pauseBtn::before{content:"⏸ Jeda"}
+    #musicBtn::before{content:"♪ Musik"}
+    #soundBtn::before{content:"Suara"}
+    #retryBtn::before{content:"↻ Ulang"}
+    #menuBtn::before{content:"☰ Stage"}
+    #tutorialBtn::before{content:"?"}
+    /* Pill layar penuh portrait: bawah tengah, di area kosong antara
+       meja dan bar kontrol — tidak menutupi TENAGA/gear/EFEK/meja */
+    #hud{padding-right:0}
+    #fullscreenBtn{top:auto;right:auto;left:50%;transform:translateX(-50%);
+      bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      min-width:104px;min-height:46px;font-size:16px;border-radius:14px}
+    #fullscreenBtn:active{transform:translateX(-50%) translateY(2px)}
+    #placeBanner{bottom:118px;font-size:12.5px;padding:6px 8px 6px 12px;gap:7px}
+    #placeBanner button{padding:0 11px;min-height:38px}
+    .hud-btns .icon-btn.off{opacity:.38}
+    .icon-btn{padding:0 2px;min-height:36px;border-radius:9px;white-space:nowrap}
+    .stage-grid{grid-template-columns:repeat(5,1fr)}
+    #tableWrap{gap:4px}
+    #canvasWrap{background:transparent;box-shadow:none}
+    .side-rail{width:40px;padding:5px 2px;border-radius:12px;gap:3px}
+    .rail-title{font-size:8px;letter-spacing:.1px}
+    .rail-foot{font-size:8px;min-height:18px;display:flex;align-items:center;justify-content:center}
+    #powerFill{position:absolute;left:0;right:0;top:0;height:0;background:rgba(255,255,255,.20);
     border-bottom:2px solid rgba(255,255,255,.75);pointer-events:none}
   #powerHandle{position:absolute;left:50%;top:0;width:46px;height:34px;transform:translate(-50%,-50%);
     border-radius:12px;background:radial-gradient(circle at 35% 28%,#fff,#e8e4d8 55%,#a89f88);
@@ -327,7 +609,8 @@
     .hud-btns .icon-btn{flex:1 1 0;min-width:0;font-size:0;padding:0 1px}
     .hud-btns .icon-btn::before{font-size:10.5px;font-weight:700;letter-spacing:-.2px}
     #tutorialBtn{padding:0 1px}
-    #homeBtn::before{content:"⌂ Menu"}
+    #homeBtn::before{content:"⛶ Penuh"}
+    #pauseBtn::before{content:"⏸ Jeda"}
     #musicBtn::before{content:"♪ Musik"}
     #soundBtn::before{content:"Suara"}
     #retryBtn::before{content:"↻ Ulang"}
@@ -340,6 +623,8 @@
       bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
       min-width:104px;min-height:46px;font-size:16px;border-radius:14px}
     #fullscreenBtn:active{transform:translateX(-50%) translateY(2px)}
+    #placeBanner{bottom:118px;font-size:12.5px;padding:6px 8px 6px 12px;gap:7px}
+    #placeBanner button{padding:0 11px;min-height:38px}
     .hud-btns .icon-btn.off{opacity:.38}
     .icon-btn{padding:0 2px;min-height:36px;border-radius:9px;white-space:nowrap}
     .stage-grid{grid-template-columns:repeat(5,1fr)}
@@ -383,7 +668,8 @@
     .hud-btns .icon-btn{flex:none;width:36px;height:32px;min-height:32px;padding:0;
       border-radius:9px;font-size:0;line-height:1}
     .hud-btns .icon-btn::before{font-size:16px;font-weight:800}
-    #homeBtn::before{content:"⌂"}
+    #homeBtn::before{content:"⛶"}
+    #pauseBtn::before{content:"⏸"}
     #musicBtn::before{content:"♪"}
     #soundBtn::before{content:"🔊";font-size:14px}
     #retryBtn::before{content:"↻"}
@@ -475,59 +761,55 @@
     <div class="stage-badge"><b id="stageTitle">Stage 1</b><span id="stageTheme">Pemanasan</span></div>
     <div class="stat"><small>Bola sisa</small><div id="ballsLeft"></div></div>
     <div class="stat" id="shotsStat"><small>Sisa tembakan</small><b id="shotsLeft">–</b></div>
-    <div class="stat"><small>Skor</small><b id="score">0</b></div>
+    <div class="stat"><small>Coin</small><b id="score">🪙 0</b></div>
     <div class="stat" id="parStat"><small>Target ★★★</small><b id="parInfo">–</b></div>
     <div class="hud-btns">
-      <button class="icon-btn" id="homeBtn" title="Menu Awal" aria-label="Menu Awal">⌂ Menu Awal</button>
+      <button class="icon-btn" id="homeBtn" title="Layar Penuh (F)" aria-label="Layar Penuh">⛶ Penuh</button>
       <button class="icon-btn" id="musicBtn" title="Musik nyala/mati" aria-label="Musik nyala atau mati">♪ Musik: Nyala</button>
       <button class="icon-btn" id="soundBtn" title="Suara nyala/mati" aria-label="Suara nyala atau mati">Suara: Nyala</button>
+      <button class="icon-btn" id="pauseBtn" title="Jeda (P)" aria-label="Jeda permainan">⏸ Jeda</button>
       <button class="icon-btn" id="retryBtn" title="Ulangi stage" aria-label="Ulangi stage">Ulangi</button>
       <button class="icon-btn" id="menuBtn" title="Pilih Stage" aria-label="Pilih Stage">Pilih Stage</button>
       <button class="icon-btn" id="tutorialBtn" title="Tutorial" aria-label="Putar ulang tutorial">?</button>
     </div>
   </div>
+  <div id="timerWrap"><div id="timerFill"></div><div id="timerText"></div></div>
   <div id="tableWrap">
     <div class="side-rail" id="powerRail" data-zone="cancel" role="slider" tabindex="0"
          aria-label="Bar tenaga. Tekan tahan lalu tarik ke bawah, lepas untuk menembak"
          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="rail-title">TENAGA<br>TARIK ↓</div>
-      <div id="cancelChip" title="Tarikan sangat kecil di zona atas ini = tembakan batal">✕ BATAL</div>
       <div id="powerTrack">
-        <div class="zone" id="zoneCancel"><span>BATAL</span></div>
-        <div class="zone" id="zoneLow"><span>LOW</span></div>
-        <div class="zone" id="zoneMed"><span>MEDIUM</span></div>
-        <div class="zone" id="zoneHigh"><span>HIGH</span></div>
         <div id="powerFill"></div>
         <div id="powerHandle"><i></i><i></i><i></i></div>
       </div>
       <div class="rail-foot" id="powerReadout">LEPAS = TEMBAK</div>
     </div>
-    <div id="canvasWrap"><canvas id="game"></canvas></div>
+    <div id="canvasWrap"><canvas id="game"></canvas>
+      <div id="placeBanner"><span>✋ Geser bola putih ke mana saja</span><button id="placeDoneBtn" type="button">Siap Sodok ✓</button></div>
+    </div>
     <div class="side-rail" id="gearRail" role="slider" tabindex="0"
          aria-label="Penggeser bidik halus. Geser ke atas atau bawah untuk memutar bidikan sedikit demi sedikit">
       <div class="rail-title">BIDIK<br>HALUS</div>
       <div id="gearTrack">
         <div id="gearStrip"></div>
-        <div class="gear-arrow top">↺</div>
+        <div class="gear-arrow top">•</div>
         <div id="gearCenter"></div>
-        <div class="gear-arrow bottom">↻</div>
+        <div class="gear-arrow bottom">•</div>
       </div>
       <div class="rail-foot">GESER ↑↓</div>
     </div>
   </div>
   <div id="controls">
-    <div class="ctl-group" id="aimGroup">
-      <label>Bidik halus</label>
-      <button class="aim-btn" id="aimLeft" aria-label="Geser bidikan ke kiri">◀</button>
-      <button class="aim-btn" id="aimRight" aria-label="Geser bidikan ke kanan">▶</button>
-    </div>
     <div class="ctl-group" id="spinGroup">
       <label>Efek</label>
       <div id="spinBall" title="Sentuh untuk mengatur efek (spin) bola putih"><div id="spinDot"></div></div>
     </div>
   </div>
   <!-- Tombol layar penuh gameplay: melayang, selalu terlihat di HP & PC -->
-  <button type="button" id="fullscreenBtn" title="Layar Penuh (F)" aria-label="Layar Penuh">⛶ Penuh</button>
+  <button type="button" id="fullscreenBtn" title="Menu Awal" aria-label="Menu Awal">⌂ Menu Awal</button>
+  <div id="praise" aria-live="polite"><span></span></div>
+  <div id="toast" role="status"></div>
 </div>
 
 <!-- Layar awal -->
@@ -546,10 +828,11 @@
       <button id="startBtn">▶ START GAME<small id="startSub">Mulai Level 1</small></button>
       <div class="home-menu-row">
         <button class="home-menu-btn" id="homeLevelBtn">🎱 LEVEL<small id="homeLevelSub">Level 1 terbuka</small></button>
-        <button class="home-menu-btn" id="homeCueBtn">🏒 PILIHAN TONGKAT<small id="homeCueSub">3 tongkat gratis</small></button>
+        <button class="home-menu-btn" id="homeCueBtn">🎱 CUE SHOP<small id="homeCueSub">Beli cue grade C–S+</small></button>
         <button class="home-menu-btn" id="homeMusicBtn">♪ MUSIK: NYALA<small>Vale of the Quiet Heart</small></button>
         <button class="home-menu-btn" id="homeFullscreenBtn">⛶ LAYAR PENUH<small>Main lebih lega di HP &amp; PC</small></button>
       </div>
+      <div class="coin-pill" id="homeCoin">🪙 0 Coin</div>
       <p class="home-credit">Musik: “Vale of the Quiet Heart” — Strings of Eternity <span id="musicStatus" role="status"></span></p>
     </div>
 
@@ -562,10 +845,26 @@
     </div>
 
     <div id="homeCues" class="home-view" hidden>
-      <h2>PILIHAN TONGKAT</h2>
-      <p class="view-sub">Semua <b>GRATIS</b>.</p>
+      <h2>CUE SHOP</h2>
+      <p class="view-sub">Menang stage untuk dapat <b>Coin</b>, lalu beli <b>Cue</b> grade C sampai S+.<br>
+      Cue yang lebih tinggi: tenaga lebih besar, garis bidik lebih panjang, efek lebih terasa.</p>
+      <div class="coin-pill" id="shopCoin">🪙 0 Coin</div>
+      <p id="shopMsg" role="status" style="min-height:22px;color:#ffc93c;font-weight:800"></p>
       <div class="cue-cards" id="cueCards"></div>
       <div class="home-back"><button class="btn primary" id="cueBackBtn">← Kembali</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Jeda -->
+<div class="overlay" id="pauseOverlay">
+  <div class="panel">
+    <h2>⏸ Jeda</h2>
+    <p>Waktu berhenti. Tarik napas dulu, bro.</p>
+    <div class="row">
+      <button class="btn primary" id="pauseResume">▶ Lanjut Main</button>
+      <button class="btn" id="pauseRetry">Ulangi Stage</button>
+      <button class="btn" id="pauseHome">Menu Awal</button>
     </div>
   </div>
 </div>
@@ -623,22 +922,93 @@ var TW = 1000, TH = 540;            // ukuran meja termasuk bantalan
 var RAIL = 44;                      // lebar bantalan kayu
 var PX0 = RAIL, PY0 = RAIL, PX1 = TW - RAIL, PY1 = TH - RAIL; // area kain
 var BALL_R = 14;
-var POCKETS = [
-  {x:PX0, y:PY0, r:25}, {x:TW/2, y:PY0-2, r:23}, {x:PX1, y:PY0, r:25},
-  {x:PX0, y:PY1, r:25}, {x:TW/2, y:PY1+2, r:23}, {x:PX1, y:PY1, r:25}
-];
-/* Rahang lubang: titik bantalan di sisi mulut lubang. Tanpa celah ini bola
-   yang diarahkan diagonal ke lubang pojok akan memantul dinding dulu. */
-var JAWS = [
-  {x:PX0+54,y:PY0-4},{x:PX0-4,y:PY0+54}, {x:TW/2-40,y:PY0-4},{x:TW/2+40,y:PY0-4},
-  {x:PX1-54,y:PY0-4},{x:PX1+4,y:PY0+54}, {x:PX0+54,y:PY1+4},{x:PX0-4,y:PY1-54},
-  {x:TW/2-40,y:PY1+4},{x:TW/2+40,y:PY1+4}, {x:PX1-54,y:PY1+4},{x:PX1+4,y:PY1-54}
-];
-function nearPocketMouthX(x){
-  return Math.abs(x - PX0) < 58 || Math.abs(x - TW/2) < 44 || Math.abs(x - PX1) < 58;
+/* Bentuk meja berganti tiap 10 level. outer = kayu, inner = kain
+   (poligon), pockets = indeks titik inner yang jadi lubang. Fisika
+   bantalan memakai sisi-sisi poligon inner (dipotong di mulut lubang). */
+function poly(pts){ return pts.map(function(q){ return {x:q[0], y:q[1]}; }); }
+function scaledPoly(pts, sx, sy){
+  return pts.map(function(q){ return {x:500+(q[0]-500)*sx, y:270+(q[1]-270)*sy}; });
 }
-function nearPocketMouthY(y){
-  return Math.abs(y - PY0) < 58 || Math.abs(y - PY1) < 58;
+var TABLE_SHAPES = [
+ {name:"Meja Klasik", outer:poly([[0,0],[1000,0],[1000,540],[0,540]]),
+  inner:poly([[44,44],[500,44],[956,44],[956,496],[500,496],[44,496]]),
+  pockets:[0,1,2,3,4,5], cue:[225,270]},
+ {name:"Meja Segi Lima", outer:poly([[60,60],[740,25],[985,270],[740,515],[60,480]]),
+  inner:scaledPoly([[60,60],[740,25],[985,270],[740,515],[60,480]],0.905,0.845),
+  pockets:[0,1,2,3,4], cue:[200,270]},
+ {name:"Meja Segi Enam", outer:poly([[140,30],[860,30],[990,270],[860,510],[140,510],[10,270]]),
+  inner:scaledPoly([[140,30],[860,30],[990,270],[860,510],[140,510],[10,270]],0.91,0.85),
+  pockets:[0,1,2,3,4,5], cue:[215,270]},
+ {name:"Meja Berlian", outer:poly([[500,8],[992,270],[500,532],[8,270]]),
+  inner:scaledPoly([[500,8],[992,270],[500,532],[8,270]],0.915,0.85),
+  pockets:[0,1,2,3], cue:[300,270]},
+ {name:"Meja Segi Delapan", outer:poly([[230,22],[770,22],[978,155],[978,385],[770,518],[230,518],[22,385],[22,155]]),
+  inner:scaledPoly([[230,22],[770,22],[978,155],[978,385],[770,518],[230,518],[22,385],[22,155]],0.91,0.85),
+  pockets:[0,1,2,3,4,5,6,7], cue:[230,270]},
+ {name:"Meja Zigzag Z", outer:poly([[35,35],[965,35],[965,150],[445,385],[965,385],[965,505],[35,505],[35,385],[555,150],[35,150]]),
+  inner:scaledPoly([[35,35],[965,35],[965,150],[445,385],[965,385],[965,505],[35,505],[35,385],[555,150],[35,150]],0.912,0.848),
+  pockets:[0,1,5,6,7,2], cue:[185,92]},
+ {name:"Meja Huruf L", outer:poly([[35,35],[625,35],[625,295],[965,295],[965,505],[35,505]]),
+  inner:scaledPoly([[35,35],[625,35],[625,295],[965,295],[965,505],[35,505]],0.912,0.848),
+  pockets:[0,1,2,3,4,5], cue:[200,180]},
+ {name:"Meja Corong", outer:poly([[185,30],[815,30],[985,510],[15,510]]),
+  inner:poly([[215,72],[500,72],[785,72],[925,468],[500,468],[75,468]]),
+  pockets:[0,1,2,3,4,5], cue:[320,270]},
+ {name:"Meja Salib Plus", outer:poly([[35,165],[355,165],[355,30],[645,30],[645,165],[965,165],[965,375],[645,375],[645,510],[355,510],[355,375],[35,375]]),
+  inner:scaledPoly([[35,165],[355,165],[355,30],[645,30],[645,165],[965,165],[965,375],[645,375],[645,510],[355,510],[355,375],[35,375]],0.912,0.848),
+  pockets:[0,2,3,5,6,8,9,11], cue:[185,270]},
+ {name:"Meja Mahkota Final", outer:poly([[35,125],[215,30],[400,125],[585,30],[770,125],[965,55],[965,485],[770,415],[585,510],[400,415],[215,510],[35,485]]),
+  inner:scaledPoly([[35,125],[215,30],[400,125],[585,30],[770,125],[965,55],[965,485],[770,415],[585,510],[400,415],[215,510],[35,485]],0.912,0.848),
+  pockets:[1,3,5,6,8,10], cue:[185,270]}
+];
+var POCKETS = [], TABLE = TABLE_SHAPES[0], EDGES = [];
+function setTableShape(stage){
+  TABLE = TABLE_SHAPES[Math.min(9, Math.floor((stage - 1) / 10))];
+  POCKETS = TABLE.pockets.map(function(idx){
+    var v = TABLE.inner[idx];
+    // Pusat lubang sedikit masuk ke kain dari sudutnya
+    var dx = 500 - v.x, dy = 270 - v.y, d = Math.hypot(dx, dy) || 1;
+    return {x:v.x + dx / d * 5, y:v.y + dy / d * 5, r:24, vx:v.x, vy:v.y};
+  });
+  // Sisi bantalan: dipotong 42 satuan di ujung yang ada lubangnya,
+  // ujung potongan = rahang lubang (jaw) berbentuk kapsul.
+  EDGES = [];
+  var n = TABLE.inner.length;
+  for (var i = 0; i < n; i++){
+    var a = TABLE.inner[i], b = TABLE.inner[(i + 1) % n];
+    var len = Math.hypot(b.x - a.x, b.y - a.y); if (len < 1) continue;
+    var ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
+    var trimA = TABLE.pockets.indexOf(i) >= 0 ? 42 : 0;
+    var trimB = TABLE.pockets.indexOf((i + 1) % n) >= 0 ? 42 : 0;
+    if (len - trimA - trimB < 24){ trimA = trimB = Math.max(0, (len - 24) / 2); }
+    EDGES.push({x1:a.x + ux * trimA, y1:a.y + uy * trimA,
+                x2:b.x - ux * trimB, y2:b.y - uy * trimB});
+  }
+  tableCacheShape = null; // gambar meja dibuat ulang
+}
+function pointInPoly(x, y, pts){
+  var inside = false;
+  for (var i = 0, j = pts.length - 1; i < pts.length; j = i++){
+    var xi = pts[i].x, yi = pts[i].y, xj = pts[j].x, yj = pts[j].y;
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi))
+      inside = !inside;
+  }
+  return inside;
+}
+function distToSegment(px, py, x1, y1, x2, y2){
+  var dx = x2 - x1, dy = y2 - y1, l2 = dx*dx + dy*dy || 1;
+  var t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l2));
+  var cx = x1 + dx * t, cy = y1 + dy * t;
+  return {d:Math.hypot(px - cx, py - cy), cx:cx, cy:cy, t:t};
+}
+function insideTable(x, y, margin){
+  if (!pointInPoly(x, y, TABLE.inner)) return false;
+  margin = margin || 0;
+  for (var i = 0; i < TABLE.inner.length; i++){
+    var a = TABLE.inner[i], b = TABLE.inner[(i + 1) % TABLE.inner.length];
+    if (distToSegment(x, y, a.x, a.y, b.x, b.y).d < margin) return false;
+  }
+  return true;
 }
 var BALL_COLORS = {1:"#f6c945",2:"#2456c8",3:"#d63a2f",4:"#6d2fa0",5:"#f07f1e",6:"#1e8a4c",
   7:"#8a3324",8:"#1c1c1e",9:"#f6c945",10:"#2456c8",11:"#d63a2f",12:"#6d2fa0",
@@ -648,15 +1018,56 @@ var THEMES = ["Pemanasan","Sudut & Pantulan","Mulai Ramai","Gugus & Zigzag","Jar
 
 /* ================= Pilihan tongkat (3, semua gratis, kosmetik saja) ================= */
 var CUES = [
-  {id:"klasik", name:"Klasik Kayu", desc:"Kayu natural coklat seperti tongkat hall biliar pada umumnya.",
+  {id:"klasik", name:"Maple Classic Cue", grade:"C", price:0,
+   desc:"Playing cue kayu maple standar hall biliar. Seimbang dan jujur.",
    stops:[[0,"#e8cf9f"],[0.55,"#c99a5b"],[0.72,"#5d3a17"],[1,"#2e1c0c"]],
-   front:"#e8cf9f", tip:"#2b5ea7", pattern:"none"},
-  {id:"emas", name:"Wijaya Emas", desc:"Hitam elegan dengan pita-pita emas mengkilap di sepanjang tongkat.",
+   front:"#e8cf9f", tip:"#2b5ea7", pattern:"none", accent:"#c99a5b",
+   power:1.0, guide:1.0, spin:1.0},
+  {id:"breaker", name:"Breaker Power Cue", grade:"C", price:200,
+   desc:"Break cue berbobot untuk sodokan pembuka yang meledak.",
+   stops:[[0,"#d9d9de"],[0.4,"#7a2020"],[0.75,"#3d0f0f"],[1,"#180505"]],
+   front:"#b03a2e", tip:"#f7f3e8", pattern:"bands", accent:"#f2c94c",
+   power:1.07, guide:0.92, spin:0.9},
+  {id:"emas", name:"Wijaya Gold Cue", grade:"B", price:450,
+   desc:"Hitam elegan dengan pita emas — cue kebanggaan Wijaya.",
    stops:[[0,"#f5d67b"],[0.3,"#3a3a40"],[0.62,"#101013"],[1,"#000000"]],
-   front:"#2c2c31", tip:"#f5d67b", pattern:"gold-bands"},
-  {id:"nusantara", name:"Nusantara", desc:"Hijau zamrud dan merah dengan pola geometris keemasan ala batik.",
+   front:"#2c2c31", tip:"#f5d67b", pattern:"gold-bands", accent:"#e8b93c",
+   power:1.03, guide:1.08, spin:1.05},
+  {id:"carbon", name:"Carbon Low-Deflection Cue", grade:"B", price:650,
+   desc:"Shaft carbon low-deflection: bidikan lurus, efek samping akurat.",
+   stops:[[0,"#9fb4c4"],[0.35,"#2c3944"],[0.7,"#141c22"],[1,"#05080a"]],
+   front:"#3d4f5e", tip:"#57c8ff", pattern:"bands", accent:"#57c8ff",
+   power:1.02, guide:1.16, spin:1.15},
+  {id:"nusantara", name:"Nusantara Master Cue", grade:"A", price:1000,
+   desc:"Hijau zamrud dan merah dengan inlay geometris keemasan ala batik.",
    stops:[[0,"#35c06e"],[0.45,"#0e7d41"],[0.62,"#a51f2d"],[1,"#5c0e1a"]],
-   front:"#159a52", tip:"#d63a2f", pattern:"batik"}
+   front:"#159a52", tip:"#d63a2f", pattern:"batik", accent:"#ffc93c",
+   power:1.05, guide:1.14, spin:1.12},
+  {id:"panther", name:"Panther Jump Cue", grade:"A", price:1400,
+   desc:"Jump cue ringan nan galak — tenaga besar, kontrol tetap jinak.",
+   stops:[[0,"#f0e6ff"],[0.35,"#5b2ea6"],[0.7,"#241040"],[1,"#0d0518"]],
+   front:"#7a45c9", tip:"#e8d9ff", pattern:"diamonds", accent:"#c9a0ff",
+   power:1.09, guide:1.18, spin:1.18},
+  {id:"dragon", name:"Dragon Inlay Cue", grade:"S", price:2600,
+   desc:"Inlay naga emas di kayu ebony. Sekali sodok, meja bergetar.",
+   stops:[[0,"#ffe1a0"],[0.3,"#8a1f1f"],[0.65,"#2b0d0d"],[1,"#120404"]],
+   front:"#a51f2d", tip:"#ffd93c", pattern:"diamonds", accent:"#ffd93c",
+   power:1.11, guide:1.26, spin:1.25},
+  {id:"royal", name:"Royal Ebony Cue", grade:"S", price:4200,
+   desc:"Ebony kerajaan dengan ring perak. Presisi kelas turnamen.",
+   stops:[[0,"#ffffff"],[0.3,"#4a4a55"],[0.65,"#17171d"],[1,"#000000"]],
+   front:"#2e2e38", tip:"#ffffff", pattern:"bands", accent:"#e8e8f2",
+   power:1.10, guide:1.34, spin:1.32},
+  {id:"sovereign", name:"Wijaya Sovereign Cue", grade:"S+", price:7500,
+   desc:"Cue tertinggi keluarga Wijaya: emas 24k, garis bidik super panjang.",
+   stops:[[0,"#fff3a0"],[0.35,"#c9971f"],[0.65,"#5d3a17"],[1,"#241203"]],
+   front:"#f5d67b", tip:"#fff3a0", pattern:"gold-bands", accent:"#fff3a0",
+   power:1.14, guide:1.45, spin:1.4},
+  {id:"galaxy", name:"Galaxy Diamond Cue", grade:"S+", price:12000,
+   desc:"Taburan berlian galaksi. Cue terakhir yang akan kamu butuhkan.",
+   stops:[[0,"#bfe9ff"],[0.3,"#243b8f"],[0.65,"#12082e"],[1,"#03020a"]],
+   front:"#2e4fc9", tip:"#bfe9ff", pattern:"stars", accent:"#8fd8ff",
+   power:1.16, guide:1.55, spin:1.5}
 ];
 var CUE_KEY = "wijaya-billyard-cue-v1";
 var selectedCueId = "klasik";
@@ -670,6 +1081,8 @@ function currentCue(){
 }
 function selectCue(id){
   if (!CUES.some(function(c){ return c.id === id; })) return;
+  if (typeof progress !== "undefined" && progress.owned &&
+      progress.owned.indexOf(id) < 0) return;
   selectedCueId = id;
   try{ localStorage.setItem(CUE_KEY, id); }catch(e){}
   renderCueMenu();
@@ -698,11 +1111,15 @@ function stageConfig(s){
   else if (s >= 36 && s < 51) bumpers = 1;
   else if (s >= 51 && s < 71) bumpers = 1 + (s % 2);
   else if (s >= 71) bumpers = 2 + (s % 2);
+  var ordered = (s % 10 === 9 || s % 10 === 0); // 2 stage urut per 10 level
+  var timer = ordered ? Math.max(10, 15 - Math.floor((s - 1) / 10)) : 0; // 15..10 dtk
   return {count:count, par3:par3, par2:par2, limit:limit, bumpers:bumpers,
+          ordered:ordered, timer:timer,
           theme: THEMES[Math.min(9, Math.floor((s - 1) / 10))]};
 }
 
 function generateStage(s){
+  setTableShape(s);
   var cfg = stageConfig(s);
   var rng = mulberry32(s * 2654435761 % 4294967296);
   var cue, balls = [], bumpers = [], i, tries;
@@ -723,7 +1140,8 @@ function generateStage(s){
     return {cfg:cfg, cue:cue, balls:balls, bumpers:bumpers};
   }
 
-  cue = {x: 215 + rng() * 60, y: 190 + rng() * 160};
+  cue = {x: TABLE.cue[0] + rng() * 30 - 15, y: TABLE.cue[1] + rng() * 40 - 20};
+  if (!insideTable(cue.x, cue.y, BALL_R + 8)) cue = {x:TABLE.cue[0], y:TABLE.cue[1]};
   var pattern = s % 6; // 0 bebas,1 gugus,2 menyebar,3 zigzag,4 dekat lubang,5 berlian/acak
   var minX = s < 30 ? 400 : (s < 60 ? 330 : 260);
 
@@ -735,8 +1153,7 @@ function generateStage(s){
     return true;
   }
   function okPos(x, y, minBallDist){
-    if (x < PX0 + BALL_R + 6 || x > PX1 - BALL_R - 6 ||
-        y < PY0 + BALL_R + 6 || y > PY1 - BALL_R - 6) return false;
+    if (!insideTable(x, y, BALL_R + 6)) return false;
     var dx = x - cue.x, dy = y - cue.y;
     if (dx*dx + dy*dy < 120*120) return false;
     for (var k = 0; k < balls.length; k++){
@@ -788,8 +1205,8 @@ function generateStage(s){
     }
     if (!placed){ // cadangan: kisi rapi, selalu berhasil
       outer:
-      for (var gy = 120; gy < PY1 - 40; gy += 52)
-        for (var gx = 430; gx < PX1 - 40; gx += 52)
+      for (var gy = 90; gy < PY1 - 30; gy += 44)
+        for (var gx = 300; gx < PX1 - 30; gx += 44)
           if (okPos(gx, gy, 40) && farFromPockets(gx, gy, 58)){ placed = {x:gx, y:gy}; break outer; }
     }
     if (placed) balls.push(placed);
@@ -803,7 +1220,7 @@ function generateStage(s){
       var cueClear = 170 - relax * 25;
       for (tries = 0; tries < 400 && !placedBumper; tries++){
         var bx = 380 + rng() * 460, by = 110 + rng() * 320, br = 17 + rng() * 9;
-        var good = farFromPockets(bx, by, 95 - relax * 8);
+        var good = farFromPockets(bx, by, 95 - relax * 8) && insideTable(bx, by, br + 10);
         var dxc = bx - cue.x, dyc = by - cue.y;
         if (dxc*dxc + dyc*dyc < cueClear*cueClear) good = false;
         for (var k2 = 0; k2 < balls.length && good; k2++){
@@ -823,10 +1240,13 @@ function generateStage(s){
 
 /* ================= Progress (tersimpan) ================= */
 var SAVE_KEY = "billiard-100-stage-progress-v1";
-var progress = {unlocked:1, stars:{}, best:{}};
+var progress = {unlocked:1, stars:{}, best:{}, coins:200, owned:["klasik","emas","nusantara"]};
 try{
   var raw = localStorage.getItem(SAVE_KEY);
   if (raw){ var parsed = JSON.parse(raw); if (parsed && parsed.unlocked) progress = parsed; }
+  if (typeof progress.coins !== "number") progress.coins = 200;
+  if (!progress.owned) progress.owned = ["klasik","emas","nusantara"];
+  if (progress.owned.indexOf(selectedCueId) < 0) selectedCueId = "klasik";
 }catch(e){}
 function saveProgress(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify(progress)); }catch(e){}
@@ -840,17 +1260,22 @@ var view = {w:0, h:0, scale:1, cx:0, cy:0, rotated:false};
 
 var G = {
   stage:1, cfg:null, balls:[], bumpers:[], cue:null,
-  aimAngle:0, power:0, pull:0, spinX:0, spinY:0,
+  aimAngle:0, aimTarget:0, power:0, pull:0, pullTarget:0, spinX:0, spinY:0,
   shotsUsed:0, score:0, state:"aim", // aim | thrust | rolling | over
   pocketing:[], scratchPending:false, cuePocketed:false,
   stickAnim:0, thrustT:0, thrustFrom:0, pendingPower:0, targetBall:null,
-  sound:true, fineDir:0, lastTime:0
+  sound:true, fineDir:0, lastTime:0, paused:false,
+  order:[], timer:0, timerMax:0, lastTimerSec:-1,
+  shotPockets:0, firstContact:null, bonusCoins:0, foulShot:false,
+  placeValid:true, coinsEarned:0
 };
 
 function makeBall(num, x, y, isCue){
   return {num:num, x:x, y:y, vx:0, vy:0, r:BALL_R, isCue:!!isCue,
           color: isCue ? "#f7f3e8" : BALL_COLORS[num], stripe: num > 8,
-          pocketed:false, rot: Math.random() * 6.28};
+          pocketed:false, rot: Math.random() * 6.28,
+          numDir:{x:0,y:0,z:1}, stripeDir:{x:0,y:1,z:0},
+          dotDir:{x:0.55,y:-0.35,z:0.76}};
 }
 
 function loadStage(s){
@@ -867,16 +1292,43 @@ function loadStage(s){
   }
   if (s >= 41 && gen.balls.length >= 5) nums[gen.balls.length - 1] = 8;
   G.balls = gen.balls.map(function(p, idx){ return makeBall(nums[idx], p.x, p.y, false); });
-  G.shotsUsed = 0; G.score = 0; G.state = "aim";
+  G.shotsUsed = 0; G.score = 0; G.state = "aim"; G.paused = false;
+  G.shotPockets = 0; G.firstContact = null; G.bonusCoins = 0; G.foulShot = false;
+  G.coinsEarned = 0;
+  // Mode urut: urutan wajib diacak deterministik dari bola yang ada
+  G.order = [];
+  if (G.cfg.ordered){
+    var orng = mulberry32(s * 99991 + 13);
+    G.order = G.balls.map(function(b){ return b.num; });
+    for (var oi = G.order.length - 1; oi > 0; oi--){
+      var oj = Math.floor(orng() * (oi + 1));
+      var ot = G.order[oi]; G.order[oi] = G.order[oj]; G.order[oj] = ot;
+    }
+  }
+  G.timerMax = G.cfg.timer || 0; G.timer = G.timerMax; G.lastTimerSec = -1;
+  document.getElementById("placeBanner").classList.remove("open");
+  document.getElementById("pauseOverlay").classList.remove("open");
   G.pocketing = []; G.scratchPending = false; G.cuePocketed = false; G.stickAnim = 0;
   G.targetBall = null;
   cancelPullState();
-  setPull(0);
+  G.pullTarget = 0; setPull(0);
   aimAtNearest();
+  G.aimTarget = G.aimAngle;
   hideResult();
   updateHUD();
 }
+function requiredBall(){
+  if (!G.cfg || !G.cfg.ordered) return null;
+  for (var i = 0; i < G.order.length; i++){
+    var num = G.order[i], found = null;
+    G.balls.forEach(function(b){ if (b.num === num && !b.pocketed) found = b; });
+    if (found) return found;
+  }
+  return null;
+}
 function aimAtNearest(){
+  var req = requiredBall();
+  if (req){ G.aimAngle = Math.atan2(req.y - G.cue.y, req.x - G.cue.x); return; }
   var best = null, bd = 1e18;
   G.balls.forEach(function(b){
     if (b.pocketed) return;
@@ -890,13 +1342,16 @@ function shotsLeft(){ return Math.max(0, G.cfg.limit - G.shotsUsed); }
 
 function updateHUD(){
   document.getElementById("stageTitle").textContent = "Stage " + G.stage + " / 100";
-  document.getElementById("stageTheme").textContent = G.cfg.theme +
+  document.getElementById("stageTheme").textContent = TABLE.name +
+    (G.cfg.ordered ? " • MODE URUT ⏱" : "") +
     (G.bumpers.length ? " • " + G.bumpers.length + " rintangan" : "");
   var bl = document.getElementById("ballsLeft"); bl.innerHTML = "";
+  var reqBall = requiredBall();
   G.balls.forEach(function(b){
     if (b.pocketed) return;
     var el = document.createElement("span");
-    el.className = "mini-ball";
+    el.className = "mini-ball" + (G.cfg.ordered
+      ? (reqBall && b.num === reqBall.num ? " required" : " crossed") : "");
     el.style.background = b.stripe
       ? "linear-gradient(180deg,#fff 22%," + b.color + " 22%," + b.color + " 78%,#fff 78%)"
       : b.color;
@@ -907,13 +1362,34 @@ function updateHUD(){
   document.getElementById("shotsLeft").textContent = shotsLeft() + " / " + G.cfg.limit;
   var ss = document.getElementById("shotsStat");
   ss.className = "stat" + (shotsLeft() <= 1 ? " danger" : (shotsLeft() <= 3 ? " warn" : ""));
-  document.getElementById("score").textContent = G.score;
+  document.getElementById("score").textContent = "🪙 " + progress.coins;
   document.getElementById("parInfo").textContent = "≤ " + G.cfg.par3 + " tembakan";
-  var canAim = (G.state === "aim");
+  var canAim = (G.state === "aim" && !G.paused);
   document.getElementById("powerRail").classList.toggle("disabled", !canAim);
   document.getElementById("gearRail").classList.toggle("disabled", !canAim);
+  updateTimerHUD();
 }
 
+function updateTimerHUD(){
+  var wrapT = document.getElementById("timerWrap");
+  if (!G.cfg || !G.cfg.ordered){ wrapT.classList.remove("open"); return; }
+  wrapT.classList.add("open");
+  var req = requiredBall();
+  var frac = G.timerMax ? Math.max(0, G.timer / G.timerMax) : 0;
+  document.getElementById("timerFill").style.width = (frac * 100) + "%";
+  wrapT.classList.toggle("danger", G.timer <= 4 && G.state === "aim");
+  document.getElementById("timerText").textContent =
+    "🎯 WAJIB BOLA " + (req ? req.num : "-") + "  •  ⏱ " +
+    Math.max(0, G.timer).toFixed(1) + " detik" +
+    (G.state === "place" ? "  •  atur bola putih dulu" : "");
+}
+var toastTimer = null;
+function showToast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+}
 /* ================= Audio: sound FX sintesis =================
    Semua bunyi dibuat dengan WebAudio (tanpa file eksternal). AudioContext
    dibuat/di-resume pada interaksi pertama pengguna (klik/sentuh/tombol),
@@ -1058,6 +1534,43 @@ function pocketSound(isCue){
   tone(810, 0.16, 0.09, "sine", 0.14);
 }
 
+/* ================= Pujian Good/Awesome/Foul + suara cewek ================= */
+function speakPraise(text){
+  if (!G.sound) return;
+  try{
+    if (!window.speechSynthesis) return;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.pitch = 1.25; u.rate = 1.02; u.volume = 1;
+    var voices = speechSynthesis.getVoices() || [];
+    var female = null;
+    var hints = ["female","woman","zira","samantha","jenny","aria","sara","catherine","google uk english female","microsoft aria","natural"];
+    for (var i = 0; i < voices.length && !female; i++){
+      var nm = (voices[i].name || "").toLowerCase();
+      for (var k = 0; k < hints.length; k++)
+        if (nm.indexOf(hints[k]) >= 0){ female = voices[i]; break; }
+    }
+    if (!female) female = voices.filter(function(v){ return /^en/i.test(v.lang); })[0] || voices[0];
+    if (female) u.voice = female;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function showPraise(kind){
+  var el = document.getElementById("praise");
+  var label = kind === "good" ? "GOOD!" : kind === "awesome" ? "AWESOME!" :
+              kind === "super" ? "SUPER AWESOME!" : "FOUL!";
+  el.className = "";
+  void el.offsetWidth; // restart animasi
+  el.querySelector("span").textContent = label;
+  el.className = "show" + (kind === "foul" ? " foul" : kind === "super" ? " super" : "");
+  speakPraise(label.replace("!", ""));
+  if (kind === "good"){ tone(784,0.16,0.1,"triangle",0.02); tone(1046,0.2,0.1,"triangle",0.13); }
+  else if (kind === "awesome" || kind === "super"){
+    [659,784,1046,1318].forEach(function(f,i){ tone(f,0.22,0.11,"triangle",i*0.09); });
+    if (kind === "super") noiseBurst(0.5,0.04,"highpass",5200,null,0.3);
+  } else { tone(330,0.3,0.11,"sawtooth",0,196); }
+}
+
 /* ================= Fisika ================= */
 function allBalls(){ return [G.cue].concat(G.balls); }
 function anyMoving(){
@@ -1101,7 +1614,8 @@ function setPull(frac){
   var active = (typeof pullDrag !== "undefined" && pullDrag) ||
                (typeof spaceCharge !== "undefined" && spaceCharge);
   document.getElementById("powerReadout").textContent =
-    (active || frac > 0.005) ? zoneLabel(frac) + " " + G.power + "%" : "LEPAS = TEMBAK";
+    (active || frac > 0.005) ? (frac < CANCEL_PULL ? "BATAL" : "TENAGA " + G.power + "%")
+                             : "LEPAS = TEMBAK";
 }
 function cancelPullState(){
   pullDrag = null;
@@ -1114,8 +1628,17 @@ function cancelShot(){
   sfxCancel();
 }
 function shootWithPower(frac){
-  if (G.state !== "aim") return false;
+  if (G.state !== "aim" || G.paused) return false;
   if (frac < CANCEL_PULL){ cancelShot(); return false; }
+  if (G.cfg.ordered){
+    var req = requiredBall(), pred = aimPrediction();
+    if (req && pred.hit && pred.hit.type === "ball" && pred.hit.ball.num !== req.num){
+      sfxLocked();
+      showToast("✕ Bola " + pred.hit.ball.num + " dicoret — wajib bola " + req.num + " dulu!");
+      G.pullTarget = 0;
+      return false;
+    }
+  }
   G.pendingPower = frac;
   G.thrustFrom = frac;
   sfxWhoosh(frac); // tongkat menghentak maju
@@ -1127,10 +1650,12 @@ function shootWithPower(frac){
 }
 function launchBall(){
   var frac = G.pendingPower;
-  var speed = 180 + Math.pow(frac, 1.15) * 1320; // LOW pelan … HIGH ~1500 px/detik
+  var speed = (180 + Math.pow(frac, 1.15) * 1320) * currentCue().power;
   G.cue.vx = Math.cos(G.aimAngle) * speed;
   G.cue.vy = Math.sin(G.aimAngle) * speed;
   G.cue.spinApplied = false;
+  G.shotPockets = 0; G.firstContact = null; G.foulShot = false;
+  var reqAt = requiredBall(); G.requiredAtShot = reqAt ? reqAt.num : null;
   G.shotsUsed++;
   G.state = "rolling";
   G.stickAnim = 1;
@@ -1142,65 +1667,80 @@ function shoot(){ // kompatibilitas hook pengujian
   return shootWithPower(Math.max(G.pull, 0.55));
 }
 
+function rotateMarker(m, wx, wy, h){
+  // dm/dt = omega x m, omega = (-vy, vx)/r untuk gelinding tanpa slip
+  var cx = wy * m.z, cy = -wx * m.z, cz = wx * m.y - wy * m.x;
+  m.x += cx * h; m.y += cy * h; m.z += cz * h;
+  var l = Math.hypot(m.x, m.y, m.z) || 1;
+  m.x /= l; m.y /= l; m.z /= l;
+}
 function physicsStep(h){
   var balls = allBalls().filter(function(b){ return !b.pocketed; });
   var i, j, b;
-  // Gerak + gesekan kain
   for (i = 0; i < balls.length; i++){
     b = balls[i];
     b.x += b.vx * h; b.y += b.vy * h;
-    b.rot += Math.hypot(b.vx, b.vy) * h / b.r;
     var sp = Math.hypot(b.vx, b.vy);
     if (sp > 0){
-      var ns = sp * Math.exp(-0.42 * h) - 95 * h; // redaman + gesekan gelinding
-      if (ns < 7) ns = 0;
+      // Bola benar-benar berputar mengikuti arah gelindingnya
+      var wx = -b.vy / b.r, wy = b.vx / b.r;
+      rotateMarker(b.numDir, wx, wy, h);
+      rotateMarker(b.stripeDir, wx, wy, h);
+      rotateMarker(b.dotDir, wx, wy, h);
+      // Gesekan kain halus: redaman eksponensial + gelinding ringan,
+      // berhenti lembut tanpa sentakan
+      var ns = sp * Math.exp(-0.34 * h) - 62 * h;
+      if (ns < 5) ns = 0;
       b.vx *= ns / sp; b.vy *= ns / sp;
       if (ns === 0){ b.vx = 0; b.vy = 0; }
     }
   }
-  // Lubang (+ tarikan bibir lubang supaya bola yang nyaris masuk tetap jatuh)
+  // Lubang: TANPA gaya sedot. Bola hanya jatuh bila pusatnya benar-benar
+  // di atas mulut lubang, atau sudah melewati garis bantalan di celah
+  // mulut lubang (sudah masuk tenggorokan lubang).
   for (i = 0; i < balls.length; i++){
     b = balls[i];
     for (j = 0; j < POCKETS.length; j++){
       var p = POCKETS[j], dx = b.x - p.x, dy = b.y - p.y;
       var pd2 = dx*dx + dy*dy;
-      if (pd2 < (p.r + 4) * (p.r + 4)){ pocketBall(b, p); break; }
-      if (pd2 < 56 * 56 && pd2 > 0.01){
-        var pd = Math.sqrt(pd2);
-        b.vx -= (dx / pd) * 950 * h; b.vy -= (dy / pd) * 950 * h;
-      }
+      if (pd2 < 23 * 23){ pocketBall(b, p); break; }
     }
-    // Pengaman: bola tidak boleh lolos keluar meja lewat mulut lubang
-    if (!b.pocketed && (b.x < PX0 - 12 || b.x > PX1 + 12 || b.y < PY0 - 12 || b.y > PY1 + 12)){
-      var nearest = POCKETS[0], nd = 1e18;
+    if (!b.pocketed && !pointInPoly(b.x, b.y, TABLE.inner)){
+      var nearP = null, nd = 1e18;
       POCKETS.forEach(function(pk){
         var ddx2 = b.x - pk.x, ddy2 = b.y - pk.y, dd = ddx2*ddx2 + ddy2*ddy2;
-        if (dd < nd){ nd = dd; nearest = pk; }
+        if (dd < nd){ nd = dd; nearP = pk; }
       });
-      pocketBall(b, nearest);
+      if (nd < 52 * 52) pocketBall(b, nearP);
+      else { // pengaman: jangan sampai bola lolos keluar meja
+        b.x = Math.max(60, Math.min(TW - 60, b.x));
+        b.y = Math.max(60, Math.min(TH - 60, b.y));
+        if (!insideTable(b.x, b.y, BALL_R)){ b.x = TABLE.cue[0]; b.y = TABLE.cue[1]; }
+        b.vx *= -0.4; b.vy *= -0.4;
+      }
     }
   }
   balls = balls.filter(function(x){ return !x.pocketed; });
-  // Dinding (bantalan), dengan celah di mulut lubang
+  // Bantalan poligon (kapsul per sisi, sudah dipotong di mulut lubang;
+  // ujung potongan bekerja sebagai rahang lubang)
   for (i = 0; i < balls.length; i++){
     b = balls[i];
-    if (b.x < PX0 + b.r && !nearPocketMouthY(b.y)){ b.x = PX0 + b.r; if (b.vx < 0){ cushionSound(-b.vx); b.vx = -b.vx * 0.78; applyCushionSpin(b, 0, 1); } }
-    if (b.x > PX1 - b.r && !nearPocketMouthY(b.y)){ b.x = PX1 - b.r; if (b.vx > 0){ cushionSound(b.vx); b.vx = -b.vx * 0.78; applyCushionSpin(b, 0, -1); } }
-    if (b.y < PY0 + b.r && !nearPocketMouthX(b.x)){ b.y = PY0 + b.r; if (b.vy < 0){ cushionSound(-b.vy); b.vy = -b.vy * 0.78; applyCushionSpin(b, 1, 0); } }
-    if (b.y > PY1 - b.r && !nearPocketMouthX(b.x)){ b.y = PY1 - b.r; if (b.vy > 0){ cushionSound(b.vy); b.vy = -b.vy * 0.78; applyCushionSpin(b, -1, 0); } }
-  }
-  // Rahang lubang
-  for (i = 0; i < balls.length; i++){
-    b = balls[i];
-    for (j = 0; j < JAWS.length; j++){
-      var jw = JAWS[j];
-      var jx = b.x - jw.x, jy = b.y - jw.y;
-      var jMin = b.r + 5, jD2 = jx*jx + jy*jy;
-      if (jD2 < jMin*jMin && jD2 > 0.0001){
-        var jD = Math.sqrt(jD2), jnx = jx / jD, jny = jy / jD;
-        b.x = jw.x + jnx * jMin; b.y = jw.y + jny * jMin;
-        var jvn = b.vx * jnx + b.vy * jny;
-        if (jvn < 0){ b.vx -= 1.35 * jvn * jnx; b.vy -= 1.35 * jvn * jny; cushionSound(-jvn); }
+    for (j = 0; j < EDGES.length; j++){
+      var e = EDGES[j];
+      var hit = distToSegment(b.x, b.y, e.x1, e.y1, e.x2, e.y2);
+      if (hit.d < b.r && hit.d > 0.0001){
+        var nx = (b.x - hit.cx) / hit.d, ny = (b.y - hit.cy) / hit.d;
+        // Normal harus mengarah ke dalam meja; bila pusat bola sudah di
+        // luar garis (di celah lubang) biarkan lolos ke lubang.
+        if (!pointInPoly(b.x + nx * 6, b.y + ny * 6, TABLE.inner) &&
+            !pointInPoly(b.x, b.y, TABLE.inner)) continue;
+        b.x = hit.cx + nx * b.r; b.y = hit.cy + ny * b.r;
+        var vn = b.vx * nx + b.vy * ny;
+        if (vn < 0){
+          cushionSound(-vn);
+          b.vx -= 1.80 * vn * nx; b.vy -= 1.80 * vn * ny; // restitusi 0.80
+          applyCushionSpin(b, -ny, nx);
+        }
       }
     }
   }
@@ -1212,17 +1752,17 @@ function physicsStep(h){
       var ddx = b.x - bp.x, ddy = b.y - bp.y;
       var minD = b.r + bp.r, d2 = ddx*ddx + ddy*ddy;
       if (d2 < minD*minD && d2 > 0.0001){
-        var d = Math.sqrt(d2), nx = ddx / d, ny = ddy / d;
-        b.x = bp.x + nx * minD; b.y = bp.y + ny * minD;
-        var vn = b.vx * nx + b.vy * ny;
-        if (vn < 0){
-          b.vx -= (1.86) * vn * nx; b.vy -= (1.86) * vn * ny;
-          clickSound(-vn * 0.7);
+        var d = Math.sqrt(d2), bnx = ddx / d, bny = ddy / d;
+        b.x = bp.x + bnx * minD; b.y = bp.y + bny * minD;
+        var bvn = b.vx * bnx + b.vy * bny;
+        if (bvn < 0){
+          b.vx -= 1.86 * bvn * bnx; b.vy -= 1.86 * bvn * bny;
+          clickSound(-bvn * 0.7);
         }
       }
     }
   }
-  // Tumbukan antar bola (massa sama, elastis)
+  // Tumbukan antar bola
   for (i = 0; i < balls.length; i++){
     for (j = i + 1; j < balls.length; j++){
       var a = balls[i], c = balls[j];
@@ -1240,7 +1780,11 @@ function physicsStep(h){
           a.vx -= imp * ux; a.vy -= imp * uy;
           c.vx += imp * ux; c.vy += imp * uy;
           clickSound(-rel);
-          if ((a.isCue || c.isCue) && !G.cue.spinApplied) applyCueSpin(ux, uy, a.isCue ? 1 : -1);
+          if (a.isCue || c.isCue){
+            var other = a.isCue ? c : a;
+            if (G.firstContact === null) G.firstContact = other.num;
+            if (!G.cue.spinApplied) applyCueSpin(ux, uy, a.isCue ? 1 : -1);
+          }
         }
       }
     }
@@ -1250,7 +1794,7 @@ function applyCueSpin(ux, uy, sign){
   // Efek atas/bawah mendorong bola putih maju/mundur setelah tumbukan pertama;
   // efek samping menggesernya menyamping.
   G.cue.spinApplied = true;
-  var fwd = G.spinY * 150, side = G.spinX * 110;
+  var fwd = G.spinY * 150 * currentCue().spin, side = G.spinX * 110 * currentCue().spin;
   G.cue.vx += (ux * sign) * fwd + (-uy * sign) * side;
   G.cue.vy += (uy * sign) * fwd + (ux * sign) * side;
 }
@@ -1268,55 +1812,134 @@ function pocketBall(b, p){
     G.cuePocketed = true; G.scratchPending = true;
   } else {
     G.score += 100;
+    G.shotPockets++;
     if (G.targetBall === b) G.targetBall = null;
   }
   updateHUD();
 }
 function respawnCue(){
-  var spots = [{x:225,y:270},{x:225,y:180},{x:225,y:360},{x:180,y:270},{x:300,y:270},{x:500,y:270}];
+  var spots = [{x:TABLE.cue[0],y:TABLE.cue[1]},{x:500,y:270},{x:300,y:270},
+               {x:700,y:270},{x:500,y:150},{x:500,y:390}];
   for (var i = 0; i < spots.length; i++){
-    var s = spots[i], free = true;
+    var sp = spots[i];
+    if (!insideTable(sp.x, sp.y, BALL_R + 4)) continue;
+    var free = true;
     G.balls.forEach(function(b){
-      if (!b.pocketed && Math.hypot(b.x - s.x, b.y - s.y) < 44) free = false;
+      if (!b.pocketed && Math.hypot(b.x - sp.x, b.y - sp.y) < 44) free = false;
     });
     G.bumpers.forEach(function(bp){
-      if (Math.hypot(bp.x - s.x, bp.y - s.y) < bp.r + 30) free = false;
+      if (Math.hypot(bp.x - sp.x, bp.y - sp.y) < bp.r + 30) free = false;
+    });
+    POCKETS.forEach(function(pk){
+      if (Math.hypot(pk.x - sp.x, pk.y - sp.y) < 55) free = false;
     });
     if (free){
-      G.cue.x = s.x; G.cue.y = s.y; G.cue.vx = 0; G.cue.vy = 0; G.cue.pocketed = false;
+      G.cue.x = sp.x; G.cue.y = sp.y; G.cue.vx = 0; G.cue.vy = 0; G.cue.pocketed = false;
       return;
     }
   }
-  G.cue.x = 225; G.cue.y = 270; G.cue.vx = 0; G.cue.vy = 0; G.cue.pocketed = false;
+  G.cue.x = TABLE.cue[0]; G.cue.y = TABLE.cue[1];
+  G.cue.vx = 0; G.cue.vy = 0; G.cue.pocketed = false;
+}
+function enterPlacement(){
+  G.state = "place";
+  document.getElementById("placeBanner").classList.add("open");
+  updatePlaceValidity();
+  showToast("✋ Ball in hand — geser bola putih ke mana saja, lalu Siap Sodok");
+  updateHUD();
+}
+function exitPlacement(){
+  document.getElementById("placeBanner").classList.remove("open");
+  G.state = "aim";
+  G.timer = G.timerMax; G.lastTimerSec = -1;
+  aimAtNearest(); G.aimTarget = G.aimAngle;
+  updateHUD();
+}
+function updatePlaceValidity(){
+  var ok = insideTable(G.cue.x, G.cue.y, BALL_R + 1);
+  G.balls.forEach(function(b){
+    if (!b.pocketed && Math.hypot(b.x - G.cue.x, b.y - G.cue.y) < BALL_R * 2 + 1) ok = false;
+  });
+  G.bumpers.forEach(function(bp){
+    if (Math.hypot(bp.x - G.cue.x, bp.y - G.cue.y) < bp.r + BALL_R + 1) ok = false;
+  });
+  POCKETS.forEach(function(pk){
+    if (Math.hypot(pk.x - G.cue.x, pk.y - G.cue.y) < 40) ok = false;
+  });
+  G.placeValid = ok;
+  document.getElementById("placeDoneBtn").disabled = !ok;
+  return ok;
 }
 function endOfTurn(){
   var remaining = ballsRemaining();
-  if (G.scratchPending){
+  var foul = false, foulReason = "";
+  if (G.scratchPending){ foul = true; foulReason = "Bola putih masuk lubang"; }
+  else if (G.cfg.ordered && remaining >= 0){
+    var reqNums = G.order.filter(function(n){
+      return G.balls.some(function(b){ return b.num === n; });
+    });
+    // Bola wajib saat tembakan dimulai = urutan pertama yang saat itu ada;
+    // pendekatan: kontak pertama harus bola urutan terdepan yang belum
+    // masuk sebelum tembakan — disimpan di G.requiredAtShot.
+    if (G.requiredAtShot != null && G.firstContact !== G.requiredAtShot){
+      foul = true;
+      foulReason = G.firstContact === null
+        ? "Tidak kena bola " + G.requiredAtShot
+        : "Kena bola " + G.firstContact + " duluan, wajib " + G.requiredAtShot;
+    }
+  }
+  // Pujian / foul
+  if (foul) showPraise("foul");
+  else if (G.shotPockets === 1) showPraise("good");
+  else if (G.shotPockets === 2){ showPraise("awesome"); G.bonusCoins += 15; }
+  else if (G.shotPockets >= 3){ showPraise("super"); G.bonusCoins += 40; }
+  G.requiredAtShot = null;
+
+  if (foul){
     G.scratchPending = false;
-    G.shotsUsed++;                       // penalti scratch: 1 tembakan ekstra
+    G.shotsUsed++;                       // penalti foul: 1 tembakan ekstra
     G.score = Math.max(0, G.score - 50);
     if (remaining > 0) respawnCue();
     G.cuePocketed = false;
     updateHUD();
     if (remaining > 0 && shotsLeft() > 0){
-      G.state = "aim"; aimAtNearest(); updateHUD(); return;
+      showToast("FOUL — " + foulReason + ". Penalti 1 tembakan.");
+      enterPlacement();
+      return;
     }
   }
   if (remaining === 0){
-    if (shotsLeft() >= 0 && G.shotsUsed <= G.cfg.limit) return winStage();
-    return failStage("Semua bola masuk, tapi tembakanmu melebihi batas karena penalti scratch.");
+    if (G.shotsUsed <= G.cfg.limit) return winStage();
+    return failStage("Semua bola masuk, tapi tembakanmu melebihi batas karena penalti foul.");
   }
   if (shotsLeft() <= 0){
     return failStage("Tembakan habis dan masih ada " + remaining + " bola di meja.");
   }
   G.state = "aim";
+  G.timer = G.timerMax; G.lastTimerSec = -1;
   updateHUD();
+}
+function timeoutFoul(){
+  if (G.state !== "aim") return;
+  showPraise("foul");
+  G.shotsUsed++;
+  updateHUD();
+  if (shotsLeft() <= 0){
+    failStage("Waktu habis — FOUL, dan tembakanmu ikut habis.");
+    return;
+  }
+  showToast("⏱ Waktu habis — FOUL! Penalti 1 tembakan, bola putih bebas digeser.");
+  respawnCue();
+  enterPlacement();
 }
 function winStage(){
   G.state = "over";
   var stars = G.shotsUsed <= G.cfg.par3 ? 3 : (G.shotsUsed <= G.cfg.par2 ? 2 : 1);
   var bonus = shotsLeft() * 50 + stars * 100;
   G.score += bonus;
+  var earned = G.balls.length * 20 + stars * 30 + shotsLeft() * 10 + G.bonusCoins;
+  G.coinsEarned = earned;
+  progress.coins += earned;
   var s = G.stage;
   if (!progress.stars[s] || progress.stars[s] < stars) progress.stars[s] = stars;
   if (!progress.best[s] || progress.best[s] < G.score) progress.best[s] = G.score;
@@ -1325,14 +1948,19 @@ function winStage(){
   sfxWin();
   showResult(true, stars,
     "Selesai dalam <b>" + G.shotsUsed + " tembakan</b> (target ★★★: ≤ " + G.cfg.par3 + ").<br>" +
-    "Bonus sisa tembakan &amp; bintang: <b>+" + bonus + "</b> — skor akhir <b>" + G.score + "</b>." +
+    "Dapat <b>🪙 +" + earned + " Coin</b> (total " + progress.coins + ") — kumpulkan buat beli Cue di Cue Shop." +
     (s === 100 ? "<br><b>Luar biasa! Kamu menamatkan semua 100 stage!</b>" : ""));
   updateHUD();
 }
 function failStage(reason){
   G.state = "over";
+  var pocketedCount = G.balls.filter(function(b){ return b.pocketed; }).length;
+  var earned = pocketedCount * 5;
+  G.coinsEarned = earned;
+  if (earned > 0){ progress.coins += earned; saveProgress(); }
   sfxLose();
-  showResult(false, 0, reason);
+  showResult(false, 0, reason + (earned > 0
+    ? "<br>Penghibur: <b>🪙 +" + earned + " Coin</b> (total " + progress.coins + ")." : ""));
   updateHUD();
 }
 function showResult(won, stars, html){
@@ -1375,12 +2003,8 @@ function aimPrediction(){
     var t = proj - Math.sqrt(rr - perp2);
     if (t < bestT){ bestT = t; hit = {type:"bumper"}; }
   });
-  // Dinding
-  var tWall = 1e9;
-  if (dx > 0.0001) tWall = Math.min(tWall, (PX1 - BALL_R - ox) / dx);
-  if (dx < -0.0001) tWall = Math.min(tWall, (PX0 + BALL_R - ox) / dx);
-  if (dy > 0.0001) tWall = Math.min(tWall, (PY1 - BALL_R - oy) / dy);
-  if (dy < -0.0001) tWall = Math.min(tWall, (PY0 + BALL_R - oy) / dy);
+  // Bantalan poligon: sinar vs segmen sisi (diperluas BALL_R ke dalam)
+  var tWall = rayToEdges(ox, oy, dx, dy);
   if (tWall < bestT){ bestT = tWall; hit = {type:"wall"}; }
   var gx = ox + dx * bestT, gy = oy + dy * bestT;
   var result = {gx:gx, gy:gy, hit:hit};
@@ -1407,22 +2031,30 @@ function roundRect(x, y, w, h, r){
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 }
-function drawTable(){
-  // Bayangan meja
+var tableCache = null, tableCacheShape = null;
+function tracePoly(pts){
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath();
+}
+function drawTableShape(){
+  // Bayangan
   ctx.save();
+  ctx.translate(5, 12);
   ctx.fillStyle = "rgba(0,0,0,.45)";
-  roundRect(6, 14, TW - 12, TH - 12, 46); ctx.fill();
+  tracePoly(TABLE.outer); ctx.fill();
   ctx.restore();
   // Kayu bantalan
   var wood = ctx.createLinearGradient(0, 0, 0, TH);
   wood.addColorStop(0, "#8a5a2b"); wood.addColorStop(0.5, "#6e451e"); wood.addColorStop(1, "#54331a");
   ctx.fillStyle = wood;
-  roundRect(0, 0, TW, TH, 44); ctx.fill();
-  ctx.strokeStyle = "rgba(255,220,160,.35)"; ctx.lineWidth = 2;
-  roundRect(3, 3, TW - 6, TH - 6, 42); ctx.stroke();
-  // Serat kayu sederhana
+  tracePoly(TABLE.outer); ctx.fill();
+  ctx.strokeStyle = "rgba(255,220,160,.4)"; ctx.lineWidth = 2.5;
+  tracePoly(TABLE.outer); ctx.stroke();
+  // Serat kayu
   ctx.save();
-  roundRect(0, 0, TW, TH, 44); ctx.clip();
+  tracePoly(TABLE.outer); ctx.clip();
   ctx.strokeStyle = "rgba(0,0,0,.13)"; ctx.lineWidth = 3;
   for (var i = 0; i < 9; i++){
     ctx.beginPath();
@@ -1431,55 +2063,70 @@ function drawTable(){
     ctx.stroke();
   }
   ctx.restore();
-  // Bantalan karet (cushion)
+  // Bantalan karet: poligon antara kayu dan kain
+  var cushion = TABLE.inner.map(function(v){
+    return {x:500 + (v.x - 500) * 1.035, y:270 + (v.y - 270) * 1.06};
+  });
   ctx.fillStyle = "#0d5c36";
-  roundRect(RAIL - 15, RAIL - 15, TW - 2 * (RAIL - 15), TH - 2 * (RAIL - 15), 26); ctx.fill();
-  // Kain meja
+  tracePoly(cushion); ctx.fill();
+  // Kain
   var felt = ctx.createRadialGradient(TW/2, TH/2, 80, TW/2, TH/2, 640);
   felt.addColorStop(0, "#159a52"); felt.addColorStop(0.65, "#0e7d41"); felt.addColorStop(1, "#0a6331");
   ctx.fillStyle = felt;
-  ctx.fillRect(PX0, PY0, PX1 - PX0, PY1 - PY0);
-  // Tekstur kain halus
+  tracePoly(TABLE.inner); ctx.fill();
   ctx.save();
-  ctx.beginPath(); ctx.rect(PX0, PY0, PX1 - PX0, PY1 - PY0); ctx.clip();
+  tracePoly(TABLE.inner); ctx.clip();
   ctx.fillStyle = "rgba(255,255,255,.028)";
-  for (var fy = PY0 + 6; fy < PY1; fy += 13)
-    for (var fx = PX0 + ((fy / 13) % 2) * 7; fx < PX1; fx += 14)
+  for (var fy = 50; fy < TH - 40; fy += 13)
+    for (var fx = 50 + ((fy / 13) % 2) * 7; fx < TW - 40; fx += 14)
       ctx.fillRect(fx, fy, 2, 2);
   var vig = ctx.createRadialGradient(TW/2, TH/2, 260, TW/2, TH/2, 680);
   vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(1, "rgba(0,0,0,.28)");
-  ctx.fillStyle = vig; ctx.fillRect(PX0, PY0, PX1 - PX0, PY1 - PY0);
-  // Garis kepala + titik tengah
-  ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(272, PY0); ctx.lineTo(272, PY1); ctx.stroke();
-  ctx.beginPath(); ctx.arc(272, TH/2, 74, -Math.PI/2, Math.PI/2); ctx.stroke();
-  ctx.fillStyle = "rgba(255,255,255,.35)";
-  [[TW/2, TH/2],[728, TH/2],[272, TH/2]].forEach(function(pt){
+  ctx.fillStyle = vig; ctx.fillRect(0, 0, TW, TH);
+  ctx.fillStyle = "rgba(255,255,255,.3)";
+  [[500,270]].forEach(function(pt){
     ctx.beginPath(); ctx.arc(pt[0], pt[1], 3.4, 0, 6.29); ctx.fill();
   });
   ctx.restore();
-  // Berlian (diamond) di bantalan kayu
+  ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = 2;
+  tracePoly(TABLE.inner); ctx.stroke();
+  // Berlian di kayu: titik-titik di antara poligon luar dan kain
   ctx.fillStyle = "#f3e3bb";
-  var k;
-  for (k = 1; k < 8; k++){
-    if (k === 4) continue;
-    diamond(PX0 + (PX1 - PX0) * k / 8, RAIL / 2 - 1);
-    diamond(PX0 + (PX1 - PX0) * k / 8, TH - RAIL / 2 + 1);
-  }
-  for (k = 1; k < 4; k++){
-    diamond(RAIL / 2 - 1, PY0 + (PY1 - PY0) * k / 4);
-    diamond(TW - RAIL / 2 + 1, PY0 + (PY1 - PY0) * k / 4);
+  for (var e = 0; e < TABLE.outer.length; e++){
+    var a = TABLE.outer[e], b = TABLE.outer[(e + 1) % TABLE.outer.length];
+    var len = Math.hypot(b.x - a.x, b.y - a.y);
+    var marks = Math.max(1, Math.floor(len / 150));
+    for (var m = 1; m <= marks; m++){
+      var t = m / (marks + 1);
+      var px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t;
+      px += (500 - px) * 0.045; py += (270 - py) * 0.07;
+      diamond(px, py);
+    }
   }
   // Lubang
-  POCKETS.forEach(function(p){
-    var g = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, p.r + 7);
-    g.addColorStop(0, "#000"); g.addColorStop(0.78, "#050505");
+  POCKETS.forEach(function(pk){
+    var g = ctx.createRadialGradient(pk.x, pk.y, 2, pk.x, pk.y, pk.r + 8);
+    g.addColorStop(0, "#000"); g.addColorStop(0.75, "#050505");
     g.addColorStop(0.92, "#8a6a34"); g.addColorStop(1, "rgba(138,106,52,0)");
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 7, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.arc(pk.x, pk.y, pk.r + 8, 0, 6.29); ctx.fill();
     ctx.fillStyle = "#000";
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r - 3, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.arc(pk.x, pk.y, pk.r - 2, 0, 6.29); ctx.fill();
   });
+}
+function drawTable(){
+  // Meja statis di-cache ke canvas terpisah: frame jauh lebih ringan.
+  if (!tableCache || tableCacheShape !== TABLE){
+    tableCache = document.createElement("canvas");
+    tableCache.width = TW * 2; tableCache.height = TH * 2;
+    var mainCtx = ctx;
+    ctx = tableCache.getContext("2d");
+    ctx.scale(2, 2);
+    drawTableShape();
+    ctx = mainCtx;
+    tableCacheShape = TABLE;
+  }
+  ctx.drawImage(tableCache, 0, 0, TW, TH);
 }
 function diamond(x, y){
   ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4);
@@ -1499,17 +2146,27 @@ function drawBumper(bp){
   ctx.beginPath(); ctx.arc(bp.x, bp.y, 3.6, 0, 6.29); ctx.fill();
   ctx.restore();
 }
-function drawBallShape(x, y, r, color, num, stripe, isCue, alpha){
+function drawBallShape(x, y, r, color, num, stripe, isCue, alpha, ball){
   ctx.save();
   ctx.globalAlpha = alpha == null ? 1 : alpha;
-  // Bayangan
   ctx.fillStyle = "rgba(0,0,0,.34)";
   ctx.beginPath(); ctx.ellipse(x + 3.5, y + 5, r * 0.96, r * 0.88, 0, 0, 6.29); ctx.fill();
-  // Badan bola
   ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.clip();
   ctx.fillStyle = stripe ? "#f7f3e8" : color;
   ctx.fillRect(x - r, y - r, r * 2, r * 2);
-  if (stripe){ ctx.fillStyle = color; ctx.fillRect(x - r, y - r * 0.58, r * 2, r * 1.16); }
+  if (stripe){
+    // Pita stripe ikut berputar: arah normal pita diproyeksikan,
+    // lebar pita menyempit saat pita menghadap penonton.
+    var sd = ball ? ball.stripeDir : {x:0,y:1,z:0};
+    var ang = Math.atan2(sd.y, sd.x);
+    var facing = Math.abs(sd.z);            // 1 = pita menghadap kita
+    var halfW = r * (0.58 - 0.30 * facing);
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(ang);
+    ctx.fillStyle = color;
+    ctx.fillRect(-halfW, -r, halfW * 2, r * 2);
+    ctx.restore();
+  }
   var shade = ctx.createRadialGradient(x - r*0.38, y - r*0.42, r*0.12, x, y, r*1.25);
   shade.addColorStop(0, "rgba(255,255,255,.5)");
   shade.addColorStop(0.45, "rgba(255,255,255,0)");
@@ -1519,30 +2176,67 @@ function drawBallShape(x, y, r, color, num, stripe, isCue, alpha){
   ctx.save();
   ctx.globalAlpha = alpha == null ? 1 : alpha;
   if (!isCue && num){
-    ctx.fillStyle = "#fdfaf0";
-    ctx.beginPath(); ctx.arc(x, y, r * 0.56, 0, 6.29); ctx.fill();
-    ctx.fillStyle = "#20242a";
-    ctx.font = "800 " + Math.round(r * (num > 9 ? 0.62 : 0.72)) + "px 'Segoe UI',system-ui,sans-serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(String(num), x, y + 0.5);
+    // Lingkaran nomor menempel di permukaan bola dan ikut berputar:
+    // bergeser, menyempit (foreshortening), lalu hilang ke sisi belakang.
+    var nd = ball ? ball.numDir : {x:0,y:0,z:1};
+    if (nd.z > 0.08){
+      var nx = x + nd.x * r * 0.82, ny = y + nd.y * r * 0.82;
+      var squash = Math.max(0.22, nd.z);
+      var rotA = Math.atan2(nd.y, nd.x);
+      ctx.save();
+      ctx.translate(nx, ny); ctx.rotate(rotA); ctx.scale(squash, 1);
+      ctx.fillStyle = "#fdfaf0";
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.56, 0, 6.29); ctx.fill();
+      if (nd.z > 0.34){
+        ctx.fillStyle = "#20242a";
+        ctx.font = "800 " + Math.round(r * (num > 9 ? 0.62 : 0.72)) + "px 'Segoe UI',system-ui,sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(String(num), 0, 0.5);
+      }
+      ctx.restore();
+    }
   }
   if (isCue){
-    ctx.fillStyle = "rgba(214,58,47,.75)";
-    ctx.beginPath(); ctx.arc(x + r*0.34, y - r*0.2, 2.1, 0, 6.29); ctx.fill();
+    var dd = ball ? ball.dotDir : {x:0.34,y:-0.2,z:0.9};
+    [{x:dd.x,y:dd.y,z:dd.z},{x:-dd.x,y:-dd.y,z:-dd.z},
+     {x:dd.y,y:-dd.x,z:dd.z*0.4}].forEach(function(m){
+      if (m.z <= 0.1) return;
+      ctx.fillStyle = "rgba(214,58,47,.8)";
+      ctx.beginPath();
+      ctx.arc(x + m.x * r * 0.85, y + m.y * r * 0.85, 2.2 * Math.max(0.4, m.z), 0, 6.29);
+      ctx.fill();
+    });
   }
-  // Kilau
   ctx.fillStyle = "rgba(255,255,255,.85)";
   ctx.beginPath(); ctx.ellipse(x - r*0.38, y - r*0.45, r*0.2, r*0.13, -0.6, 0, 6.29); ctx.fill();
   ctx.restore();
 }
-/* Jarak dari titik (x,y) searah (dx,dy) sampai bantalan kain. */
+/* Jarak sinar dari (x,y) searah (dx,dy) sampai bantalan poligon
+   (pusat bola berhenti BALL_R dari sisi). Perkiraan segmen digeser
+   ke dalam meja sepanjang normal sisi. */
+function rayToEdges(x, y, dx, dy){
+  var best = 1e9;
+  for (var i = 0; i < TABLE.inner.length; i++){
+    var a = TABLE.inner[i], b = TABLE.inner[(i + 1) % TABLE.inner.length];
+    var ex = b.x - a.x, ey = b.y - a.y, el = Math.hypot(ex, ey) || 1;
+    var nx = -ey / el, ny = ex / el;
+    // Normal mengarah ke dalam: uji titik tengah + normal
+    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    if (!pointInPoly(mx + nx * 8, my + ny * 8, TABLE.inner)){ nx = -nx; ny = -ny; }
+    var ax = a.x + nx * BALL_R, ay = a.y + ny * BALL_R;
+    var bx = b.x + nx * BALL_R, by = b.y + ny * BALL_R;
+    var sx = bx - ax, sy = by - ay;
+    var denom = dx * sy - dy * sx;
+    if (Math.abs(denom) < 1e-9) continue;
+    var t = ((ax - x) * sy - (ay - y) * sx) / denom;
+    var u = ((ax - x) * dy - (ay - y) * dx) / denom;
+    if (t > 0.5 && u >= -0.02 && u <= 1.02 && t < best) best = t;
+  }
+  return best;
+}
 function rayToCushion(x, y, dx, dy){
-  var t = 1e9;
-  if (dx > 0.0001) t = Math.min(t, (PX1 - BALL_R - x) / dx);
-  if (dx < -0.0001) t = Math.min(t, (PX0 + BALL_R - x) / dx);
-  if (dy > 0.0001) t = Math.min(t, (PY1 - BALL_R - y) / dy);
-  if (dy < -0.0001) t = Math.min(t, (PY0 + BALL_R - y) / dy);
-  return Math.max(0, t);
+  var t = rayToEdges(x, y, dx, dy);
+  return t > 1e8 ? 320 : Math.max(0, t);
 }
 function drawAim(){
   if (G.state !== "aim" || G.cue.pocketed) return;
@@ -1566,7 +2260,7 @@ function drawAim(){
     var b = pred.objDir.ball;
     /* Garis arah bola sasaran: panjang ±33% meja, berhenti di bantalan. */
     var objStart = BALL_R + 2;
-    var objLen = Math.min(TW * 0.33,
+    var objLen = Math.min(TW * 0.33 * currentCue().guide,
       rayToCushion(b.x + pred.objDir.x * objStart, b.y + pred.objDir.y * objStart,
                    pred.objDir.x, pred.objDir.y));
     ctx.strokeStyle = "rgba(255,201,60,.95)"; ctx.lineWidth = 3.4;
@@ -1587,7 +2281,7 @@ function drawAim(){
   }
   if (pred.cueDir){
     /* Garis defleksi bola putih: lebih panjang, berhenti di bantalan. */
-    var cueLen = Math.min(TW * 0.26 * pred.cueDir.strength + 46,
+    var cueLen = Math.min((TW * 0.26 * pred.cueDir.strength + 46) * currentCue().guide,
       rayToCushion(pred.gx, pred.gy, pred.cueDir.x, pred.cueDir.y));
     ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 2.4;
     ctx.setLineDash([6, 6]);
@@ -1667,16 +2361,17 @@ function drawCueStick(dx, dy){
   cueDesign.stops.forEach(function(s){ grad.addColorStop(s[0], s[1]); });
   taperedStroke(0, 1, grad, 1);
   taperedStroke(0, 0.46, cueDesign.front, 0.62); // bagian depan tongkat
-  if (cueDesign.pattern === "gold-bands"){
+  if (cueDesign.pattern === "gold-bands" || cueDesign.pattern === "bands"){
     // Pita emas Wijaya Emas di sepanjang tongkat
     [0.14, 0.26, 0.40, 0.56, 0.72, 0.88].forEach(function(frac){
-      bandAt(frac, len * 0.032, "#e8b93c");
-      bandAt(frac + 0.012, len * 0.008, "#fff3cf", -widthAt(frac) * 0.45);
+      bandAt(frac, len * 0.032, cueDesign.accent);
+      bandAt(frac + 0.012, len * 0.008, "#ffffff", -widthAt(frac) * 0.45);
     });
-  } else if (cueDesign.pattern === "batik"){
+  } else if (cueDesign.pattern === "batik" || cueDesign.pattern === "diamonds" ||
+             cueDesign.pattern === "stars"){
     // Pola geometris keemasan Nusantara di bagian pangkal merah
-    bandAt(0.585, len * 0.026, "#ffc93c");
-    ctx.fillStyle = "#ffc93c";
+    bandAt(0.585, len * 0.026, cueDesign.accent);
+    ctx.fillStyle = cueDesign.accent;
     for (var fracB = 0.65; fracB <= 0.96; fracB += 0.058){
       var bp = pointAt(fracB * len);
       var ds = widthAt(fracB) * 0.42;
@@ -1739,10 +2434,46 @@ function draw(){
   G.bumpers.forEach(drawBumper);
   drawAim();
   G.balls.forEach(function(b){
-    if (!b.pocketed) drawBallShape(b.x, b.y, b.r, b.color, b.num, b.stripe, false);
+    if (!b.pocketed) drawBallShape(b.x, b.y, b.r, b.color, b.num, b.stripe, false, 1, b);
   });
+  if (G.cfg && G.cfg.ordered && (G.state === "aim" || G.state === "place")){
+    var reqB = requiredBall(), nowMs = performance.now();
+    G.balls.forEach(function(b){
+      if (b.pocketed) return;
+      ctx.save();
+      if (reqB && b.num === reqB.num){
+        var pulse = Math.sin(nowMs / 240) * 2;
+        ctx.strokeStyle = "#ffc93c"; ctx.lineWidth = 3.4;
+        ctx.shadowColor = "rgba(255,201,60,.9)"; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r + 7 + pulse, 0, 6.29); ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#ffc93c";
+        ctx.font = "900 13px Poppins,system-ui,sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("WAJIB", b.x, b.y - b.r - 14 + pulse * 0.4);
+      } else {
+        // Bola lain dicoret silang merah: tidak boleh disodok duluan
+        ctx.strokeStyle = "rgba(255,64,48,.92)"; ctx.lineWidth = 4.2; ctx.lineCap = "round";
+        var d = b.r * 0.92;
+        ctx.beginPath();
+        ctx.moveTo(b.x - d, b.y - d); ctx.lineTo(b.x + d, b.y + d);
+        ctx.moveTo(b.x + d, b.y - d); ctx.lineTo(b.x - d, b.y + d);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(255,64,48,.55)"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r + 3.5, 0, 6.29); ctx.stroke();
+      }
+      ctx.restore();
+    });
+  }
   drawTargetRing();
-  if (!G.cue.pocketed) drawBallShape(G.cue.x, G.cue.y, G.cue.r, G.cue.color, 0, false, true);
+  if (!G.cue.pocketed) drawBallShape(G.cue.x, G.cue.y, G.cue.r, G.cue.color, 0, false, true, G.cue);
+  if (G.state === "place"){
+    ctx.save();
+    ctx.strokeStyle = G.placeValid ? "#57d95e" : "#ff4030";
+    ctx.lineWidth = 3; ctx.setLineDash([7, 6]);
+    ctx.beginPath(); ctx.arc(G.cue.x, G.cue.y, BALL_R + 9, 0, 6.29); ctx.stroke();
+    ctx.restore();
+  }
   // Animasi bola masuk lubang
   G.pocketing.forEach(function(p){
     var t = Math.min(1, p.t);
@@ -1756,46 +2487,67 @@ function draw(){
 }
 
 /* ================= Loop utama ================= */
+var physAcc = 0;
 function frame(ts){
   requestAnimationFrame(frame);
-  // Jaring pengaman rotasi/resize di browser HP: bila ukuran area meja
-  // berubah tanpa event resize yang sampai, sesuaikan di frame ini juga.
   if (Math.abs(wrap.clientWidth - view.w) > 1 || Math.abs(wrap.clientHeight - view.h) > 1)
     resize();
   if (!G.lastTime) G.lastTime = ts;
   var dt = Math.min(1 / 30, (ts - G.lastTime) / 1000);
   G.lastTime = ts;
+  if (G.paused || homeOpen || tutorialOpen){ draw(); return; }
+
+  // Bidik super smooth: sudut tampil mengejar sudut target dengan
+  // redaman eksponensial (tidak kaku, tidak loncat).
+  var angDiff = normalizeAngle(G.aimTarget - G.aimAngle);
+  G.aimAngle += angDiff * Math.min(1, dt * 16);
+  if (Math.abs(angDiff) < 0.0004) G.aimAngle = G.aimTarget;
+  // Tarikan tenaga juga dihaluskan
+  if (pullDrag || spaceCharge){
+    var pd = G.pullTarget - G.pull;
+    if (Math.abs(pd) > 0.0005) setPull(G.pull + pd * Math.min(1, dt * 22));
+  }
   if (G.fineDir !== 0 && G.state === "aim"){
     clearTargetSelection();
-    G.aimAngle += G.fineDir * 0.55 * dt;
+    G.aimTarget += G.fineDir * 0.5 * dt;
   }
   if (G.stickAnim > 0) G.stickAnim = Math.max(0, G.stickAnim - dt * 3.2);
-  // Tahan Spasi: tarikan terisi LOW → HIGH
   if (spaceCharge && G.state === "aim")
-    setPull(Math.min(1, (performance.now() - spaceCharge.start) / 1150));
-  // Sesudah batal: tongkat + handle meluncur kembali ke posisi bidik
-  else if (G.state === "aim" && !pullDrag && G.pull > 0)
+    G.pullTarget = Math.min(1, (performance.now() - spaceCharge.start) / 1150);
+  else if (G.state === "aim" && !pullDrag && G.pull > 0){
+    G.pullTarget = 0;
     setPull(Math.max(0, G.pull - dt * 2.8));
-  // Hentakan tongkat sebelum bola meluncur
+  }
   if (G.state === "thrust"){
     G.thrustT += dt / 0.10;
     if (G.thrustT >= 1) launchBall();
   }
-
-  if (G.state === "rolling"){
-    // Sub-langkah: bola tercepat pun tidak menembus bola/dinding lain
-    var maxSpeed = 0;
-    allBalls().forEach(function(b){
-      if (!b.pocketed) maxSpeed = Math.max(maxSpeed, Math.hypot(b.vx, b.vy));
-    });
-    var steps = Math.max(1, Math.min(60, Math.ceil(maxSpeed * dt / (BALL_R * 0.45))));
-    var h = dt / steps;
-    for (var i = 0; i < steps; i++) physicsStep(h);
-    if (!anyMoving() && G.pocketing.length === 0) endOfTurn();
+  // Timer mode urut: hanya berjalan saat membidik
+  if (G.cfg && G.cfg.ordered && G.state === "aim" &&
+      !document.getElementById("menuOverlay").classList.contains("open") &&
+      !document.getElementById("resultOverlay").classList.contains("open")){
+    G.timer -= dt;
+    var sec = Math.ceil(G.timer);
+    if (sec !== G.lastTimerSec){
+      G.lastTimerSec = sec;
+      if (sec <= 3 && sec > 0) tone(880, 0.09, 0.09, "sine");
+    }
+    updateTimerHUD();
+    if (G.timer <= 0){ G.timer = 0; updateTimerHUD(); timeoutFoul(); }
   }
+  if (G.state === "rolling"){
+    // Fisika langkah tetap 240 Hz: konsisten & smooth di semua refresh rate
+    physAcc = Math.min(physAcc + dt, 1 / 20);
+    var h = 1 / 240;
+    while (physAcc >= h && G.state === "rolling"){
+      physicsStep(h);
+      physAcc -= h;
+    }
+    if (!anyMoving() && G.pocketing.length === 0) endOfTurn();
+  } else physAcc = 0;
   if (G.pocketing.length){
-    G.pocketing.forEach(function(p){ p.t += dt * 3.4; });
-    G.pocketing = G.pocketing.filter(function(p){ return p.t < 1; });
+    G.pocketing.forEach(function(pk){ pk.t += dt * 5.2; });
+    G.pocketing = G.pocketing.filter(function(pk){ return pk.t < 1; });
     if (G.state === "rolling" && !anyMoving() && G.pocketing.length === 0) endOfTurn();
   }
   draw();
@@ -1933,9 +2685,22 @@ function ballAtPoint(pt, screenPx){
 function ballTapScreenPx(e){ return e.pointerType === "touch" ? 32 : 22; }
 function selectTargetBall(ball){
   if (!ball || ball.pocketed) return;
+  if (G.cfg.ordered){
+    var req = requiredBall();
+    if (req && ball.num !== req.num){
+      sfxLocked();
+      showToast("✕ Bola " + ball.num + " dicoret — wajib bola " + req.num + " dulu!");
+      return;
+    }
+  }
   G.targetBall = ball;
-  G.aimAngle = Math.atan2(ball.y - G.cue.y, ball.x - G.cue.x);
+  G.aimTarget = Math.atan2(ball.y - G.cue.y, ball.x - G.cue.x);
   sfxSelect();
+}
+function freeAimTo(pt){
+  var dx = pt.x - G.cue.x, dy = pt.y - G.cue.y;
+  if (Math.hypot(dx, dy) < 26) return; // terlalu dekat pusat bola putih
+  G.aimTarget = Math.atan2(dy, dx);
 }
 function endAimDrag(e){
   if (aimDrag && aimDrag.id === e.pointerId){
@@ -1947,32 +2712,53 @@ function endAimDrag(e){
     else setStickHover(false);
   }
 }
+var placeDrag = null;
 canvas.addEventListener("pointerdown", function(e){
-  if (G.state !== "aim" || aimDrag) return;
-  if (e.pointerType === "mouse" && e.button !== 0) return; // hanya klik kiri
+  if (e.pointerType === "mouse" && e.button !== 0) return;
   if (e.isPrimary === false) return;
+  if (G.paused) return;
   var pt = pointerToLogical(e);
+  if (G.state === "place"){
+    placeDrag = {id:e.pointerId};
+    G.cue.x = pt.x; G.cue.y = pt.y;
+    updatePlaceValidity();
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+    return;
+  }
+  if (G.state !== "aim" || aimDrag) return;
   var tapBall = canQuickAim() ? ballAtPoint(pt, ballTapScreenPx(e)) : null;
   aimDrag = {
     id:e.pointerId, startX:e.clientX, startY:e.clientY, active:false,
-    startAimAngle:G.aimAngle,                       // sudut bidik awal
-    startPointerAngle:pointerAngleAroundCue(pt),    // sudut pointer awal
+    startAimAngle:G.aimAngle,
+    startPointerAngle:pointerAngleAroundCue(pt),
     onStick:pointOnCueStick(pt),
     downAt:performance.now(),
-    tapBall:tapBall,                                // kandidat bidik cepat
+    tapBall:tapBall,
     slopPx:tapSlopPx(e, !!tapBall),
     maxTapMs:tapMaxMs(e),
     tapScreenPx:ballTapScreenPx(e)
   };
-  if (aimDrag.onStick) setStickHover(true);
+  // MODE BIDIK BEBAS: sentuh/klik di mana pun di meja, tongkat langsung
+  // mengikuti arah titik sentuh terhadap bola putih.
+  if (tapBall && !(G.cfg.ordered && requiredBall() && tapBall.num !== requiredBall().num)){
+    selectTargetBall(tapBall);
+  } else {
+    clearTargetSelection();
+    freeAimTo(pt);
+  }
+  canvas.classList.add("aiming");
   try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
-  // Sengaja TIDAK membidik di sini: tap/klik biasa (termasuk di tongkat)
-  // tidak boleh menggeser atau membalik arah.
 });
 canvas.addEventListener("pointermove", function(e){
+  if (placeDrag && placeDrag.id === e.pointerId && G.state === "place"){
+    var ppt = pointerToLogical(e);
+    // Ikuti jari dengan halus (lerp), tidak loncat
+    G.cue.x += (ppt.x - G.cue.x) * 0.65;
+    G.cue.y += (ppt.y - G.cue.y) * 0.65;
+    updatePlaceValidity();
+    return;
+  }
   if (!aimDrag){
-    // Tanpa tahan: arah tidak berubah; hanya highlight tongkat saat hover
-    // dan kursor pointer di atas bola target (tanda bisa di-tap).
     if (e.pointerType === "mouse" || e.pointerType === "pen"){
       var hoverPt = pointerToLogical(e);
       setStickHover(pointOnCueStick(hoverPt));
@@ -1982,38 +2768,27 @@ canvas.addEventListener("pointermove", function(e){
   }
   if (aimDrag.id !== e.pointerId) return;
   if (G.state !== "aim"){ endAimDrag(e); return; }
-  if (!aimDrag.active){
-    var moved = Math.hypot(e.clientX - aimDrag.startX, e.clientY - aimDrag.startY);
-    if (moved < aimDrag.slopPx) return;               // masih tap, belum drag
-    aimDrag.active = true;
-    clearTargetSelection(); // drag manual melepas ring target
-    canvas.classList.add("aiming");
+  aimDrag.active = true;
+  // Drag di mana pun: bidikan mengikuti titik sentuh secara bebas & smooth
+  var pt = pointerToLogical(e);
+  var ball = ballAtPoint(pt, ballTapScreenPx(e));
+  if (ball && !(G.cfg.ordered && requiredBall() && ball.num !== requiredBall().num)){
+    G.targetBall = ball;
+    G.aimTarget = Math.atan2(ball.y - G.cue.y, ball.x - G.cue.x);
+  } else {
+    clearTargetSelection();
+    freeAimTo(pt);
   }
-  var angle = pointerAngleAroundCue(pointerToLogical(e));
-  if (angle === null) return; // pointer nempel pusat bola: tahan sudut terakhir
-  if (aimDrag.startPointerAngle === null){
-    // Drag mulai tepat di bola putih: jadikan posisi ini titik awal rotasi.
-    aimDrag.startPointerAngle = angle;
-    aimDrag.startAimAngle = G.aimAngle;
-    return;
-  }
-  // Rotasi relatif: grab di garis maupun di tongkat memutar searah drag.
-  G.aimAngle = aimDrag.startAimAngle +
-    normalizeAngle(angle - aimDrag.startPointerAngle);
 });
 /* Selesai tap/drag bidik. Tap ramah jari di bola target (gerakan di
    bawah slop, durasi wajar, titik lepas masih dalam radius tap bola
    yang sama) = bidik cepat. Drag yang sudah aktif tidak memicu ini,
    tap area kosong/bola putih tidak mengubah arah. */
 function finishAimPointer(e){
-  if (aimDrag && aimDrag.id === e.pointerId && !aimDrag.active && aimDrag.tapBall){
-    var movedPx = Math.hypot(e.clientX - aimDrag.startX, e.clientY - aimDrag.startY);
-    var quick = performance.now() - aimDrag.downAt <= aimDrag.maxTapMs;
-    var upPt = pointerToLogical(e);
-    var stillOnBall = Math.hypot(upPt.x - aimDrag.tapBall.x, upPt.y - aimDrag.tapBall.y) <=
-      ballTapRadiusLogical(aimDrag.tapScreenPx);
-    if (movedPx < aimDrag.slopPx + 6 && quick && canQuickAim() && stillOnBall)
-      selectTargetBall(aimDrag.tapBall);
+  if (placeDrag && placeDrag.id === e.pointerId){
+    placeDrag = null;
+    updatePlaceValidity();
+    return;
   }
   endAimDrag(e); // lepas = kunci arah, bukan tembak
 }
@@ -2027,18 +2802,6 @@ canvas.addEventListener("pointerleave", function(){
   if (!aimDrag){ setStickHover(false); canvas.style.cursor = ""; }
 });
 canvas.addEventListener("contextmenu", function(e){ e.preventDefault(); });
-
-function bindFineAim(id, dir){
-  var el = document.getElementById(id);
-  function start(e){ e.preventDefault(); G.fineDir = dir; }
-  function stop(){ if (G.fineDir === dir) G.fineDir = 0; }
-  el.addEventListener("pointerdown", start);
-  el.addEventListener("pointerup", stop);
-  el.addEventListener("pointerleave", stop);
-  el.addEventListener("pointercancel", stop);
-}
-bindFineAim("aimLeft", -1);
-bindFineAim("aimRight", 1);
 
 /* ---------- Bar tenaga kiri: tarik ke bawah, lepas = tembak ---------- */
 var pullDrag = null;    // {id, startY}
@@ -2054,19 +2817,21 @@ powerRail.addEventListener("pointerdown", function(e){
   if (e.pointerType === "mouse" && e.button !== 0) return;
   if (e.isPrimary === false) return;
   e.preventDefault();
+  if (G.paused) return;
   pullDrag = {id:e.pointerId, startY:e.clientY};
   powerRail.classList.add("pulling");
   try{ powerRail.setPointerCapture(e.pointerId); }catch(err){}
-  setPull(0);
+  G.pullTarget = 0; setPull(0);
 });
 powerRail.addEventListener("pointermove", function(e){
   if (!pullDrag || pullDrag.id !== e.pointerId) return;
-  if (G.state !== "aim"){ cancelPullState(); setPull(0); return; }
-  setPull(pullFracFromEvent(e));
+  if (G.state !== "aim"){ cancelPullState(); G.pullTarget = 0; setPull(0); return; }
+  G.pullTarget = pullFracFromEvent(e); // dihaluskan di frame loop
 });
 function endPull(e, fire){
   if (!pullDrag || pullDrag.id !== e.pointerId) return;
   var frac = pullFracFromEvent(e);
+  G.pullTarget = frac;
   pullDrag = null;
   powerRail.classList.remove("pulling");
   if (fire) shootWithPower(frac); // lepas = langsung menembak (atau batal bila <5%)
@@ -2090,7 +2855,8 @@ gearRail.addEventListener("pointerdown", function(e){
   if (e.pointerType === "mouse" && e.button !== 0) return;
   if (e.isPrimary === false) return;
   e.preventDefault();
-  gearDrag = {id:e.pointerId, startY:e.clientY, startAngle:G.aimAngle};
+  if (G.paused) return;
+  gearDrag = {id:e.pointerId, startY:e.clientY, startAngle:G.aimTarget, lastY:e.clientY};
   gearRail.classList.add("gearing");
   try{ gearRail.setPointerCapture(e.pointerId); }catch(err){}
 });
@@ -2099,12 +2865,13 @@ gearRail.addEventListener("pointermove", function(e){
   if (G.state !== "aim"){ gearDrag = null; gearRail.classList.remove("gearing"); return; }
   var dy = e.clientY - gearDrag.startY;
   if (dy !== 0) clearTargetSelection();
-  G.aimAngle = gearDrag.startAngle + dy * 0.0004;
-  gearStrip.style.backgroundPositionY = (gearOffset + dy) + "px";
+  // Sensitivitas diturunkan + dihaluskan frame loop: tidak loncat jauh
+  G.aimTarget = gearDrag.startAngle + dy * 0.00022;
+  gearStrip.style.backgroundPositionY = (gearOffset + dy * 0.55) + "px";
 });
 function endGear(e){
   if (!gearDrag || gearDrag.id !== e.pointerId) return;
-  gearOffset += e.clientY - gearDrag.startY;
+  gearOffset += (e.clientY - gearDrag.startY) * 0.55;
   gearDrag = null;
   gearRail.classList.remove("gearing");
   // Lepas hanya mengunci arah — tidak pernah menembak.
@@ -2119,7 +2886,7 @@ canvas.addEventListener("wheel", function(e){
   e.preventDefault();
   var d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
   clearTargetSelection();
-  G.aimAngle += Math.max(-0.02, Math.min(0.02, d * 0.00035));
+  G.aimTarget += Math.max(-0.014, Math.min(0.014, d * 0.00022));
 }, {passive:false});
 
 /* Efek / spin */
@@ -2150,6 +2917,8 @@ spinBall.addEventListener("dblclick", function(){ G.spinX = 0; G.spinY = 0; sync
 
 /* Keyboard */
 document.addEventListener("keydown", function(e){
+  if ((e.key === "p" || e.key === "P") && !e.repeat && !homeOpen){ togglePause(); e.preventDefault(); return; }
+  if (e.key === "Escape" && G.paused){ togglePause(false); e.preventDefault(); return; }
   if ((e.key === "f" || e.key === "F") && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat){
     toggleFullscreen(); e.preventDefault(); return;
   }
@@ -2172,10 +2941,10 @@ document.addEventListener("keydown", function(e){
     if (e.key === "Escape") closeMenu();
     return;
   }
-  if (e.key === "ArrowLeft"){ clearTargetSelection(); G.aimAngle -= e.shiftKey ? 0.0016 : 0.008; e.preventDefault(); }
-  else if (e.key === "ArrowRight"){ clearTargetSelection(); G.aimAngle += e.shiftKey ? 0.0016 : 0.008; e.preventDefault(); }
-  else if (e.key === "ArrowUp"){ if (G.state === "aim"){ clearTargetSelection(); G.aimAngle -= 0.008; } e.preventDefault(); }
-  else if (e.key === "ArrowDown"){ if (G.state === "aim"){ clearTargetSelection(); G.aimAngle += 0.008; } e.preventDefault(); }
+  if (e.key === "ArrowLeft"){ clearTargetSelection(); G.aimTarget -= e.shiftKey ? 0.0016 : 0.008; e.preventDefault(); }
+  else if (e.key === "ArrowRight"){ clearTargetSelection(); G.aimTarget += e.shiftKey ? 0.0016 : 0.008; e.preventDefault(); }
+  else if (e.key === "ArrowUp"){ if (G.state === "aim"){ clearTargetSelection(); G.aimTarget -= 0.008; } e.preventDefault(); }
+  else if (e.key === "ArrowDown"){ if (G.state === "aim"){ clearTargetSelection(); G.aimTarget += 0.008; } e.preventDefault(); }
   else if (e.key === " "){
     // Tahan Spasi = menarik tenaga (bar kiri terisi, tongkat mundur);
     // lepas Spasi (keyup) = menembak.
@@ -2213,6 +2982,38 @@ window.addEventListener("blur", function(){
   if (spaceCharge){ spaceCharge = null; powerRail.classList.remove("pulling"); }
 });
 
+/* ================= Jeda ================= */
+function togglePause(force){
+  if (homeOpen) return;
+  var next = typeof force === "boolean" ? force : !G.paused;
+  if (next === G.paused) return;
+  G.paused = next;
+  document.getElementById("pauseOverlay").classList.toggle("open", next);
+  if (next && musicAudioEl && !musicAudioEl.paused) musicAudioEl.pause();
+  else if (!next && musicOn && musicStarted && musicMode === "file" && musicAudioEl)
+    musicAudioEl.play().catch(function(){});
+  updateHUD();
+}
+document.getElementById("pauseBtn").addEventListener("click", function(){ togglePause(); });
+document.getElementById("pauseResume").addEventListener("click", function(){ togglePause(false); });
+document.getElementById("pauseRetry").addEventListener("click", function(){
+  G.paused = false; document.getElementById("pauseOverlay").classList.remove("open");
+  loadStage(G.stage);
+});
+document.getElementById("pauseHome").addEventListener("click", function(){
+  G.paused = false; document.getElementById("pauseOverlay").classList.remove("open");
+  hideResult(); closeMenu(); openHome();
+});
+document.getElementById("placeDoneBtn").addEventListener("click", function(){
+  if (G.state === "place" && updatePlaceValidity()){ sfxSelect(); exitPlacement(); }
+  else { sfxLocked(); showToast("Posisi bola putih belum bebas — geser ke tempat kosong."); }
+});
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden && !homeOpen && !G.paused &&
+      (G.state === "rolling" || (G.cfg && G.cfg.ordered && G.state === "aim")))
+    togglePause(true);
+});
+
 /* ================= Tombol & menu stage ================= */
 document.getElementById("retryBtn").addEventListener("click", function(){ loadStage(G.stage); });
 document.getElementById("resultRetry").addEventListener("click", function(){ loadStage(G.stage); });
@@ -2240,7 +3041,8 @@ document.getElementById("resetBtn").addEventListener("click", function(){
     setTimeout(function(){ resetArmed = false; btn.textContent = "Hapus Progress"; }, 3500);
     return;
   }
-  progress = {unlocked:1, stars:{}, best:{}};
+  progress = {unlocked:1, stars:{}, best:{}, coins:200, owned:["klasik","emas","nusantara"]};
+  selectedCueId = "klasik";
   saveProgress(); resetArmed = false;
   this.textContent = "Hapus Progress";
   renderMenu(); loadStage(1);
@@ -2300,7 +3102,11 @@ function updateHomeLabels(){
   document.getElementById("homeLevelSub").textContent =
     progress.unlocked >= 100 ? "Semua 100 level terbuka" :
     "Terbuka sampai Level " + progress.unlocked;
-  document.getElementById("homeCueSub").textContent = "Dipakai: " + currentCue().name + " • gratis";
+  document.getElementById("homeCueSub").textContent =
+    currentCue().name + " [" + currentCue().grade + "] • 🪙 " + progress.coins;
+  document.getElementById("homeCoin").textContent = "🪙 " + progress.coins + " Coin";
+  var shopCoinEl = document.getElementById("shopCoin");
+  if (shopCoinEl) shopCoinEl.textContent = "🪙 " + progress.coins + " Coin";
   var label = "♪ MUSIK: " + (musicOn ? "NYALA" : "MATI");
   document.getElementById("homeMusicBtn").firstChild.textContent = label;
   document.getElementById("musicBtn").textContent = "♪ Musik: " + (musicOn ? "Nyala" : "Mati");
@@ -2362,21 +3168,61 @@ function renderHomeLevels(){
     })(s);
   }
 }
+function cueGradient(cue){
+  return "linear-gradient(90deg," + cue.stops.map(function(st){
+    return st[1] + " " + Math.round(st[0] * 100) + "%";
+  }).join(",") + ")";
+}
+function statBar(label, val, max){
+  var pct = Math.max(4, Math.min(100, (val - 0.85) / (max - 0.85) * 100));
+  return label + "<div class='bar'><i style='width:" + pct + "%'></i></div>";
+}
 function renderCueMenu(){
   var host = document.getElementById("cueCards");
   host.innerHTML = "";
+  document.getElementById("shopCoin").textContent = "🪙 " + progress.coins + " Coin";
   CUES.forEach(function(cue){
+    var owned = progress.owned.indexOf(cue.id) >= 0;
+    var selected = cue.id === selectedCueId;
+    var afford = progress.coins >= cue.price;
     var card = document.createElement("button");
-    card.className = "cue-card" + (cue.id === selectedCueId ? " selected" : "");
-    card.setAttribute("aria-label", "Pilih tongkat " + cue.name + ", gratis" +
-      (cue.id === selectedCueId ? ", sedang dipakai" : ""));
+    card.className = "cue-card" + (selected ? " selected" : "") +
+      (!owned && !afford ? " locked-buy" : "");
+    card.setAttribute("aria-label", cue.name + ", grade " + cue.grade + ", " +
+      (owned ? (selected ? "sedang dipakai" : "sudah dimiliki") : "harga " + cue.price + " coin"));
     card.innerHTML =
-      "<span class='cue-check'>✓ TERPILIH</span><span class='cue-free'>GRATIS</span>" +
-      "<div class='cue-preview-wrap'><div class='cue-preview " + cue.id + "'></div></div>" +
+      "<span class='cue-check'>✓ TERPILIH</span>" +
+      "<span class='cue-grade grade-" + cue.grade.replace("+","p") + "'>" + cue.grade + "</span>" +
+      "<div class='cue-preview-wrap'><div class='cue-preview' style='background:" +
+        cueGradient(cue) + "'></div></div>" +
       "<div class='cue-name'>" + cue.name + "</div>" +
-      "<div class='cue-pick'>" + (cue.id === selectedCueId ? "SEDANG DIPAKAI" : "PILIH TONGKAT INI") + "</div>";
+      "<div class='cue-desc'>" + cue.desc + "</div>" +
+      "<div class='cue-stats'>" +
+        statBar("Tenaga", cue.power, 1.16) +
+        statBar("Garis bidik", cue.guide, 1.55) +
+        statBar("Kontrol efek", cue.spin, 1.5) +
+      "</div>" +
+      (owned
+        ? "<div class='cue-pick'>" + (selected ? "SEDANG DIPAKAI" : "PAKAI CUE INI") + "</div>"
+        : "<div class='cue-price'>🪙 " + cue.price + " Coin</div>" +
+          "<div class='cue-pick'>" + (afford ? "BELI SEKARANG" : "COIN BELUM CUKUP") + "</div>");
     card.addEventListener("click", function(){
+      var msg = document.getElementById("shopMsg");
+      if (owned){ selectCue(cue.id); msg.textContent = "✓ " + cue.name + " dipakai."; return; }
+      if (progress.coins < cue.price){
+        sfxLocked();
+        card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+        msg.textContent = "🪙 Coin kurang " + (cue.price - progress.coins) +
+          " lagi buat " + cue.name + " — menangkan stage dulu!";
+        return;
+      }
+      progress.coins -= cue.price;
+      progress.owned.push(cue.id);
+      saveProgress();
       selectCue(cue.id);
+      sfxWin();
+      msg.textContent = "🎉 " + cue.name + " [" + cue.grade + "] berhasil dibeli & langsung dipakai!";
+      renderCueMenu(); updateHomeLabels();
     });
     host.appendChild(card);
   });
@@ -2519,7 +3365,9 @@ function setMusic(on){
 }
 document.getElementById("homeMusicBtn").addEventListener("click", function(){ setMusic(!musicOn); });
 document.getElementById("musicBtn").addEventListener("click", function(){ setMusic(!musicOn); });
-document.getElementById("homeBtn").addEventListener("click", function(){
+document.getElementById("fullscreenBtn").addEventListener("click", function(){
+  // Pill besar = Keluar ke menu awal (tukar tempat dengan layar penuh)
+  if (G.paused) togglePause(false);
   hideResult(); closeMenu(); openHome();
 });
 /* Interaksi pertama: hidupkan AudioContext (aturan autoplay) dan mulai
@@ -2543,9 +3391,9 @@ document.addEventListener("click", function(e){
   if (btn.classList.contains("home-level-btn") && btn.classList.contains("locked")){ sfxLocked(); return; }
   if (btn.classList.contains("cue-card") || btn.classList.contains("home-level-btn") ||
       btn.classList.contains("stage-btn")){ sfxSelect(); return; }
-  if (btn.id === "levelBackBtn" || btn.id === "cueBackBtn" || btn.id === "homeBtn" ||
+  if (btn.id === "levelBackBtn" || btn.id === "cueBackBtn" || btn.id === "fullscreenBtn" ||
       btn.id === "menuClose" || btn.id === "resultMenu"){ sfxBack(); return; }
-  if (btn.id === "homeMusicBtn" || btn.id === "musicBtn" || btn.id === "soundBtn"){ sfxToggle(); return; }
+  if (btn.id === "homeMusicBtn" || btn.id === "musicBtn" || btn.id === "soundBtn" || btn.id === "homeBtn" || btn.id === "pauseBtn"){ sfxToggle(); return; }
   sfxClick();
 });
 document.getElementById("startBtn").addEventListener("click", function(){
@@ -2584,9 +3432,9 @@ function isNativeFullscreen(){
 function isFullscreen(){ return isNativeFullscreen() || pseudoFullscreen; }
 function updateFullscreenButtons(){
   var on = isFullscreen();
-  var hud = document.getElementById("fullscreenBtn");
+  var hud = document.getElementById("homeBtn"); // tombol di bar HUD = layar penuh
   hud.classList.toggle("fs-on", on);
-  hud.textContent = on ? "🗗 Keluar" : "⛶ Penuh";
+  hud.textContent = on ? "🗗 Keluar Penuh" : "⛶ Penuh";
   hud.title = on ? "Keluar Layar Penuh (F)" : "Layar Penuh (F)";
   hud.setAttribute("aria-label", on ? "Keluar Layar Penuh" : "Layar Penuh");
   var home = document.getElementById("homeFullscreenBtn");
@@ -2708,7 +3556,7 @@ function onFullscreenChange(){
 }
 document.addEventListener("fullscreenchange", onFullscreenChange);
 document.addEventListener("webkitfullscreenchange", onFullscreenChange);
-document.getElementById("fullscreenBtn").addEventListener("click", toggleFullscreen);
+document.getElementById("homeBtn").addEventListener("click", toggleFullscreen);
 document.getElementById("homeFullscreenBtn").addEventListener("click", toggleFullscreen);
 updateFullscreenButtons();
 
@@ -2731,16 +3579,16 @@ function cueBallRect(){
           width:w, height:h};
 }
 var TUTORIAL_STEPS = [
-  {title:"1. Bidik", target:cueBallRect,
-   text:"<b>Tap bola target</b> untuk bidik cepat — garis &amp; tongkat langsung mengarah ke bola itu. Atau <b>drag garis/tongkat</b> untuk memutar arah, lepas untuk mengunci."},
+  {title:"1. Bidik Bebas", target:cueBallRect,
+   text:"<b>Sentuh/klik di mana pun di meja</b> — tongkat langsung mengikuti arah sentuhanmu. Drag untuk memutar bidikan dengan halus, tap bola untuk mengunci target."},
   {title:"2. Bidik Halus", target:function(){ return document.getElementById("gearRail").getBoundingClientRect(); },
-   text:"Geser <b>gear di kanan</b> ke atas/bawah untuk geseran presisi. Tombol <b>◀ ▶</b> di bawah juga bisa."},
+   text:"Geser <b>gear di kanan</b> ke atas/bawah untuk geseran presisi super halus."},
   {title:"3. Tembak", target:function(){ return document.getElementById("powerRail").getBoundingClientRect(); },
-   text:"<b>Tarik bar TENAGA ke bawah</b> — LOW pelan, MEDIUM sedang, HIGH kencang. Tongkat ikut mundur. <b>Lepas = langsung menembak.</b> Tarik sangat kecil = batal."},
-  {title:"4. Efek", target:function(){ return document.getElementById("spinGroup").getBoundingClientRect(); },
-   text:"Tap <b>bola EFEK</b> untuk mengatur spin bola putih: samping, atas, atau bawah."},
-  {title:"5. Tujuan", target:function(){ return document.getElementById("hud").getBoundingClientRect(); },
-   text:"Masukkan <b>semua bola</b> sebelum tembakan habis. Makin sedikit tembakan, makin banyak <b>bintang ★</b>. Tap <b>⛶</b> untuk layar penuh."}
+   text:"<b>Tarik bar TENAGA ke bawah</b> — makin jauh makin kencang. <b>Lepas = langsung menembak.</b> Tarik sangat kecil = batal."},
+  {title:"4. Efek & Jeda", target:function(){ return document.getElementById("spinGroup").getBoundingClientRect(); },
+   text:"Tap <b>bola EFEK</b> untuk spin bola putih. Tombol <b>⏸ Jeda</b> di atas menghentikan waktu kapan pun."},
+  {title:"5. Coin, Urut & Meja", target:function(){ return document.getElementById("hud").getBoundingClientRect(); },
+   text:"Menang stage dapat <b>🪙 Coin</b> buat beli <b>Cue grade C–S+</b> di Cue Shop. Tiap 10 level bentuk meja berganti, dan 2 stage terakhir tiap 10 level adalah <b>Mode Urut + Waktu</b>: bola lain dicoret, wajib urut, jangan sampai waktu habis!"}
 ];
 function openTutorial(){
   if (homeOpen) return;
@@ -2828,6 +3676,10 @@ window.BilliardGame = {
             homeOpen:homeOpen, cue:selectedCueId,
             tutorialOpen:tutorialOpen, tutorialStep:tutorialIndex + 1,
             targetBall:G.targetBall ? G.targetBall.num : null,
+            coins:progress.coins, owned:progress.owned.slice(),
+            ordered:!!(G.cfg && G.cfg.ordered),
+            required:requiredBall() ? requiredBall().num : null,
+            timer:G.timer, paused:G.paused, table:TABLE.name,
             fullscreen:isFullscreen(),
             nativeFullscreen:isNativeFullscreen(),
             pseudoFullscreen:pseudoFullscreen,
@@ -2853,7 +3705,7 @@ window.BilliardGame = {
             soundOn: G.sound, lastSfx: lastSfxName, sfxCount: sfxPlayCount};
   },
   loadStage: loadStage, shoot: shoot, shootWithPower: shootWithPower, setPower: setPower,
-  aimAt: function(x, y){ clearTargetSelection(); G.aimAngle = Math.atan2(y - G.cue.y, x - G.cue.x); },
+  aimAt: function(x, y){ clearTargetSelection(); G.aimTarget = Math.atan2(y - G.cue.y, x - G.cue.x); G.aimAngle = G.aimTarget; },
   toggleFullscreen: toggleFullscreen,
   cuePos: function(){ return {x:G.cue.x, y:G.cue.y}; },
   ballPos: function(){ return G.balls.filter(function(b){return !b.pocketed;})
