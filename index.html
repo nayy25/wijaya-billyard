@@ -786,7 +786,7 @@
       <div class="rail-foot" id="powerReadout">LEPAS = TEMBAK</div>
     </div>
     <div id="canvasWrap"><canvas id="game"></canvas>
-      <div id="placeBanner"><span>✋ Geser bola putih ke mana saja</span><button id="placeDoneBtn" type="button">Siap Sodok ✓</button></div>
+      <div id="placeBanner"><span>✋ Geser bola putih ke mana saja</span><button id="placeDoneBtn" type="button">Siap Main ✓</button></div>
     </div>
     <div class="side-rail" id="gearRail" role="slider" tabindex="0"
          aria-label="Penggeser bidik halus. Geser ke atas atau bawah untuk memutar bidikan sedikit demi sedikit">
@@ -1024,7 +1024,7 @@ var CUES = [
    front:"#e8cf9f", tip:"#2b5ea7", pattern:"none", accent:"#c99a5b",
    power:1.0, guide:1.0, spin:1.0},
   {id:"breaker", name:"Breaker Power Cue", grade:"C", price:200,
-   desc:"Break cue berbobot untuk sodokan pembuka yang meledak.",
+   desc:"Break cue berbobot untuk pukulan pembuka yang bertenaga.",
    stops:[[0,"#d9d9de"],[0.4,"#7a2020"],[0.75,"#3d0f0f"],[1,"#180505"]],
    front:"#b03a2e", tip:"#f7f3e8", pattern:"bands", accent:"#f2c94c",
    power:1.07, guide:0.92, spin:0.9},
@@ -1049,7 +1049,7 @@ var CUES = [
    front:"#7a45c9", tip:"#e8d9ff", pattern:"diamonds", accent:"#c9a0ff",
    power:1.09, guide:1.18, spin:1.18},
   {id:"dragon", name:"Dragon Inlay Cue", grade:"S", price:2600,
-   desc:"Inlay naga emas di kayu ebony. Sekali sodok, meja bergetar.",
+   desc:"Inlay naga emas di kayu ebony. Sekali pukul, meja ikut bergetar.",
    stops:[[0,"#ffe1a0"],[0.3,"#8a1f1f"],[0.65,"#2b0d0d"],[1,"#120404"]],
    front:"#a51f2d", tip:"#ffd93c", pattern:"diamonds", accent:"#ffd93c",
    power:1.11, guide:1.26, spin:1.25},
@@ -1275,7 +1275,7 @@ function makeBall(num, x, y, isCue){
           color: isCue ? "#f7f3e8" : BALL_COLORS[num], stripe: num > 8,
           pocketed:false, rot: Math.random() * 6.28,
           numDir:{x:0,y:0,z:1}, stripeDir:{x:0,y:1,z:0},
-          dotDir:{x:0.55,y:-0.35,z:0.76}};
+          marks:makeMarks()};
 }
 
 function loadStage(s){
@@ -1469,7 +1469,7 @@ function sfxStart(){
   [523, 659, 784, 1046].forEach(function(f, i){             // nada naik meriah
     tone(f, 0.22, 0.13, "triangle", 0.05 + i * 0.09);
   });
-  noiseBurst(0.05, 0.16, "highpass", 2600, null, 0.42);    // clack sodokan
+  noiseBurst(0.05, 0.16, "highpass", 2600, null, 0.42);    // clack pukulan
   tone(1560, 0.07, 0.1, "triangle", 0.42);
 }
 function sfxTick(zone){
@@ -1667,12 +1667,34 @@ function shoot(){ // kompatibilitas hook pengujian
   return shootWithPower(Math.max(G.pull, 0.55));
 }
 
+function makeMarks(randomize){
+  // 8 titik merah di sudut kubus pada permukaan bola (ala bola latihan):
+  // selalu ada beberapa titik terlihat, jadi putaran bola putih jelas terbaca.
+  var marks = [], inv = 1 / Math.sqrt(3);
+  for (var i = 0; i < 8; i++){
+    marks.push({x:(i & 1 ? 1 : -1) * inv, y:(i & 2 ? 1 : -1) * inv,
+                z:(i & 4 ? 1 : -1) * inv});
+  }
+  if (randomize !== false){
+    // Orientasi awal acak supaya tidak selalu sama tiap stage
+    var ax = Math.random() - 0.5, ay = Math.random() - 0.5;
+    var al = Math.hypot(ax, ay) || 1;
+    marks.forEach(function(m){ rotateMarker(m, ax / al, ay / al, Math.random() * 6.28); });
+  }
+  return marks;
+}
 function rotateMarker(m, wx, wy, h){
-  // dm/dt = omega x m, omega = (-vy, vx)/r untuk gelinding tanpa slip
-  var cx = wy * m.z, cy = -wx * m.z, cz = wx * m.y - wy * m.x;
-  m.x += cx * h; m.y += cy * h; m.z += cz * h;
-  var l = Math.hypot(m.x, m.y, m.z) || 1;
-  m.x /= l; m.y /= l; m.z /= l;
+  // Rotasi eksak Rodrigues: omega = (-vy, vx)/r untuk gelinding tanpa slip.
+  // Sumbu putar di bidang meja (z=0), sudut = |omega| * h.
+  var w = Math.hypot(wx, wy);
+  if (!w) return;
+  var ax = wx / w, ay = wy / w, ang = w * h;
+  var c = Math.cos(ang), s = Math.sin(ang);
+  var dot = ax * m.x + ay * m.y;
+  var cx = ay * m.z, cy = -ax * m.z, cz = ax * m.y - ay * m.x;
+  m.x = m.x * c + cx * s + ax * dot * (1 - c);
+  m.y = m.y * c + cy * s + ay * dot * (1 - c);
+  m.z = m.z * c + cz * s;
 }
 function physicsStep(h){
   var balls = allBalls().filter(function(b){ return !b.pocketed; });
@@ -1686,7 +1708,7 @@ function physicsStep(h){
       var wx = -b.vy / b.r, wy = b.vx / b.r;
       rotateMarker(b.numDir, wx, wy, h);
       rotateMarker(b.stripeDir, wx, wy, h);
-      rotateMarker(b.dotDir, wx, wy, h);
+      for (var mi = 0; mi < b.marks.length; mi++) rotateMarker(b.marks[mi], wx, wy, h);
       // Gesekan kain halus: redaman eksponensial + gelinding ringan,
       // berhenti lembut tanpa sentakan
       var ns = sp * Math.exp(-0.34 * h) - 62 * h;
@@ -1845,7 +1867,7 @@ function enterPlacement(){
   G.state = "place";
   document.getElementById("placeBanner").classList.add("open");
   updatePlaceValidity();
-  showToast("✋ Ball in hand — geser bola putih ke mana saja, lalu Siap Sodok");
+  showToast("✋ Ball in hand — geser bola putih ke mana saja, lalu tekan Siap Main");
   updateHUD();
 }
 function exitPlacement(){
@@ -2175,6 +2197,7 @@ function drawBallShape(x, y, r, color, num, stripe, isCue, alpha, ball){
   ctx.restore();
   ctx.save();
   ctx.globalAlpha = alpha == null ? 1 : alpha;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.clip();
   if (!isCue && num){
     // Lingkaran nomor menempel di permukaan bola dan ikut berputar:
     // bergeser, menyempit (foreshortening), lalu hilang ke sisi belakang.
@@ -2197,14 +2220,20 @@ function drawBallShape(x, y, r, color, num, stripe, isCue, alpha, ball){
     }
   }
   if (isCue){
-    var dd = ball ? ball.dotDir : {x:0.34,y:-0.2,z:0.9};
-    [{x:dd.x,y:dd.y,z:dd.z},{x:-dd.x,y:-dd.y,z:-dd.z},
-     {x:dd.y,y:-dd.x,z:dd.z*0.4}].forEach(function(m){
-      if (m.z <= 0.1) return;
-      ctx.fillStyle = "rgba(214,58,47,.8)";
+    // Titik merah besar menempel di permukaan: bergeser mengikuti
+    // gelindingan, menyempit di tepi bola, hilang ke sisi belakang.
+    var marks = ball ? ball.marks : makeMarks(false);
+    marks.slice().sort(function(a, b){ return a.z - b.z; }).forEach(function(m){
+      if (m.z <= 0.04) return;
+      var dotR = r * 0.21;
+      ctx.save();
+      ctx.translate(x + m.x * r * 0.94, y + m.y * r * 0.94);
+      ctx.rotate(Math.atan2(m.y, m.x));
+      ctx.fillStyle = "rgba(214,58,47," + (0.35 + 0.6 * m.z).toFixed(2) + ")";
       ctx.beginPath();
-      ctx.arc(x + m.x * r * 0.85, y + m.y * r * 0.85, 2.2 * Math.max(0.4, m.z), 0, 6.29);
+      ctx.ellipse(0, 0, dotR * Math.max(0.18, m.z), dotR, 0, 0, 6.29);
       ctx.fill();
+      ctx.restore();
     });
   }
   ctx.fillStyle = "rgba(255,255,255,.85)";
@@ -2452,7 +2481,7 @@ function draw(){
         ctx.textAlign = "center";
         ctx.fillText("WAJIB", b.x, b.y - b.r - 14 + pulse * 0.4);
       } else {
-        // Bola lain dicoret silang merah: tidak boleh disodok duluan
+        // Bola lain dicoret silang merah: tidak boleh dipukul duluan
         ctx.strokeStyle = "rgba(255,64,48,.92)"; ctx.lineWidth = 4.2; ctx.lineCap = "round";
         var d = b.r * 0.92;
         ctx.beginPath();
@@ -3713,18 +3742,13 @@ window.BilliardGame = {
 };
 </script>
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
-}
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 var deferredInstall = null;
-window.addEventListener("beforeinstallprompt", function(e){
-  e.preventDefault(); deferredInstall = e;
-  var b = document.createElement("button");
-  b.textContent = "\u2b07 Install Aplikasi";
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredInstall = e;
+  var b = document.createElement("button"); b.textContent = "\u2b07 Install Aplikasi";
   b.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:99999;padding:12px 16px;border-radius:999px;border:2px solid #d4af37;background:#0b5436;color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.45);cursor:pointer";
   b.onclick = function(){ b.remove(); deferredInstall.prompt(); deferredInstall.userChoice.then(function(){ deferredInstall = null; }); };
-  document.body.appendChild(b);
-});
+  document.body.appendChild(b); });
 window.addEventListener("appinstalled", function(){ deferredInstall = null; });
 </script>
 </body>
