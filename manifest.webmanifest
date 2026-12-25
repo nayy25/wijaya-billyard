@@ -1,14 +1,14 @@
 {
-  "name": "WIJAYA BILLYARD",
-  "short_name": "Wijaya Billyard",
+  "name": "WIJAYA BILLIARD",
+  "short_name": "Wijaya Billiard",
   "description": "Game biliar 100 level",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#072e20",
-  "theme_color": "#0b5436",
+  "background_color": "#101519",
+  "theme_color": "#101519",
   "icons": [
     {
       "src": "icon-192.png",

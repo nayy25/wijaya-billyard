@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
-<title>WIJAYA BILLYARD — 100 Level</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>WIJAYA BILLIARD — 100 Level</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
@@ -237,7 +237,7 @@
   .stage-btn:disabled small{color:#46564a}
   .menu-foot{display:flex;gap:9px;justify-content:center;margin-top:14px;flex-wrap:wrap}
   .btn.danger{background:#3a2320;border-color:#6e3a33;color:#ffb4a6}
-  /* ---------- Layar awal WIJAYA BILLYARD ---------- */
+  /* ---------- Layar awal WIJAYA BILLIARD ---------- */
   #homeOverlay{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;
     background:
       radial-gradient(1000px 560px at 50% -8%,rgba(21,154,82,.55) 0%,transparent 62%),
@@ -475,7 +475,7 @@
   .stage-btn:disabled small{color:#46564a}
   .menu-foot{display:flex;gap:9px;justify-content:center;margin-top:14px;flex-wrap:wrap}
   .btn.danger{background:#3a2320;border-color:#6e3a33;color:#ffb4a6}
-  /* ---------- Layar awal WIJAYA BILLYARD ---------- */
+  /* ---------- Layar awal WIJAYA BILLIARD ---------- */
   #homeOverlay{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;
     background:
       radial-gradient(1000px 560px at 50% -8%,rgba(21,154,82,.55) 0%,transparent 62%),
@@ -958,9 +958,598 @@
     .spin-zoom-btns{margin-top:7px}
     .spin-zoom-btns .btn{height:42px}
   }
+
+  /* ================================================================
+     ROMBAK VISUAL "Modern Luxury Arcade Billiards"
+     Charcoal gelap, meja emerald bintang utama, aksen gold selektif,
+     kayu gelap + trim metal, HUD minimalis-informatif.
+     Lapisan ini HANYA tampilan: fungsi/gameplay tidak berubah.
+     ================================================================ */
+  :root{
+    --charcoal:#101519; --panel:#192329; --panel-2:#1F2B32;
+    --emerald:#087B50; --emerald-bright:#12A66A;
+    --gold:#E5B84B; --gold-soft:#F5D98B;
+    --text:#F4F5F2; --text-2:#A5B0B0; --border:#35434A;
+    --danger:#E45C55; --success:#36C98B; --disabled:#596269;
+    --ease:cubic-bezier(.2,0,0,1); --ease-in:cubic-bezier(.16,1,.3,1);
+    --ease-out:cubic-bezier(.4,0,1,1);
+    --font-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+    --font-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  body{color:var(--text);font-family:var(--font-body);background:
+    radial-gradient(1100px 560px at 50% -12%,rgba(8,123,80,.34) 0%,transparent 62%),
+    radial-gradient(820px 500px at 94% 112%,rgba(229,184,75,.13) 0%,transparent 55%),
+    var(--charcoal)}
+  :fullscreen,:-webkit-full-screen{background:var(--charcoal)}
+  body.pseudo-fullscreen{background:var(--charcoal)}
+  body.pseudo-fullscreen #app{background:
+    radial-gradient(1100px 560px at 50% -12%,rgba(8,123,80,.34) 0%,transparent 62%),
+    radial-gradient(820px 500px at 94% 112%,rgba(229,184,75,.13) 0%,transparent 55%),
+    var(--charcoal)}
+  #app{max-width:1440px}
+  button{transition:transform .12s var(--ease),border-color .12s var(--ease),
+    background-color .12s var(--ease),color .12s var(--ease),opacity .12s var(--ease)}
+  button:active{transition-duration:.09s}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ---------- HUD ---------- */
+  #hud{gap:7px}
+  .stage-badge{background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--border);border-radius:10px;padding:4px 13px 5px;
+    box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  .stage-badge b{font-family:var(--font-display);font-weight:700;font-size:23px;
+    letter-spacing:.6px;color:var(--text);line-height:1}
+  .stage-badge span{font-size:11px;color:var(--gold-soft);letter-spacing:.3px;margin-top:1px}
+  .stat{background:linear-gradient(165deg,rgba(31,43,50,.92),rgba(25,35,41,.92));
+    border:1px solid var(--border);border-radius:10px;padding:4px 9px 5px}
+  .stat small{font-size:9.5px;letter-spacing:1.1px;color:var(--text-2);font-weight:600}
+  .stat b{font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.05;color:var(--text)}
+  .stat.warn b{color:var(--gold)}
+  .stat.danger b{color:var(--danger)}
+  .mini-ball{box-shadow:inset -2px -3px 4px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.5)}
+  .mini-ball.required{outline:2px solid var(--gold)}
+  .mini-more{color:var(--gold-soft)}
+  .hud-btns{gap:6px}
+  .hud-btns .icon-btn{width:44px;height:44px;min-height:44px;border-radius:10px;
+    background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--border);color:var(--text)}
+  .hud-btns .icon-btn:hover{border-color:var(--gold);color:var(--gold-soft);transform:translateY(-1px)}
+  .hud-btns .icon-btn:active{transform:scale(.96)}
+  .hud-btns .icon-btn svg{width:22px;height:22px}
+  .hud-btns .icon-btn.off{opacity:.55;color:var(--disabled)}
+  .hud-btns .icon-btn.off::after{background:var(--danger);height:2.5px}
+  #homeBtn.fs-on{background:rgba(229,184,75,.16);border-color:var(--gold);color:var(--gold-soft)}
+  #fullscreenBtn{min-height:44px;border-radius:10px;border:1px solid var(--gold-soft);
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#241A05;
+    font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:.6px;
+    box-shadow:0 3px 0 #8A6A1F,0 8px 18px rgba(0,0,0,.5)}
+  #fullscreenBtn:active{box-shadow:0 1px 0 #8A6A1F,0 5px 12px rgba(0,0,0,.5)}
+
+  /* ---------- Meja + rel samping ---------- */
+  #tableWrap{width:min(100%,1340px);margin-inline:auto}
+  #canvasWrap{border-radius:14px;border:1px solid var(--border);
+    background:radial-gradient(120% 120% at 50% 40%,rgba(8,123,80,.20),rgba(16,21,25,.65));
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.03),0 14px 34px rgba(0,0,0,.45)}
+  #game{border-radius:14px}
+  .side-rail{background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--border);border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+  .rail-title{font-family:var(--font-display);font-weight:700;font-size:14px;
+    letter-spacing:1.2px;color:var(--gold-soft)}
+  .rail-foot{font-family:var(--font-display);font-weight:600;font-size:13px;
+    letter-spacing:.8px;color:var(--text-2)}
+  #powerTrack{border:1px solid rgba(0,0,0,.6);border-radius:10px;
+    background:linear-gradient(180deg,var(--emerald-bright) 0%,#7FB069 30%,
+      var(--gold) 56%,#E07B39 78%,var(--danger) 100%)}
+  #powerFill{background:rgba(16,21,25,.34);border-bottom:2px solid rgba(245,217,139,.9)}
+  #powerHandle{background:radial-gradient(circle at 35% 28%,#fff,#F7F7F2 55%,#B9BDB9);
+    border:2.5px solid #2A3338;border-radius:10px}
+  #powerHandle i{background:rgba(22,27,29,.55)}
+  #powerRail.pulling{border-color:var(--gold)}
+  #powerRail.pulling #powerHandle{border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(229,184,75,.4),0 5px 12px rgba(0,0,0,.6)}
+  #gearTrack{border:1px solid rgba(0,0,0,.6);border-radius:10px;
+    background:linear-gradient(90deg,#232B31,#3D484F 45%,#2B343B 70%,#1B2126)}
+  #gearStrip{background:repeating-linear-gradient(180deg,rgba(0,0,0,.55) 0 5px,
+    rgba(255,255,255,.22) 5px 7px,transparent 7px 22px)}
+  .gear-arrow{color:var(--gold-soft)}
+  #gearCenter{border:2px solid var(--gold);background:rgba(229,184,75,.13);
+    box-shadow:0 0 0 1px rgba(229,184,75,.25)}
+  #gearCenter::after{background:var(--gold)}
+  #gearRail.gearing{border-color:var(--gold)}
+  .side-rail.disabled{opacity:.45}
+
+  /* ---------- Timer mode urut ---------- */
+  #timerWrap{height:24px;border-radius:8px;background:var(--panel);
+    border:1px solid var(--border);width:min(100%,1340px);margin-inline:auto}
+  #timerFill{background:linear-gradient(90deg,var(--emerald),var(--emerald-bright),var(--gold))}
+  #timerWrap.danger{border-color:var(--danger);animation:timerPulse .6s var(--ease) infinite alternate}
+  #timerWrap.danger #timerFill{background:linear-gradient(90deg,var(--danger),#E07B39)}
+  #timerText{font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px}
+  @keyframes timerPulse{from{box-shadow:0 0 0 0 rgba(228,92,85,0)}
+    to{box-shadow:0 0 0 3px rgba(228,92,85,.45)}}
+
+  /* ---------- Floating Control Dock ---------- */
+  #controls{width:min(100%,1340px);margin:7px auto 0;gap:0;align-items:stretch;
+    background:linear-gradient(170deg,rgba(31,43,50,.94),rgba(25,35,41,.96));
+    border:1px solid var(--border);border-radius:16px;padding:7px 9px;
+    box-shadow:0 12px 28px rgba(0,0,0,.45)}
+  #missionPanel{background:none;border:none;border-radius:0;box-shadow:none;
+    padding:2px 14px 2px 4px;gap:14px}
+  .mission-texts::before{content:"MISI";display:block;font-size:10px;font-weight:700;
+    letter-spacing:1.6px;color:var(--gold);line-height:1.1}
+  #missionText{font-size:15px;font-weight:600;color:var(--text)}
+  #missionSub{font-size:12px;color:var(--text-2);font-weight:500}
+  #comboMeter .combo-label{font-size:10px;letter-spacing:1.6px;color:var(--text-2)}
+  .combo-pips i{height:5px;background:#2C383F}
+  .combo-pips i.on{background:linear-gradient(90deg,var(--emerald-bright),var(--gold))}
+  #comboMeter.hot .combo-pips i.on{background:linear-gradient(90deg,var(--gold),#E07B39);
+    box-shadow:0 0 7px rgba(229,184,75,.7)}
+  #comboText{font-family:var(--font-display);font-weight:700;font-size:21px;color:var(--gold-soft)}
+  #comboMeter.hot #comboText{color:var(--gold)}
+  #liveStars .stars-row{color:#35434A}
+  #liveStars .stars-row .on{color:var(--gold);text-shadow:0 0 10px rgba(229,184,75,.55)}
+  #liveStarsText{color:var(--text-2);font-weight:600}
+  #itemBar{gap:8px;padding-left:12px;border-left:1px solid var(--border);align-items:stretch}
+  .item-btn{min-width:84px;min-height:52px;border-radius:10px;
+    border:1px solid rgba(18,166,106,.55);color:var(--text);
+    background:linear-gradient(170deg,#22333B,#192329);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .item-btn:hover{border-color:var(--emerald-bright);transform:translateY(-1px)}
+  .item-btn:active{transform:scale(.96)}
+  .item-icon{font-size:23px;line-height:1.05;color:var(--gold-soft)}
+  .item-name{font-size:12.5px;font-weight:600;letter-spacing:.2px}
+  .item-price{font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--gold)}
+  .item-badge{top:-7px;right:-5px;background:var(--gold);color:#241A05;
+    font-size:10px;font-weight:700;min-width:17px;height:17px;padding:1px 5px;
+    display:inline-flex;align-items:center;justify-content:center}
+  .item-btn.used,.item-btn.unavailable,.item-btn.cant-afford{opacity:.5;filter:saturate(.3);
+    border-color:var(--border)}
+  .item-btn.used .item-badge{background:var(--disabled);color:#E8ECEC}
+  .item-btn.active{opacity:1;filter:none;border:2px solid var(--gold);
+    background:linear-gradient(170deg,#3A3220,#2A2415);
+    box-shadow:0 0 0 1px rgba(229,184,75,.4),0 6px 16px rgba(0,0,0,.45)}
+  .item-btn.active .item-price{color:var(--gold-soft)}
+  #spinGroup{background:none;border:none;border-left:1px solid var(--border);
+    border-radius:0;padding:2px 2px 2px 12px;margin-left:12px;gap:8px}
+  #spinGroup label{font-size:10px;letter-spacing:1.6px;color:var(--text-2);font-weight:700;
+    text-transform:uppercase}
+  #spinBall{width:46px;height:46px;border:2px solid var(--gold);
+    background:radial-gradient(circle at 35% 30%,#fff,#F7F7F2 55%,#B9BDB9)}
+  #spinDot{background:var(--danger)}
+
+  /* ---------- Praise / toast / banner ---------- */
+  #praise.show{animation:praiseLux .85s var(--ease-in) forwards}
+  #praise span{font-family:var(--font-display);font-weight:700;letter-spacing:3px;
+    color:var(--gold-soft);-webkit-text-stroke:2px rgba(36,26,5,.85);
+    text-shadow:0 4px 0 rgba(138,106,31,.9),0 14px 34px rgba(0,0,0,.6);transform:none}
+  #praise.foul span{color:#FF9A93;-webkit-text-stroke:2px rgba(70,14,10,.9);
+    text-shadow:0 4px 0 rgba(120,30,24,.9),0 14px 34px rgba(0,0,0,.6)}
+  #praise.super span{background:linear-gradient(180deg,#FFF3C4,var(--gold) 48%,#E07B39);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:0}
+  @keyframes praiseLux{0%{opacity:0;transform:scale(.85)}
+    22%{opacity:1;transform:scale(1.1)}38%{transform:scale(1)}
+    78%{opacity:1}100%{opacity:0;transform:scale(1.02) translateY(-14px)}}
+  #toast{background:rgba(25,35,41,.96);border:1px solid var(--gold);color:var(--text);
+    border-radius:10px;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+  #placeBanner{background:rgba(25,35,41,.96);border:1px solid var(--gold);
+    border-radius:12px;color:var(--text);font-weight:600}
+  #placeBanner button{background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+    color:#241A05;border-radius:9px;font-family:var(--font-display);font-weight:700;
+    font-size:17px;letter-spacing:.5px;min-height:44px}
+
+  /* ---------- Overlay & panel ---------- */
+  .overlay{background:rgba(10,14,17,.78)}
+  .panel{background:linear-gradient(170deg,var(--panel-2),var(--panel));
+    border:1px solid var(--border);border-radius:16px;
+    box-shadow:0 24px 56px rgba(0,0,0,.6);animation:panelIn .2s var(--ease-in)}
+  @keyframes panelIn{from{opacity:0;transform:translateY(10px) scale(.98)}
+    to{opacity:1;transform:none}}
+  .panel h2{font-family:var(--font-display);font-weight:700;font-size:32px;
+    letter-spacing:.8px;color:var(--text)}
+  .panel p{color:var(--text-2)}
+  .panel p b{color:var(--gold-soft)}
+  .stars-big{color:#35434A}
+  .stars-big .on{color:var(--gold);text-shadow:0 0 16px rgba(229,184,75,.55);
+    display:inline-block;animation:starPop .55s var(--ease-in) both}
+  .stars-big .on:nth-child(2){animation-delay:.15s}
+  .stars-big .on:nth-child(3){animation-delay:.3s}
+  @keyframes starPop{from{opacity:0;transform:scale(.4)}60%{transform:scale(1.25)}
+    to{opacity:1;transform:scale(1)}}
+  .btn{border-radius:10px;height:48px;padding:0 20px;border:1px solid var(--border);
+    background:var(--panel-2);color:var(--text);
+    font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:.7px}
+  .btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+    color:#241A05;border:1px solid var(--gold-soft);box-shadow:0 3px 0 #8A6A1F}
+  .btn.danger{background:#33211F;border-color:#6E3A35;color:#FFB4AB}
+  #progressLine{color:var(--text-2)} #progressLine b{color:var(--gold-soft)}
+  #progressBar{height:6px;background:#2C383F;border-radius:4px}
+  #progressFill{background:linear-gradient(90deg,var(--emerald),var(--emerald-bright),var(--gold))}
+
+  /* ---------- Menu level: 10 chapter, grid 5x2 ---------- */
+  .decade{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;
+    font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:.6px;
+    color:var(--text);margin:16px 2px 8px;text-align:left}
+  .decade span{color:var(--gold-soft);font-weight:600;font-size:15px;margin-left:0}
+  .decade .chapter-progress{margin-left:auto;color:var(--text-2);font-size:14px;
+    font-family:var(--font-body);font-weight:600}
+  .stage-grid,.home-level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  #homeLevelGrid{display:block;text-align:left}
+  .stage-btn,.home-level-btn{position:relative;height:56px;min-height:56px;border-radius:10px;
+    border:1px solid var(--border);background:linear-gradient(170deg,var(--panel-2),var(--panel));
+    color:var(--text);font-family:var(--font-display);font-weight:700;font-size:22px;line-height:1.05}
+  .stage-btn small,.home-level-btn small{display:block;font-size:11px;letter-spacing:2px;color:#35434A}
+  .stage-btn small .on,.home-level-btn small .on{color:var(--gold)}
+  .stage-btn:hover:not(:disabled),.home-level-btn:hover:not(.locked){
+    border-color:var(--gold);transform:translateY(-1px)}
+  .stage-btn.cleared,.home-level-btn.cleared{
+    background:linear-gradient(170deg,#0C6B47,var(--emerald));border-color:var(--emerald-bright)}
+  .stage-btn.current,.home-level-btn.current{
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#241A05;
+    border-color:var(--gold-soft);outline:none;box-shadow:0 4px 14px rgba(229,184,75,.35)}
+  .stage-btn.current small,.home-level-btn.current small{color:rgba(36,26,5,.45)}
+  .stage-btn.current small .on,.home-level-btn.current small .on{color:#7A5A10}
+  .home-level-btn.current::after{color:#241A05}
+  .stage-btn:disabled,.home-level-btn.locked{background:#141A1F;color:var(--disabled);
+    border-color:#242E35;cursor:not-allowed}
+  .stage-btn:disabled small,.home-level-btn.locked small{color:#3A454D;font-size:11px}
+  .stage-btn.special,.home-level-btn.special{border:2px solid var(--gold)}
+  .lock-badge{position:absolute;top:-8px;right:5px;background:var(--gold);color:#241A05;
+    font-family:var(--font-body);font-size:8.5px;font-weight:700;letter-spacing:.6px;
+    padding:1.5px 6px;border-radius:99px;line-height:1.3;z-index:1}
+
+  /* ---------- Layar awal ---------- */
+  #homeOverlay{background:
+    radial-gradient(1050px 560px at 50% -10%,rgba(8,123,80,.42) 0%,transparent 62%),
+    radial-gradient(800px 480px at 94% 112%,rgba(229,184,75,.14) 0%,transparent 55%),
+    var(--charcoal)}
+  .home-frame{max-width:1180px;border:1px solid var(--border);border-radius:20px;
+    background:linear-gradient(170deg,rgba(31,43,50,.92),rgba(25,35,41,.96));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 26px 60px rgba(0,0,0,.55);
+    padding:20px 26px 22px;animation:panelIn .22s var(--ease-in)}
+  .home-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding-bottom:14px;border-bottom:1px solid var(--border)}
+  .home-logo{display:flex;align-items:center;gap:7px}
+  .logo-ball{width:30px;height:30px;border-radius:50%;flex:none;display:flex;
+    align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#161B1D;
+    box-shadow:inset -4px -5px 8px rgba(0,0,0,.4),0 3px 7px rgba(0,0,0,.5)}
+  .logo-ball.cue-ball{background:radial-gradient(circle at 35% 30%,#fff,#F7F7F2 55%,#B9BDB9)}
+  .logo-ball.b8{background:radial-gradient(circle at 35% 30%,#4A5054,#1C1C1E 60%);color:#fff}
+  .logo-word{font-family:var(--font-display);font-weight:600;font-size:23px;
+    letter-spacing:1.6px;color:var(--text);margin-left:3px}
+  .logo-word b{color:var(--gold);font-weight:700}
+  .coin-pill{background:rgba(16,21,25,.55);border:1px solid var(--gold);color:var(--gold-soft);
+    font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:.6px;
+    padding:5px 16px;margin-top:0}
+  .home-hero{display:grid;grid-template-columns:1.02fr .98fr;gap:30px;align-items:center;
+    padding:22px 0 6px;text-align:left}
+  .home-balls{justify-content:flex-start;gap:8px;margin-bottom:10px}
+  .home-ball{width:38px;height:38px;font-size:14px}
+  .home-ball i{width:22px;height:22px}
+  .home-ball.cue{background:radial-gradient(circle at 35% 30%,#fff,#F7F7F2 55%,#B9BDB9)}
+  .home-ball.cue::after{content:"★";color:#161B1D;font-size:17px;line-height:1}
+  #homeTitle{font-family:var(--font-display);font-weight:700;
+    font-size:clamp(46px,7.2vw,82px);letter-spacing:1.5px;line-height:.98;color:var(--text);
+    text-shadow:0 10px 30px rgba(0,0,0,.55)}
+  #homeSubtitle{margin:6px 0 0;font-family:var(--font-display);font-weight:600;
+    font-size:clamp(17px,2.6vw,23px);letter-spacing:7px;color:var(--gold)}
+  .home-progress{margin:18px 0 16px;background:rgba(16,21,25,.5);
+    border:1px solid var(--border);border-radius:12px;padding:11px 14px 13px}
+  .home-progress-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    font-size:13px;font-weight:600;color:var(--text)}
+  .home-progress-row span:last-child{color:var(--gold-soft)}
+  .home-progress-bar{height:6px;border-radius:4px;background:#2C383F;overflow:hidden;margin-top:8px}
+  .home-progress-bar i{display:block;height:100%;width:0;border-radius:4px;
+    background:linear-gradient(90deg,var(--emerald),var(--emerald-bright),var(--gold));
+    transition:width .45s var(--ease)}
+  #startBtn{width:min(430px,100%);margin:0;padding:13px 22px 11px;border-radius:12px;
+    border:1px solid var(--gold-soft);
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold) 62%,#D9A83E);
+    color:#241A05;font-family:var(--font-display);font-weight:700;
+    font-size:clamp(29px,4.6vw,38px);letter-spacing:2px;
+    box-shadow:0 4px 0 #8A6A1F,0 16px 34px rgba(0,0,0,.5)}
+  #startBtn small{font-family:var(--font-body);font-size:13px;font-weight:600;
+    letter-spacing:.3px;color:#5C4712;margin-top:1px}
+  #startBtn:hover{transform:translateY(-1px)}
+  #startBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #8A6A1F,0 10px 22px rgba(0,0,0,.5)}
+  .home-preview-wrap{min-width:0}
+  .table-preview{aspect-ratio:2/1;border-radius:18px;padding:4.2%;
+    background:linear-gradient(165deg,#704A34,#40291F 55%,#211710);
+    border:1px solid rgba(201,155,67,.65);
+    box-shadow:inset 0 0 0 2px rgba(245,217,139,.16),0 22px 44px rgba(0,0,0,.55);
+    container-type:inline-size}
+  .table-preview-felt{position:relative;width:100%;height:100%;border-radius:10px;
+    background:radial-gradient(120% 140% at 50% 38%,#12A66A 0%,#087B50 58%,#045C3D 100%);
+    box-shadow:inset 0 0 0 6px rgba(8,106,71,.85),inset 0 0 46px rgba(0,0,0,.4);overflow:hidden}
+  .tp-pocket{position:absolute;width:8.5%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 42% 38%,#1E2428,#050708 68%);
+    box-shadow:0 0 0 2px rgba(201,155,67,.55);transform:translate(-50%,-50%)}
+  .tp-pocket.tl{left:2.5%;top:5%}.tp-pocket.tc{left:50%;top:2%}
+  .tp-pocket.tr{left:97.5%;top:5%}.tp-pocket.bl{left:2.5%;top:95%}
+  .tp-pocket.bc{left:50%;top:98%}.tp-pocket.br{left:97.5%;top:95%}
+  .tp-diamond{position:absolute;width:7px;height:7px;background:var(--gold-soft);
+    transform:translate(-50%,-50%) rotate(45deg);opacity:.9}
+  .tp-diamond.d1{left:25%;top:-1.5%}.tp-diamond.d2{left:75%;top:-1.5%}
+  .tp-diamond.d3{left:25%;top:101.5%}.tp-diamond.d4{left:75%;top:101.5%}
+  .tp-cue-stick{position:absolute;left:4%;top:63%;width:34%;height:2.2%;min-height:4px;
+    border-radius:99px;transform:rotate(-9deg);transform-origin:left center;
+    background:linear-gradient(90deg,#E8CF9F,#C99B43 45%,#2E1C0C);
+    box-shadow:0 4px 8px rgba(0,0,0,.45)}
+  .tp-ball{position:absolute;width:7.6%;aspect-ratio:1;border-radius:50%;
+    transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;
+    box-shadow:inset -4px -6px 9px rgba(0,0,0,.42),0 4px 8px rgba(0,0,0,.5);
+    font-size:3.4cqw;font-weight:700;color:#161B1D}
+  .tp-ball i{font-style:normal;background:#FDFBF2;border-radius:50%;width:56%;height:56%;
+    display:flex;align-items:center;justify-content:center}
+  .tp-ball.tp-cue{left:40%;top:52%;background:radial-gradient(circle at 35% 30%,#fff,#F7F7F2 55%,#B9BDB9)}
+  .home-preview-caption{margin-top:10px;text-align:center;font-size:12.5px;
+    font-weight:600;letter-spacing:.4px;color:var(--text-2)}
+  .home-menu-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+  .home-menu-btn{min-width:0;padding:12px 12px 10px;border-radius:12px;
+    background:linear-gradient(170deg,var(--panel-2),var(--panel));
+    border:1px solid var(--border);color:var(--text);
+    font-family:var(--font-display);font-weight:700;font-size:21px;letter-spacing:1px;
+    box-shadow:0 6px 16px rgba(0,0,0,.4)}
+  .home-menu-btn small{font-family:var(--font-body);font-size:12px;font-weight:500;
+    color:var(--text-2);letter-spacing:0;margin-top:2px}
+  .home-menu-btn:hover{border-color:var(--gold);color:var(--gold-soft);transform:translateY(-1px)}
+  .home-menu-btn:active{transform:scale(.97)}
+  .home-credit{color:var(--text-2);font-size:12px;margin-top:14px}
+  #musicStatus{color:var(--gold-soft)}
+  .home-view h2{font-family:var(--font-display);font-weight:700;letter-spacing:1.6px;
+    color:var(--text);text-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .home-view .view-sub{color:var(--text-2)}
+  .home-view .view-sub b{color:var(--gold-soft)}
+  #homeLevelMsg{color:var(--gold)}
+  #homeProgressLine{color:var(--text-2)} #homeProgressLine b{color:var(--gold-soft)}
+  .home-back .btn{min-width:190px}
+
+  /* ---------- Cue Shop ---------- */
+  .cue-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));gap:14px}
+  .cue-card{border-radius:14px;border:1px solid var(--border);
+    background:linear-gradient(175deg,var(--panel-2),var(--panel));
+    padding:16px 14px 14px;color:var(--text);box-shadow:0 8px 20px rgba(0,0,0,.42)}
+  .cue-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .cue-card.selected{border:2px solid var(--gold);
+    box-shadow:0 0 0 1px rgba(229,184,75,.35),0 12px 26px rgba(0,0,0,.5)}
+  .grade-card-C{box-shadow:inset 0 3px 0 #8D969C,0 8px 20px rgba(0,0,0,.42)}
+  .grade-card-B{box-shadow:inset 0 3px 0 #27A5D8,0 8px 20px rgba(0,0,0,.42)}
+  .grade-card-A{box-shadow:inset 0 3px 0 #B36BE5,0 8px 20px rgba(0,0,0,.42)}
+  .grade-card-S{box-shadow:inset 0 3px 0 #E5B84B,0 8px 20px rgba(0,0,0,.42)}
+  .grade-card-Sp{box-shadow:inset 0 3px 0 #EF7799,0 8px 20px rgba(0,0,0,.42)}
+  .cue-grade{font-family:var(--font-display);font-weight:700;font-size:18px;
+    letter-spacing:1px;padding:2px 11px;border-radius:8px;color:#141A1F}
+  .grade-C{background:#8D969C;color:#141A1F}
+  .grade-B{background:#27A5D8;color:#06222F}
+  .grade-A{background:#B36BE5;color:#2A0E3D}
+  .grade-S{background:#E5B84B;color:#241A05}
+  .grade-Sp{background:linear-gradient(135deg,#F7A8BE,#EF7799);color:#3D0E20;
+    box-shadow:0 0 14px rgba(239,119,153,.45)}
+  .cue-check{background:var(--emerald);color:#fff;border-radius:99px}
+  .cue-preview-wrap{height:66px;margin:14px 0 8px;border-radius:10px;
+    background:radial-gradient(90% 130% at 50% 30%,#2A363E,#141A1F)}
+  .cue-name{font-family:var(--font-display);font-weight:700;font-size:22px;
+    letter-spacing:.5px;color:var(--text)}
+  .cue-desc{color:var(--text-2);font-size:12.5px}
+  .cue-stats{color:var(--text-2);font-size:11.5px;font-weight:600}
+  .cue-stats .bar{height:5px;background:#2C383F}
+  .cue-stats .bar i{background:linear-gradient(90deg,var(--emerald-bright),var(--gold))}
+  .cue-price{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--gold)}
+  .cue-pick{margin-top:10px;padding:9px 10px;border-radius:9px;
+    font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:1px}
+  .cue-pick.buy{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#241A05}
+  .cue-pick.equip{background:rgba(229,184,75,.12);border:1px solid var(--gold);color:var(--gold-soft)}
+  .cue-pick.equipped{background:linear-gradient(170deg,#0C6B47,var(--emerald));color:#fff}
+  .cue-pick.locked{background:#141A1F;border:1px solid #242E35;color:var(--disabled)}
+  .cue-card.locked-buy{opacity:.88}
+  #shopMsg{color:var(--gold) !important}
+
+  /* ---------- Tutorial & zoom efek ---------- */
+  #tutorialCard{background:linear-gradient(170deg,var(--panel-2),var(--panel));
+    border:1px solid var(--border);border-radius:16px}
+  #tutorialStep{color:var(--gold)}
+  #tutorialTitle{font-family:var(--font-display);font-weight:700;font-size:25px;
+    letter-spacing:.6px;color:var(--text)}
+  #tutorialText{color:var(--text-2)} #tutorialText b{color:var(--gold-soft)}
+  #tutorialDots i{background:#35434A} #tutorialDots i.on{background:var(--gold)}
+  #tutorialSkip{color:var(--text-2)}
+  .spin-zoom-card{background:linear-gradient(170deg,var(--panel-2),var(--panel));
+    border:1px solid var(--border);border-radius:18px}
+  .spin-zoom-card h2{font-family:var(--font-display);font-weight:700;font-size:27px;
+    letter-spacing:.8px;color:var(--text)}
+  .spin-zoom-card p{color:var(--text-2)}
+  #spinZoomBall{border:3px solid var(--gold);
+    background:radial-gradient(circle at 35% 30%,#fff,#F7F7F2 55%,#B9BDB9)}
+  #spinZoomDot{background:var(--danger)}
+  #spinZoomReadout{color:var(--gold-soft);font-family:var(--font-display);
+    font-weight:700;font-size:19px;letter-spacing:.6px}
+
+  /* ---------- Responsif ---------- */
+  @media (max-width:1120px) and (min-width:641px){
+    .hud-btns .icon-btn{width:40px;height:40px;min-height:40px}
+    .hud-btns .icon-btn svg{width:20px;height:20px}
+  }
+  @media (max-width:900px){
+    .home-hero{gap:20px}
+    #missionText{font-size:14px}
+    .item-btn{min-width:72px}
+  }
+  @media (max-width:760px){
+    .home-hero{grid-template-columns:1fr;text-align:center;padding-top:16px;gap:16px}
+    .home-balls{justify-content:center}
+    #startBtn{margin-inline:auto}
+    .home-progress{text-align:left}
+    .home-menu-row{grid-template-columns:repeat(2,1fr)}
+    .logo-word{font-size:19px}
+    .home-frame{padding:16px 16px 18px}
+  }
+  @media (max-width:640px){
+    .stat small{font-size:8.5px}
+    .stage-badge b{font-size:17px}
+    .stage-badge span{font-size:9.5px}
+    .hud-btns .icon-btn{width:44px;height:44px;min-height:44px;border-radius:10px}
+    .hud-btns .icon-btn svg{width:21px;height:21px}
+    #canvasWrap{background:transparent;border:none;box-shadow:none}
+    .rail-title{font-size:10px;letter-spacing:.6px}
+    .rail-foot{font-size:9.5px}
+    #controls{padding:6px 7px;border-radius:14px}
+    #missionPanel{padding:2px 4px}
+    .item-bar,#itemBar{padding-left:8px}
+    .item-btn{min-height:56px;border-radius:10px}
+    #spinGroup{margin-left:8px;padding-left:8px}
+    #spinBall{width:44px;height:44px}
+    .stage-btn,.home-level-btn{height:50px;min-height:50px;font-size:20px}
+    .decade{font-size:17px}.decade span{font-size:13.5px}
+    .cue-cards{grid-template-columns:repeat(2,1fr);gap:10px}
+    .cue-card{padding:13px 10px 11px}
+    .cue-preview-wrap{height:48px}
+    .cue-name{font-size:19px}
+    .cue-desc{font-size:11.5px;min-height:48px}
+    .home-ball{width:34px;height:34px}
+    .coin-pill{font-size:16px;padding:4px 12px}
+  }
+  @media (max-width:640px) and (orientation:portrait){
+    #controls{flex-wrap:wrap;gap:6px}
+    #missionPanel{order:1;flex:1 1 100%;padding:2px 4px}
+    #itemBar{order:2;flex:1 1 auto;border-left:none;padding-left:0}
+    #spinGroup{order:3}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    #hud{padding-right:138px}
+    .stage-badge b{font-size:16px}
+    .stat b{font-size:16px}
+    .hud-btns .icon-btn{width:38px;height:36px;min-height:36px;border-radius:9px}
+    .hud-btns .icon-btn svg{width:19px;height:19px}
+    #controls{padding:4px 7px;border-radius:13px;margin-top:4px}
+    #missionPanel{padding:1px 10px 1px 2px;gap:10px}
+    .mission-texts::before{display:none}
+    #itemBar{padding-left:8px;gap:6px}
+    .item-btn{min-width:66px;min-height:44px;padding:3px 5px 2px}
+    .item-icon{font-size:16px}
+    #spinGroup{margin-left:8px;padding-left:8px}
+    #spinBall{width:38px;height:38px}
+    .home-frame{padding:12px 18px 14px}
+    .home-topbar{padding-bottom:9px}
+    .logo-ball{width:25px;height:25px;font-size:12px}
+    .logo-word{font-size:19px}
+    .home-hero{grid-template-columns:1.05fr .95fr;gap:22px;padding:12px 0 2px;text-align:left}
+    .home-balls{justify-content:flex-start;margin-bottom:5px}
+    .home-ball{width:27px;height:27px;font-size:11px}
+    .home-ball i{width:16px;height:16px}
+    .home-ball.cue::after{font-size:13px}
+    #homeTitle{font-size:42px}
+    #homeSubtitle{font-size:15px;letter-spacing:5px;margin-top:2px}
+    .home-progress{margin:10px 0;padding:8px 11px 10px}
+    #startBtn{padding:8px 18px 7px;font-size:27px;margin:0}
+    #startBtn small{font-size:11.5px}
+    .home-preview-caption{margin-top:6px;font-size:11.5px}
+    .home-menu-row{grid-template-columns:repeat(4,1fr);margin-top:11px;gap:8px}
+    .home-menu-btn{padding:8px 10px 7px;font-size:17px}
+    .home-menu-btn small{font-size:11px}
+    .home-credit{margin-top:8px;font-size:11px}
+    .stage-btn,.home-level-btn{height:46px;min-height:46px;font-size:19px}
+    /* Cue Shop HP landscape: carousel horizontal */
+    .cue-cards{display:flex;overflow-x:auto;gap:11px;padding:4px 2px 10px;
+      scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .cue-card{flex:0 0 196px;scroll-snap-align:start}
+  }
+  @media (orientation:landscape) and (max-height:360px){
+    .home-balls,.home-credit,.home-preview-caption{display:none}
+    #homeTitle{font-size:36px}
+    .home-progress{margin:8px 0}
+    .home-hero{padding-top:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01s !important;
+      animation-iteration-count:1 !important;transition-duration:.01s !important}
+    #timerWrap.danger{animation:none}
+  }
+
+
+  /* Header actions + Settings + label HUD min 11px */
+  .home-top-actions{display:flex;align-items:center;gap:8px}
+  .home-icon-btn{position:relative;width:44px;height:44px;min-height:44px;border-radius:10px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--border);color:var(--text)}
+  .home-icon-btn svg{width:22px;height:22px;display:block;pointer-events:none}
+  .home-icon-btn:hover{border-color:var(--gold);color:var(--gold-soft);transform:translateY(-1px)}
+  .home-icon-btn:active{transform:scale(.96)}
+  .home-icon-btn.off{opacity:.55;color:var(--disabled)}
+  .home-icon-btn.off::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:2.5px;
+    border-radius:2px;background:var(--danger);transform:translate(-50%,-50%) rotate(-45deg)}
+  .home-icon-btn.fs-on{background:rgba(229,184,75,.16);border-color:var(--gold);color:var(--gold-soft)}
+  .home-menu-row{grid-template-columns:repeat(5,1fr)}
+  .settings-list{display:grid;gap:10px;max-width:560px;margin:6px auto 4px;text-align:left}
+  .settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    width:100%;min-height:58px;padding:10px 16px;border-radius:12px;text-align:left;
+    background:linear-gradient(170deg,var(--panel-2),var(--panel));
+    border:1px solid var(--border);color:var(--text);font-size:15.5px;font-weight:600}
+  .settings-row small{display:block;font-size:12px;font-weight:500;color:var(--text-2);margin-top:2px}
+  .settings-row b{font-family:var(--font-display);font-weight:700;font-size:18px;
+    letter-spacing:1.2px;color:var(--gold);flex:none}
+  .settings-row:hover{border-color:var(--gold);transform:translateY(-1px)}
+  .settings-row:active{transform:scale(.99)}
+  .stat small{font-size:11px;letter-spacing:.6px}
+  @media (max-width:760px){
+    .home-menu-row{grid-template-columns:repeat(2,1fr)}
+    .home-menu-row .home-menu-btn:last-child{grid-column:span 2}
+  }
+  @media (max-width:640px){
+    .logo-word{display:none}
+    .logo-ball{width:27px;height:27px;font-size:12.5px}
+    .home-icon-btn{width:40px;height:40px;min-height:40px}
+    .home-icon-btn svg{width:20px;height:20px}
+    .home-top-actions{gap:6px}
+    .stat small{font-size:11px;letter-spacing:0}
+    .rail-foot{white-space:normal;word-break:break-word;font-size:9px;line-height:1.15}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    .home-menu-row{grid-template-columns:repeat(5,1fr)}
+    .home-menu-row .home-menu-btn:last-child{grid-column:auto}
+    .home-icon-btn{width:38px;height:38px;min-height:38px}
+    .home-icon-btn svg{width:20px;height:20px}
+    .stat small{font-size:11px;letter-spacing:0}
+    .settings-row{min-height:50px;padding:8px 14px}
+  }
+
+
+  /* Cue Shop grid: kalahkan aturan lama ber-!important */
+  .cue-cards{grid-template-columns:repeat(auto-fill,minmax(208px,1fr)) !important}
+  .cue-preview-wrap{overflow:hidden}
+  @media (max-width:640px){
+    .cue-cards{grid-template-columns:repeat(2,1fr) !important;gap:10px}
+    .cue-desc{min-height:64px}
+    .cue-pick{font-size:15px;padding:8px 4px}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    .cue-cards{display:flex !important}
+  }
+
+
+  @media (max-width:640px){
+    .rail-title{font-size:9px;letter-spacing:0}
+  }
+  @media (max-width:640px) and (orientation:portrait){
+    #fullscreenBtn{bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    .rail-title{font-size:10px;letter-spacing:.2px}
+  }
+
+
+  @media (max-width:640px){
+    .side-rail{width:46px}
+    .rail-title{font-size:11px;letter-spacing:0}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    .rail-title{font-size:11px;letter-spacing:0}
+  }
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b5436">
+<meta name="theme-color" content="#101519">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1079,23 +1668,56 @@
 <div id="homeOverlay" class="open">
   <div class="home-frame">
     <div id="homeMain">
-      <div class="home-balls" aria-hidden="true">
-        <span class="home-ball" style="background:#d63a2f"><i>3</i></span>
-        <span class="home-ball" style="background:#1c1c1e"><i>8</i></span>
-        <span class="home-ball cue"></span>
-        <span class="home-ball" style="background:#2456c8"><i>2</i></span>
-        <span class="home-ball" style="background:#f6c945"><i>1</i></span>
+      <div class="home-topbar">
+        <div class="home-logo" aria-hidden="true"><span class="logo-ball cue-ball">★</span><span class="logo-ball b8">8</span><span class="logo-word">WIJAYA <b>BILLIARD</b></span></div>
+        <div class="home-top-actions">
+          <div class="coin-pill" id="homeCoin">🪙 0 Coin</div>
+          <button type="button" class="home-icon-btn" id="homeMusicIconBtn" title="Musik: Nyala — klik untuk matikan" aria-label="Musik nyala, klik untuk mematikan" aria-pressed="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor" stroke="none"/><circle cx="16.5" cy="16" r="2.6" fill="currentColor" stroke="none"/></svg></button>
+          <button type="button" class="home-icon-btn" id="homeSettingsBtn" title="Settings" aria-label="Buka Settings"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+          <button type="button" class="home-icon-btn" id="homeFullscreenIconBtn" title="Layar Penuh" aria-label="Layar Penuh"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
       </div>
-      <h1 id="homeTitle">WIJAYA BILLYARD</h1>
-      <div id="homeSubtitle">100 LEVEL</div>
-      <button id="startBtn">▶ START GAME<small id="startSub">Mulai Level 1</small></button>
+      <div class="home-hero">
+        <div class="home-hero-main">
+          <div class="home-balls" aria-hidden="true">
+            <span class="home-ball" style="background:#d63a2f"><i>3</i></span>
+            <span class="home-ball" style="background:#1c1c1e"><i>8</i></span>
+            <span class="home-ball cue"></span>
+            <span class="home-ball" style="background:#2456c8"><i>2</i></span>
+            <span class="home-ball" style="background:#f6c945"><i>1</i></span>
+          </div>
+          <h1 id="homeTitle">WIJAYA BILLIARD</h1>
+          <div id="homeSubtitle">100 LEVEL</div>
+          <div class="home-progress" aria-label="Progres permainan">
+            <div class="home-progress-row"><span id="homeProgressText">Level 1 terbuka</span><span id="homeChapterText"></span></div>
+            <div class="home-progress-bar"><i id="homeProgressFill"></i></div>
+          </div>
+          <button id="startBtn">▶ START GAME<small id="startSub">Mulai Level 1</small></button>
+        </div>
+        <div class="home-preview-wrap" aria-hidden="true">
+          <div class="table-preview">
+            <div class="table-preview-felt" id="homePreviewFelt">
+              <span class="tp-pocket tl"></span><span class="tp-pocket tc"></span><span class="tp-pocket tr"></span>
+              <span class="tp-pocket bl"></span><span class="tp-pocket bc"></span><span class="tp-pocket br"></span>
+              <span class="tp-diamond d1"></span><span class="tp-diamond d2"></span><span class="tp-diamond d3"></span><span class="tp-diamond d4"></span>
+              <span class="tp-cue-stick"></span>
+              <span class="tp-ball tp-cue">★</span>
+              <span class="tp-ball" style="left:58%;top:34%;background:#f6c945"><i>1</i></span>
+              <span class="tp-ball" style="left:66%;top:52%;background:#2456c8"><i>2</i></span>
+              <span class="tp-ball" style="left:74%;top:40%;background:#d63a2f"><i>3</i></span>
+              <span class="tp-ball" style="left:82%;top:58%;background:#1c1c1e"><i>8</i></span>
+            </div>
+          </div>
+          <div class="home-preview-caption" id="homePreviewCaption">Classic Emerald</div>
+        </div>
+      </div>
       <div class="home-menu-row">
         <button class="home-menu-btn" id="homeLevelBtn">🎱 LEVEL<small id="homeLevelSub">Level 1 terbuka</small></button>
         <button class="home-menu-btn" id="homeCueBtn">🎱 CUE SHOP<small id="homeCueSub">Beli cue grade C–S+</small></button>
         <button class="home-menu-btn" id="homeMusicBtn">♪ MUSIK: NYALA<small>Vale of the Quiet Heart</small></button>
+        <button class="home-menu-btn" id="homeSettingsNavBtn">⚙ SETTINGS<small>Musik, suara &amp; tutorial</small></button>
         <button class="home-menu-btn" id="homeFullscreenBtn">⛶ LAYAR PENUH<small>Main lebih lega di HP &amp; PC</small></button>
       </div>
-      <div class="coin-pill" id="homeCoin">🪙 0 Coin</div>
       <p class="home-credit">Musik: “Vale of the Quiet Heart” — Strings of Eternity <span id="musicStatus" role="status"></span></p>
     </div>
 
@@ -1115,6 +1737,18 @@
       <p id="shopMsg" role="status" style="min-height:22px;color:#ffc93c;font-weight:800"></p>
       <div class="cue-cards" id="cueCards"></div>
       <div class="home-back"><button class="btn primary" id="cueBackBtn">← Kembali</button></div>
+    </div>
+
+    <div id="homeSettings" class="home-view" hidden>
+      <h2>SETTINGS</h2>
+      <p class="view-sub">Atur musik, suara, layar penuh, dan tutorial.<br>Pengaturan tersimpan otomatis di perangkat ini.</p>
+      <div class="settings-list">
+        <button type="button" class="settings-row" id="settingsMusicBtn"><span>♪ Musik latar<small>Vale of the Quiet Heart</small></span><b id="settingsMusicState">NYALA</b></button>
+        <button type="button" class="settings-row" id="settingsSoundBtn"><span>🔊 Suara efek<small>Pukulan, bola masuk &amp; pujian</small></span><b id="settingsSoundState">NYALA</b></button>
+        <button type="button" class="settings-row" id="settingsFullscreenBtn"><span>⛶ Layar penuh<small>Main lebih lega di HP &amp; PC</small></span><b id="settingsFullscreenState">MATI</b></button>
+        <button type="button" class="settings-row" id="settingsTutorialBtn"><span>? Tutorial<small>Putar ulang panduan bermain</small></span><b>BUKA</b></button>
+      </div>
+      <div class="home-back"><button class="btn primary" id="settingsBackBtn">← Kembali</button></div>
     </div>
   </div>
 </div>
@@ -1224,9 +1858,27 @@ var TABLE_SHAPES = [
   inner:scaledPoly([[35,125],[215,30],[400,125],[585,30],[770,125],[965,55],[965,485],[770,415],[585,510],[400,415],[215,510],[35,485]],0.912,0.848),
   pockets:[1,3,5,6,8,10], cue:[185,270]}
 ];
+/* 10 tema meja per 10 level: HANYA material/trim/cahaya/kain yang
+   berubah. Bentuk meja, warna bola, pocket hitam, dan kontras
+   permainan tetap sama di semua tema. */
+var TABLE_THEMES = [
+ {name:"Classic Emerald", wood:["#704A34","#40291F","#211710"], trim:"#C99B43", cushion:"#086A47", felt:["#12A66A","#087B50","#045C3D"], diamond:"#F5D98B"},
+ {name:"Royal Wood",      wood:["#7A4A26","#4A2C1A","#241407"], trim:"#E5B84B", cushion:"#0A5F42", felt:["#0E8A5C","#076B47","#04402C"], diamond:"#F5D98B"},
+ {name:"Midnight Blue",   wood:["#3A4658","#232A36","#12161E"], trim:"#9FB6CC", cushion:"#14406E", felt:["#1D5FA8","#174E8C","#0E3563"], diamond:"#DCE9F5"},
+ {name:"Crimson Club",    wood:["#5E3226","#3A1E1A","#1D0F0C"], trim:"#C99B43", cushion:"#6E1F28", felt:["#9E2A33","#7E1F28","#57141B"], diamond:"#F5D98B"},
+ {name:"Silver Elite",    wood:["#4A5258","#2E3338","#171B1F"], trim:"#C7D0D6", cushion:"#3E5A52", felt:["#2E7D6B","#226354","#15463B"], diamond:"#E8EEF1"},
+ {name:"Golden Arena",    wood:["#7A5A24","#4A3418","#241806"], trim:"#F5D98B", cushion:"#0B6B47", felt:["#12915F","#0A7350","#065238"], diamond:"#FFF0BC"},
+ {name:"Deep Ocean",      wood:["#33474F","#1E2A30","#0E161A"], trim:"#7FB3B0", cushion:"#0E4A5E", felt:["#14708C","#0E5A73","#083E52"], diamond:"#CDEBEC"},
+ {name:"Shadow Black",    wood:["#2E3236","#1C1E20","#0B0C0D"], trim:"#8D969C", cushion:"#14332A", felt:["#1B4D3E","#123B30","#0A2820"], diamond:"#C7D0D6"},
+ {name:"Neon Emerald",    wood:["#243830","#14201C","#090F0D"], trim:"#36C98B", cushion:"#0A7A52", felt:["#14B877","#0C945F","#066B45"], diamond:"#B8F5D8"},
+ {name:"Championship",    wood:["#5A4030","#33241A","#1A110A"], trim:"#E5B84B", cushion:"#075C3D", felt:["#0E8F5E","#087B50","#045C3D"], diamond:"#F5D98B"}
+];
+var TABLE_THEME = TABLE_THEMES[0];
 var POCKETS = [], TABLE = TABLE_SHAPES[0], EDGES = [];
 function setTableShape(stage){
-  TABLE = TABLE_SHAPES[Math.min(9, Math.floor((stage - 1) / 10))];
+  var chapterIdx = Math.min(9, Math.floor((stage - 1) / 10));
+  TABLE = TABLE_SHAPES[chapterIdx];
+  TABLE_THEME = TABLE_THEMES[chapterIdx];
   POCKETS = TABLE.pockets.map(function(idx){
     var v = TABLE.inner[idx];
     // Pusat lubang sedikit masuk ke kain dari sudutnya
@@ -1304,7 +1956,7 @@ var CUES = [
   {id:"nusantara", name:"Nusantara Master Cue", grade:"A", price:1000,
    desc:"Hijau zamrud dan merah dengan inlay geometris keemasan ala batik.",
    stops:[[0,"#35c06e"],[0.45,"#0e7d41"],[0.62,"#a51f2d"],[1,"#5c0e1a"]],
-   front:"#159a52", tip:"#d63a2f", pattern:"batik", accent:"#ffc93c",
+   front:"#159a52", tip:"#d63a2f", pattern:"batik", accent:"#E5B84B",
    power:1.05, guide:1.14, spin:1.12},
   {id:"panther", name:"Panther Jump Cue", grade:"A", price:1400,
    desc:"Jump cue ringan nan galak — tenaga besar, kontrol tetap jinak.",
@@ -1561,7 +2213,7 @@ var G = {
 
 function makeBall(num, x, y, isCue){
   return {num:num, x:x, y:y, vx:0, vy:0, r:BALL_R, isCue:!!isCue,
-          color: isCue ? "#f7f3e8" : BALL_COLORS[num], stripe: num > 8,
+          color: isCue ? "#F7F7F2" : BALL_COLORS[num], stripe: num > 8,
           pocketed:false, rot: Math.random() * 6.28,
           numDir:{x:0,y:0,z:1}, stripeDir:{x:0,y:1,z:0},
           marks:makeMarks()};
@@ -1634,7 +2286,7 @@ function shotsLeft(){ return Math.max(0, G.cfg.limit - G.shotsUsed); }
 
 function updateHUD(){
   document.getElementById("stageTitle").textContent = "Stage " + G.stage + " / 100";
-  document.getElementById("stageTheme").textContent = TABLE.name +
+  document.getElementById("stageTheme").textContent = TABLE_THEME.name + " • " + TABLE.name +
     (G.cfg.ordered ? " • MODE URUT ⏱" : "") +
     (G.bumpers.length ? " • " + G.bumpers.length + " rintangan" : "");
   var bl = document.getElementById("ballsLeft"); bl.innerHTML = "";
@@ -1710,6 +2362,8 @@ function setItemBtn(btnId, priceId, price, used, active, unavailable){
   btn.classList.toggle("cant-afford", cantAfford);
   btn.setAttribute("aria-disabled", (used || unavailable || cantAfford) && !active ? "true" : "false");
   priceEl.textContent = active ? "AKTIF ✓" : (used ? "Terpakai" : "🪙 " + price);
+  var badgeEl = btn.querySelector(".item-badge");
+  if (badgeEl) badgeEl.textContent = (used && !active) ? "0" : "1x";
 }
 function updateStrip(){
   if (!G.cfg) return;
@@ -1885,6 +2539,7 @@ function updateSoundBtn(){
   b.setAttribute("aria-pressed", G.sound ? "true" : "false");
   b.title = G.sound ? "Suara: Nyala — klik untuk matikan" : "Suara: Mati — klik untuk nyalakan";
   b.setAttribute("aria-label", G.sound ? "Suara nyala, klik untuk mematikan" : "Suara mati, klik untuk menyalakan");
+  if (typeof updateSettingsLabels === "function") updateSettingsLabels();
 }
 updateSoundBtn();
 
@@ -2570,11 +3225,11 @@ function drawTableShape(){
   ctx.restore();
   // Kayu bantalan
   var wood = ctx.createLinearGradient(0, 0, 0, TH);
-  wood.addColorStop(0, "#8a5a2b"); wood.addColorStop(0.5, "#6e451e"); wood.addColorStop(1, "#54331a");
+  wood.addColorStop(0, TABLE_THEME.wood[0]); wood.addColorStop(0.5, TABLE_THEME.wood[1]); wood.addColorStop(1, TABLE_THEME.wood[2]);
   ctx.fillStyle = wood;
   tracePoly(TABLE.outer); ctx.fill();
-  ctx.strokeStyle = "rgba(255,220,160,.4)"; ctx.lineWidth = 2.5;
-  tracePoly(TABLE.outer); ctx.stroke();
+  ctx.strokeStyle = TABLE_THEME.trim; ctx.globalAlpha = 0.55; ctx.lineWidth = 2.5;
+  tracePoly(TABLE.outer); ctx.stroke(); ctx.globalAlpha = 1;
   // Serat kayu
   ctx.save();
   tracePoly(TABLE.outer); ctx.clip();
@@ -2590,11 +3245,11 @@ function drawTableShape(){
   var cushion = TABLE.inner.map(function(v){
     return {x:500 + (v.x - 500) * 1.035, y:270 + (v.y - 270) * 1.06};
   });
-  ctx.fillStyle = "#0d5c36";
+  ctx.fillStyle = TABLE_THEME.cushion;
   tracePoly(cushion); ctx.fill();
   // Kain
   var felt = ctx.createRadialGradient(TW/2, TH/2, 80, TW/2, TH/2, 640);
-  felt.addColorStop(0, "#159a52"); felt.addColorStop(0.65, "#0e7d41"); felt.addColorStop(1, "#0a6331");
+  felt.addColorStop(0, TABLE_THEME.felt[0]); felt.addColorStop(0.65, TABLE_THEME.felt[1]); felt.addColorStop(1, TABLE_THEME.felt[2]);
   ctx.fillStyle = felt;
   tracePoly(TABLE.inner); ctx.fill();
   ctx.save();
@@ -2614,7 +3269,7 @@ function drawTableShape(){
   ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = 2;
   tracePoly(TABLE.inner); ctx.stroke();
   // Berlian di kayu: titik-titik di antara poligon luar dan kain
-  ctx.fillStyle = "#f3e3bb";
+  ctx.fillStyle = TABLE_THEME.diamond;
   for (var e = 0; e < TABLE.outer.length; e++){
     var a = TABLE.outer[e], b = TABLE.outer[(e + 1) % TABLE.outer.length];
     var len = Math.hypot(b.x - a.x, b.y - a.y);
@@ -2629,8 +3284,8 @@ function drawTableShape(){
   // Lubang
   POCKETS.forEach(function(pk){
     var g = ctx.createRadialGradient(pk.x, pk.y, 2, pk.x, pk.y, pk.r + 8);
-    g.addColorStop(0, "#000"); g.addColorStop(0.75, "#050505");
-    g.addColorStop(0.92, "#8a6a34"); g.addColorStop(1, "rgba(138,106,52,0)");
+    g.addColorStop(0, "#050708"); g.addColorStop(0.75, "#050708");
+    g.addColorStop(0.92, TABLE_THEME.trim); g.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(pk.x, pk.y, pk.r + 8, 0, 6.29); ctx.fill();
     ctx.fillStyle = "#000";
@@ -2675,7 +3330,7 @@ function drawBallShape(x, y, r, color, num, stripe, isCue, alpha, ball){
   ctx.fillStyle = "rgba(0,0,0,.34)";
   ctx.beginPath(); ctx.ellipse(x + 3.5, y + 5, r * 0.96, r * 0.88, 0, 0, 6.29); ctx.fill();
   ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.clip();
-  ctx.fillStyle = stripe ? "#f7f3e8" : color;
+  ctx.fillStyle = stripe ? "#F7F7F2" : color;
   ctx.fillRect(x - r, y - r, r * 2, r * 2);
   if (stripe && !isCue){
     // Pita bola target ikut berputar: arah normal pita diproyeksikan,
@@ -2715,7 +3370,7 @@ function drawBallShape(x, y, r, color, num, stripe, isCue, alpha, ball){
       ctx.beginPath(); ctx.arc(0, 0, r * 0.56, 0, 6.29); ctx.fill();
       if (nd.z > 0.34){
         ctx.fillStyle = "#20242a";
-        ctx.font = "800 " + Math.round(r * (num > 9 ? 0.62 : 0.72)) + "px 'Segoe UI',system-ui,sans-serif";
+        ctx.font = "700 " + Math.round(r * (num > 9 ? 0.62 : 0.72)) + "px Inter,system-ui,sans-serif";
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(String(num), 0, 0.5);
       }
@@ -2736,11 +3391,11 @@ function drawBallShape(x, y, r, color, num, stripe, isCue, alpha, ball){
       ctx.translate(x + d.x * r * 0.82, y + d.y * r * 0.82);
       ctx.rotate(Math.atan2(d.y, d.x));
       ctx.scale(Math.max(0.20, d.z), 1);
-      ctx.fillStyle = "#14171c";
-      ctx.strokeStyle = "#14171c"; ctx.lineWidth = r * 0.05;
+      ctx.fillStyle = "#161B1D";
+      ctx.strokeStyle = "#161B1D"; ctx.lineWidth = r * 0.05;
       ctx.beginPath();
       for (var si = 0; si < 10; si++){
-        var sr = (si % 2 === 0) ? r * 0.36 : r * 0.155;
+        var sr = (si % 2 === 0) ? r * 0.29 : r * 0.125;
         var sa = -Math.PI / 2 + si * Math.PI / 5;
         var sx = Math.cos(sa) * sr, sy = Math.sin(sa) * sr;
         if (si === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
@@ -2786,7 +3441,7 @@ function drawAim(){
   var dx = Math.cos(G.aimAngle), dy = Math.sin(G.aimAngle);
   ctx.save();
   // Garis bidik
-  ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 2.9;
+  ctx.strokeStyle = "rgba(255,255,255,.62)"; ctx.lineWidth = 2;
   ctx.setLineDash([12, 8]);
   ctx.beginPath();
   ctx.moveTo(G.cue.x + dx * (BALL_R + 3), G.cue.y + dy * (BALL_R + 3));
@@ -2794,9 +3449,9 @@ function drawAim(){
   ctx.stroke();
   ctx.setLineDash([]);
   // Lingkaran bayangan (ghost ball)
-  ctx.strokeStyle = "rgba(255,217,138,.95)"; ctx.lineWidth = 2.2;
+  ctx.strokeStyle = "rgba(229,184,75,.65)"; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(pred.gx, pred.gy, BALL_R, 0, 6.29); ctx.stroke();
-  ctx.fillStyle = "rgba(255,217,138,.16)";
+  ctx.fillStyle = "rgba(229,184,75,.12)";
   ctx.beginPath(); ctx.arc(pred.gx, pred.gy, BALL_R, 0, 6.29); ctx.fill();
   if (pred.objDir){
     var b = pred.objDir.ball;
@@ -2805,8 +3460,8 @@ function drawAim(){
     var objLen = Math.min(TW * 0.33 * currentCue().guide * (G.guideBoost ? 2.7 : 1),
       rayToCushion(b.x + pred.objDir.x * objStart, b.y + pred.objDir.y * objStart,
                    pred.objDir.x, pred.objDir.y));
-    ctx.strokeStyle = G.guideBoost ? "rgba(255,233,140,1)" : "rgba(255,201,60,.95)";
-    ctx.lineWidth = G.guideBoost ? 4.6 : 3.4;
+    ctx.strokeStyle = G.guideBoost ? "rgba(245,217,139,.95)" : "rgba(229,184,75,.65)";
+    ctx.lineWidth = G.guideBoost ? 3.6 : 2.6;
     ctx.beginPath();
     ctx.moveTo(b.x + pred.objDir.x * objStart, b.y + pred.objDir.y * objStart);
     ctx.lineTo(b.x + pred.objDir.x * (objStart + objLen),
@@ -2815,7 +3470,7 @@ function drawAim(){
     // Panah di ujung garis arah
     var ax = b.x + pred.objDir.x * (objStart + objLen + 11),
         ay = b.y + pred.objDir.y * (objStart + objLen + 11);
-    ctx.fillStyle = "rgba(255,201,60,.95)";
+    ctx.fillStyle = "rgba(229,184,75,.8)";
     ctx.beginPath();
     ctx.moveTo(ax, ay);
     ctx.lineTo(ax - pred.objDir.x * 12 - pred.objDir.y * 6, ay - pred.objDir.y * 12 + pred.objDir.x * 6);
@@ -2834,8 +3489,8 @@ function drawAim(){
     });
     if (bestPk){
       var pulsePk = Math.sin(performance.now() / 220) * 3;
-      ctx.strokeStyle = "#ffc93c"; ctx.lineWidth = 3.6;
-      ctx.shadowColor = "rgba(255,201,60,.9)"; ctx.shadowBlur = 14;
+      ctx.strokeStyle = "#E5B84B"; ctx.lineWidth = 3.6;
+      ctx.shadowColor = "rgba(229,184,75,.85)"; ctx.shadowBlur = 14;
       ctx.beginPath(); ctx.arc(bestPk.x, bestPk.y, bestPk.r + 8 + pulsePk, 0, 6.29); ctx.stroke();
       ctx.shadowBlur = 0;
     }
@@ -2845,7 +3500,7 @@ function drawAim(){
     var cueLen = Math.min((TW * 0.26 * pred.cueDir.strength + 46) * currentCue().guide *
       (G.guideBoost ? 2.3 : 1),
       rayToCushion(pred.gx, pred.gy, pred.cueDir.x, pred.cueDir.y));
-    ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 2.4;
+    ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = 2;
     ctx.setLineDash([6, 6]);
     ctx.beginPath();
     ctx.moveTo(pred.gx, pred.gy);
@@ -2968,7 +3623,7 @@ function drawTargetRing(){
   ctx.save();
   ctx.strokeStyle = "rgba(255,201,60,.32)"; ctx.lineWidth = 6 / s;
   ctx.beginPath(); ctx.arc(b.x, b.y, BALL_R + 9 / s + pulse, 0, 6.29); ctx.stroke();
-  ctx.strokeStyle = "#ffc93c"; ctx.lineWidth = 3.2 / s;
+  ctx.strokeStyle = "#E5B84B"; ctx.lineWidth = 3.2 / s;
   ctx.shadowColor = "rgba(255,201,60,.85)"; ctx.shadowBlur = 10 / s;
   ctx.beginPath(); ctx.arc(b.x, b.y, BALL_R + 7 / s + pulse, 0, 6.29); ctx.stroke();
   ctx.shadowBlur = 0;
@@ -3005,23 +3660,23 @@ function draw(){
       ctx.save();
       if (reqB && b.num === reqB.num){
         var pulse = Math.sin(nowMs / 240) * 2;
-        ctx.strokeStyle = "#ffc93c"; ctx.lineWidth = 3.4;
-        ctx.shadowColor = "rgba(255,201,60,.9)"; ctx.shadowBlur = 12;
+        ctx.strokeStyle = "#E5B84B"; ctx.lineWidth = 3.4;
+        ctx.shadowColor = "rgba(229,184,75,.85)"; ctx.shadowBlur = 12;
         ctx.beginPath(); ctx.arc(b.x, b.y, b.r + 7 + pulse, 0, 6.29); ctx.stroke();
         ctx.shadowBlur = 0;
-        ctx.fillStyle = "#ffc93c";
-        ctx.font = "900 13px Poppins,system-ui,sans-serif";
+        ctx.fillStyle = "#E5B84B";
+        ctx.font = "700 13px Inter,system-ui,sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("WAJIB", b.x, b.y - b.r - 14 + pulse * 0.4);
       } else {
         // Bola lain dicoret silang merah: tidak boleh dipukul duluan
-        ctx.strokeStyle = "rgba(255,64,48,.92)"; ctx.lineWidth = 4.2; ctx.lineCap = "round";
+        ctx.strokeStyle = "rgba(228,92,85,.92)"; ctx.lineWidth = 4.2; ctx.lineCap = "round";
         var d = b.r * 0.92;
         ctx.beginPath();
         ctx.moveTo(b.x - d, b.y - d); ctx.lineTo(b.x + d, b.y + d);
         ctx.moveTo(b.x + d, b.y - d); ctx.lineTo(b.x - d, b.y + d);
         ctx.stroke();
-        ctx.strokeStyle = "rgba(255,64,48,.55)"; ctx.lineWidth = 2.4;
+        ctx.strokeStyle = "rgba(228,92,85,.55)"; ctx.lineWidth = 2.4;
         ctx.beginPath(); ctx.arc(b.x, b.y, b.r + 3.5, 0, 6.29); ctx.stroke();
       }
       ctx.restore();
@@ -3031,7 +3686,7 @@ function draw(){
   if (!G.cue.pocketed) drawBallShape(G.cue.x, G.cue.y, G.cue.r, G.cue.color, 0, false, true, 1, G.cue);
   if (G.state === "place"){
     ctx.save();
-    ctx.strokeStyle = G.placeValid ? "#57d95e" : "#ff4030";
+    ctx.strokeStyle = G.placeValid ? "#36C98B" : "#E45C55";
     ctx.lineWidth = 3; ctx.setLineDash([7, 6]);
     ctx.beginPath(); ctx.arc(G.cue.x, G.cue.y, BALL_R + 9, 0, 6.29); ctx.stroke();
     ctx.restore();
@@ -3688,24 +4343,33 @@ function renderMenu(){
   var host = document.getElementById("stageScroll");
   host.innerHTML = "";
   for (var d = 0; d < 10; d++){
+    var chCleared = 0, chStars = 0;
+    for (var q = d * 10 + 1; q <= d * 10 + 10; q++)
+      if (progress.stars[q]){ chCleared++; chStars += progress.stars[q]; }
     var head = document.createElement("div");
     head.className = "decade";
-    head.innerHTML = "Stage " + (d * 10 + 1) + "–" + (d * 10 + 10) + "<span>" + THEMES[d] + "</span>";
+    head.innerHTML = "Chapter " + (d + 1) + " • Stage " + (d * 10 + 1) + "–" + (d * 10 + 10) +
+      "<span>" + TABLE_THEMES[d].name + " — " + THEMES[d] + "</span>" +
+      "<span class='chapter-progress'>" + chCleared + "/10 • ★ " + chStars + "/30</span>";
     host.appendChild(head);
     var grid = document.createElement("div");
     grid.className = "stage-grid";
     for (var i = 1; i <= 10; i++){
       (function(stage){
-        var btn = document.createElement("button");
-        btn.className = "stage-btn" + (stage === G.stage ? " current" : "");
         var locked = stage > progress.unlocked;
-        btn.disabled = locked;
         var st = progress.stars[stage] || 0;
+        var special = (stage % 10 === 9 || stage % 10 === 0);
+        var btn = document.createElement("button");
+        btn.className = "stage-btn" + (stage === G.stage ? " current" : "") +
+          (st > 0 ? " cleared" : "") + (special ? " special" : "");
+        btn.disabled = locked;
         var starHtml = "";
         for (var k = 1; k <= 3; k++) starHtml += "<span class='" + (k <= st ? "on" : "") + "'>★</span>";
-        btn.innerHTML = stage + "<small>" + (locked ? "🔒 terkunci" : starHtml) + "</small>";
+        btn.innerHTML = (special ? "<span class='lock-badge'>LOCK+TIMER</span>" : "") +
+          stage + "<small>" + (locked ? "🔒 terkunci" : starHtml) + "</small>";
         btn.setAttribute("aria-label", locked ? "Stage " + stage + " terkunci" :
-          "Main stage " + stage + ", " + st + " bintang");
+          "Main stage " + stage + ", " + st + " bintang" +
+          (special ? ", mode urut dengan timer" : ""));
         btn.addEventListener("click", function(){ closeMenu(); loadStage(stage); });
         grid.appendChild(btn);
       })(d * 10 + i);
@@ -3742,11 +4406,48 @@ function updateHomeLabels(){
   mb.setAttribute("aria-pressed", musicOn ? "true" : "false");
   mb.title = musicOn ? "Musik: Nyala — klik untuk matikan" : "Musik: Mati — klik untuk nyalakan";
   mb.setAttribute("aria-label", musicOn ? "Musik nyala, klik untuk mematikan" : "Musik mati, klik untuk menyalakan");
+  var hmi = document.getElementById("homeMusicIconBtn");
+  if (hmi){
+    hmi.classList.toggle("off", !musicOn);
+    hmi.setAttribute("aria-pressed", musicOn ? "true" : "false");
+    hmi.title = musicOn ? "Musik: Nyala — klik untuk matikan" : "Musik: Mati — klik untuk nyalakan";
+    hmi.setAttribute("aria-label", musicOn ? "Musik nyala, klik untuk mematikan" : "Musik mati, klik untuk menyalakan");
+  }
+  updateSettingsLabels();
+  // Panel progres + preview meja mengikuti chapter level terbuka
+  var cleared = 0, totalStars = 0;
+  for (var s = 1; s <= 100; s++)
+    if (progress.stars[s]){ cleared++; totalStars += progress.stars[s]; }
+  var chapter = Math.min(9, Math.floor((progress.unlocked - 1) / 10));
+  var theme = TABLE_THEMES[chapter];
+  var pText = document.getElementById("homeProgressText");
+  if (pText) pText.textContent = "Selesai " + cleared + "/100 • ★ " + totalStars + "/300";
+  var cText = document.getElementById("homeChapterText");
+  if (cText) cText.textContent = "Chapter " + (chapter + 1) + " • " + theme.name;
+  var pFill = document.getElementById("homeProgressFill");
+  if (pFill) pFill.style.width = cleared + "%";
+  var feltEl = document.getElementById("homePreviewFelt");
+  if (feltEl) feltEl.style.background =
+    "radial-gradient(120% 140% at 50% 38%," + theme.felt[0] + " 0%," +
+    theme.felt[1] + " 58%," + theme.felt[2] + " 100%)";
+  var capEl = document.getElementById("homePreviewCaption");
+  if (capEl) capEl.textContent = theme.name + " • Chapter " + (chapter + 1) +
+    " • Level " + (chapter * 10 + 1) + "–" + (chapter * 10 + 10) + " • 10 tema meja";
+}
+function updateSettingsLabels(){
+  var m = document.getElementById("settingsMusicState");
+  if (m) m.textContent = musicOn ? "NYALA" : "MATI";
+  var sd = document.getElementById("settingsSoundState");
+  if (sd) sd.textContent = G.sound ? "NYALA" : "MATI";
+  var fs = document.getElementById("settingsFullscreenState");
+  if (fs && typeof isFullscreen === "function") fs.textContent = isFullscreen() ? "NYALA" : "MATI";
 }
 function showHomeView(view){
   document.getElementById("homeMain").hidden = view !== "main";
   document.getElementById("homeLevels").hidden = view !== "levels";
   document.getElementById("homeCues").hidden = view !== "cues";
+  document.getElementById("homeSettings").hidden = view !== "settings";
+  if (view === "settings") updateSettingsLabels();
   if (view === "levels") renderHomeLevels();
   if (view === "cues") renderCueMenu();
   updateHomeLabels();
@@ -3775,28 +4476,46 @@ function renderHomeLevels(){
   document.getElementById("homeLevelMsg").textContent = "";
   var grid = document.getElementById("homeLevelGrid");
   grid.innerHTML = "";
-  for (s = 1; s <= 100; s++){
-    (function(stage){
-      var locked = stage > progress.unlocked;
-      var st = progress.stars[stage] || 0;
-      var btn = document.createElement("button");
-      btn.className = "home-level-btn" + (locked ? " locked" : "") +
-        (stage === progress.unlocked ? " current" : "");
-      var starHtml = "";
-      for (var k = 1; k <= 3; k++) starHtml += "<span class='" + (k <= st ? "on" : "") + "'>★</span>";
-      btn.innerHTML = stage + "<small>" + (locked ? "🔒" : starHtml) + "</small>";
-      btn.setAttribute("aria-label", locked ? "Level " + stage + " terkunci" :
-        "Main level " + stage + ", " + st + " bintang");
-      btn.addEventListener("click", function(){
-        if (locked){
-          document.getElementById("homeLevelMsg").textContent =
-            "🔒 Level " + stage + " masih terkunci — selesaikan level sebelumnya dulu.";
-          return;
-        }
-        startGame(stage);
-      });
-      grid.appendChild(btn);
-    })(s);
+  for (var d = 0; d < 10; d++){
+    var chCleared = 0, chStars = 0;
+    for (var q = d * 10 + 1; q <= d * 10 + 10; q++)
+      if (progress.stars[q]){ chCleared++; chStars += progress.stars[q]; }
+    var head = document.createElement("div");
+    head.className = "decade";
+    head.innerHTML = "Chapter " + (d + 1) + " • Level " + (d * 10 + 1) + "–" + (d * 10 + 10) +
+      "<span>" + TABLE_THEMES[d].name + " — " + THEMES[d] + "</span>" +
+      "<span class='chapter-progress'>" + chCleared + "/10 • ★ " + chStars + "/30</span>";
+    grid.appendChild(head);
+    var chGrid = document.createElement("div");
+    chGrid.className = "home-level-grid";
+    for (var i = 1; i <= 10; i++){
+      (function(stage){
+        var locked = stage > progress.unlocked;
+        var st = progress.stars[stage] || 0;
+        var special = (stage % 10 === 9 || stage % 10 === 0);
+        var btn = document.createElement("button");
+        btn.className = "home-level-btn" + (locked ? " locked" : "") +
+          (st > 0 ? " cleared" : "") + (special ? " special" : "") +
+          (stage === progress.unlocked ? " current" : "");
+        var starHtml = "";
+        for (var k = 1; k <= 3; k++) starHtml += "<span class='" + (k <= st ? "on" : "") + "'>★</span>";
+        btn.innerHTML = (special ? "<span class='lock-badge'>LOCK+TIMER</span>" : "") +
+          stage + "<small>" + (locked ? "🔒" : starHtml) + "</small>";
+        btn.setAttribute("aria-label", locked ? "Level " + stage + " terkunci" :
+          "Main level " + stage + ", " + st + " bintang" +
+          (special ? ", mode urut dengan timer" : ""));
+        btn.addEventListener("click", function(){
+          if (locked){
+            document.getElementById("homeLevelMsg").textContent =
+              "🔒 Level " + stage + " masih terkunci — selesaikan level sebelumnya dulu.";
+            return;
+          }
+          startGame(stage);
+        });
+        chGrid.appendChild(btn);
+      })(d * 10 + i);
+    }
+    grid.appendChild(chGrid);
   }
 }
 function cueGradient(cue){
@@ -3817,8 +4536,8 @@ function renderCueMenu(){
     var selected = cue.id === selectedCueId;
     var afford = progress.coins >= cue.price;
     var card = document.createElement("button");
-    card.className = "cue-card" + (selected ? " selected" : "") +
-      (!owned && !afford ? " locked-buy" : "");
+    card.className = "cue-card grade-card-" + cue.grade.replace("+", "p") +
+      (selected ? " selected" : "") + (!owned && !afford ? " locked-buy" : "");
     card.setAttribute("aria-label", cue.name + ", grade " + cue.grade + ", " +
       (owned ? (selected ? "sedang dipakai" : "sudah dimiliki") : "harga " + cue.price + " coin"));
     card.innerHTML =
@@ -3834,9 +4553,11 @@ function renderCueMenu(){
         statBar("Kontrol efek", cue.spin, 1.5) +
       "</div>" +
       (owned
-        ? "<div class='cue-pick'>" + (selected ? "SEDANG DIPAKAI" : "PAKAI CUE INI") + "</div>"
+        ? "<div class='cue-pick " + (selected ? "equipped" : "equip") + "'>" +
+          (selected ? "✓ SEDANG DIPAKAI" : "PAKAI CUE INI") + "</div>"
         : "<div class='cue-price'>🪙 " + cue.price + " Coin</div>" +
-          "<div class='cue-pick'>" + (afford ? "BELI SEKARANG" : "COIN BELUM CUKUP") + "</div>");
+          "<div class='cue-pick " + (afford ? "buy" : "locked") + "'>" +
+          (afford ? "BELI SEKARANG" : "🔒 COIN BELUM CUKUP") + "</div>");
     card.addEventListener("click", function(){
       var msg = document.getElementById("shopMsg");
       if (owned){ selectCue(cue.id); msg.textContent = "✓ " + cue.name + " dipakai."; return; }
@@ -4008,7 +4729,7 @@ function firstInteraction(e){
   ensureAudio();
   if (!musicOn || musicStarted) return;
   if (e.target && e.target.closest &&
-      e.target.closest("#homeMusicBtn, #musicBtn, #fullscreenBtn, #homeFullscreenBtn")) return;
+      e.target.closest("#homeMusicBtn, #musicBtn, #fullscreenBtn, #homeFullscreenBtn, #homeMusicIconBtn, #homeFullscreenIconBtn, #settingsMusicBtn, #settingsFullscreenBtn")) return;
   startMusic();
 }
 document.addEventListener("pointerdown", firstInteraction, true);
@@ -4034,6 +4755,17 @@ document.getElementById("homeLevelBtn").addEventListener("click", function(){ sh
 document.getElementById("homeCueBtn").addEventListener("click", function(){ showHomeView("cues"); });
 document.getElementById("levelBackBtn").addEventListener("click", function(){ showHomeView("main"); });
 document.getElementById("cueBackBtn").addEventListener("click", function(){ showHomeView("main"); });
+document.getElementById("homeMusicIconBtn").addEventListener("click", function(){ setMusic(!musicOn); });
+document.getElementById("homeSettingsBtn").addEventListener("click", function(){ showHomeView("settings"); });
+document.getElementById("homeSettingsNavBtn").addEventListener("click", function(){ showHomeView("settings"); });
+document.getElementById("settingsBackBtn").addEventListener("click", function(){ showHomeView("main"); });
+document.getElementById("settingsMusicBtn").addEventListener("click", function(){ setMusic(!musicOn); });
+document.getElementById("settingsSoundBtn").addEventListener("click", function(){
+  G.sound = !G.sound;
+  try{ localStorage.setItem(SOUND_KEY, G.sound ? "on" : "off"); }catch(e){}
+  updateSoundBtn(); updateSettingsLabels();
+});
+document.getElementById("settingsTutorialBtn").addEventListener("click", function(){ openTutorial(); });
 /* ================= Layar penuh / mode penuh =================
    Tombol ⛶ Penuh di HUD + layar awal, atau tombol F di PC.
    Game berjalan di dalam iframe halaman Muse yang mungkin tidak memberi
@@ -4073,6 +4805,13 @@ function updateFullscreenButtons(){
   home.querySelector("small").textContent = on
     ? "Kembali ke tampilan biasa" : "Main lebih lega di HP & PC";
   home.setAttribute("aria-label", on ? "Keluar Layar Penuh" : "Layar Penuh");
+  var hfi = document.getElementById("homeFullscreenIconBtn");
+  if (hfi){
+    hfi.classList.toggle("fs-on", on);
+    hfi.title = on ? "Keluar Layar Penuh" : "Layar Penuh";
+    hfi.setAttribute("aria-label", on ? "Keluar Layar Penuh" : "Layar Penuh");
+  }
+  updateSettingsLabels();
 }
 function scheduleFullscreenResize(){
   // Layout menyesuaikan tanpa mereset posisi bola/stage/bidikan.
@@ -4188,6 +4927,8 @@ document.addEventListener("fullscreenchange", onFullscreenChange);
 document.addEventListener("webkitfullscreenchange", onFullscreenChange);
 document.getElementById("homeBtn").addEventListener("click", toggleFullscreen);
 document.getElementById("homeFullscreenBtn").addEventListener("click", toggleFullscreen);
+document.getElementById("homeFullscreenIconBtn").addEventListener("click", toggleFullscreen);
+document.getElementById("settingsFullscreenBtn").addEventListener("click", toggleFullscreen);
 updateFullscreenButtons();
 
 /* ================= Tutorial awal step-by-step =================
@@ -4292,7 +5033,7 @@ window.addEventListener("resize", function(){ if (tutorialOpen) positionTutorial
 /* ================= Mulai ================= */
 resize();
 loadStage(Math.min(progress.unlocked, 100));
-openHome(); // layar awal WIJAYA BILLYARD tampil pertama
+openHome(); // layar awal WIJAYA BILLIARD tampil pertama
 requestAnimationFrame(frame);
 
 /* Hook kecil untuk pengujian otomatis */
@@ -4360,7 +5101,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
 var deferredInstall = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredInstall = e;
   var b = document.createElement("button"); b.textContent = "\u2b07 Install Aplikasi";
-  b.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:99999;padding:12px 16px;border-radius:999px;border:2px solid #d4af37;background:#0b5436;color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.45);cursor:pointer";
+  b.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:99999;padding:12px 16px;border-radius:999px;border:2px solid #E5B84B;background:#101519;color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.45);cursor:pointer";
   b.onclick = function(){ b.remove(); deferredInstall.prompt(); deferredInstall.userChoice.then(function(){ deferredInstall = null; }); };
   document.body.appendChild(b); });
 window.addEventListener("appinstalled", function(){ deferredInstall = null; });
